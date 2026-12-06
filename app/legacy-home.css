@@ -1,6 +1,6 @@
 .legacy-home{--legacy-gold:#d5ae59;--legacy-gold-bright:#f0d27d;--legacy-ink:#070706;--legacy-wine:#1b0d11;color:#f3eee4;background:var(--legacy-ink)}
 .legacy-hero{min-height:min(790px,calc(100svh - 82px));height:760px;max-height:850px;position:relative;overflow:hidden;background:#070706;isolation:isolate}
-.legacy-photo{position:absolute;z-index:-3;inset:0 0 0 34%;background-image:url('/images/prince-udorji-achuka.jpg');background-size:cover;background-position:center 28%;filter:saturate(.82) contrast(1.04)}
+.legacy-photo{position:absolute;z-index:-3;inset:0 0 0 34%;background-image:url('/images/prince-udorji-achuka.webp');background-size:cover;background-position:center 28%;filter:saturate(.82) contrast(1.04)}
 .legacy-photo-shade{position:absolute;z-index:-2;inset:0;background:linear-gradient(90deg,#070706 0%,rgba(7,7,6,.99) 24%,rgba(7,7,6,.82) 43%,rgba(7,7,6,.2) 72%,rgba(7,7,6,.12) 100%),linear-gradient(0deg,rgba(7,7,6,.75),transparent 28%,rgba(7,7,6,.18))}
 .legacy-hero-content{position:relative;width:min(760px,60%);padding:clamp(78px,10vw,138px) 0 110px max(6.2%,calc((100vw - 1320px)/2));z-index:2}
 .legacy-eyebrow,.legacy-kicker{font-size:10px;letter-spacing:.24em;color:var(--legacy-gold);text-transform:uppercase}
