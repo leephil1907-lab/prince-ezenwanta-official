@@ -65,12 +65,12 @@ const PAGES: Record<string, Page> = {
   },
   music: {
     title: "Music & Discography",
-    accent: "Listen to the sound of Ewenwata.",
+    accent: "Listen to the sound of Ezenwata.",
     intro: `The new album ${ALBUM.title} arrives ${ALBUM.releaseDateLabel}. Earlier releases are streaming now.`,
     sections: [
       {
         heading: "Nmor Na Kesu — 2026",
-        body: `The forthcoming album from ${SITE.artist} and ${SITE.name}, releasing ${ALBUM.releaseDateLabel}. Vinyl is not planned; the record is available digitally and on CD through ${ALBUM.imprint}.`,
+        body: `The forthcoming album from ${SITE.artist} and ${SITE.name}, releasing ${ALBUM.releaseDateLabel}. Release formats and platform links will be confirmed by management before launch.`,
       },
       {
         heading: "Now playing on this site",
@@ -189,7 +189,7 @@ const PAGE_MARKS: Record<string, CulturalKey> = {
  * The catalogue is fetched live from Audiomack, so these pages revalidate
  * every 30 minutes — a new upload appears without a redeploy.
  */
-export const revalidate = 1800;
+export const revalidate = 60;
 
 export default async function InfoPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
