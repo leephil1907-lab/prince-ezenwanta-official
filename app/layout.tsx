@@ -164,7 +164,7 @@ const PALETTE: PaletteItem[] = [
   { label: "WhatsApp the band", href: "https://wa.me/2348164470777", group: "Contact", hint: "+234 816 447 0777" },
   { label: "Email the band", href: "mailto:princeudorjiezenwata@gmail.com", group: "Contact", hint: "Bookings and enquiries" },
   { label: "Audiomack", href: "https://audiomack.com/ezenwatadancebandofafrica", group: "Listen", hint: "Official profile" },
-  { label: "Boomplay", href: "https://www.boomplay.com/share/shareUser/197465343", group: "Listen", hint: "Official profile" },
+  { label: "Boomplay", href: "https://www.boomplay.com/share/artist/EQJj86GS8OgEJE3xtdPylMFP?share_platform=an&srList=ANDROID&srModel=COPYLINK&share_channel=copylink&share_content=artist", group: "Listen", hint: "Official profile" },
   { label: "YouTube", href: "https://youtube.com/@ezenwantabandofafrica", group: "Listen", hint: "Official channel" },
 ];
 
