@@ -68,7 +68,9 @@ Before attaching the production domain, set `NEXT_PUBLIC_SITE_URL` to the verifi
 
 The database schema is in `migrations/001_initial.sql`. Render runs `npm run db:migrate` before each deploy. The enquiry API validates payloads, enforces shared PostgreSQL-backed rate limits, stores leads with parameterized SQL, and stores only a SHA-256 hash of the source IP. No Supabase configuration is required.
 
-Render's `/api/health` is a lightweight liveness probe that does not depend on PostgreSQL, preventing a temporary database issue from triggering unnecessary web-instance restarts. `/api/ready` separately checks PostgreSQL connectivity. Render gates deploys on the liveness probe; the pre-deploy migration must succeed before a release can proceed.\n\nThe private `/admin` enquiry inbox is protected by HTTP Basic Authentication in Next.js `proxy.ts`, is not linked from public navigation, and is excluded from robots indexing. Render generates the initial `ADMIN_PASSWORD`; the username is `band-admin`. Read the generated password from the Render service environment and rotate it if access needs to change. The inbox displays the latest 100 submissions; it is read-only.
+Render's `/api/health` is a lightweight liveness probe that does not depend on PostgreSQL, preventing a temporary database issue from triggering unnecessary web-instance restarts. `/api/ready` separately checks PostgreSQL connectivity. Render gates deploys on the liveness probe; the pre-deploy migration must succeed before a release can proceed.
+
+The private `/admin` enquiry inbox is protected by HTTP Basic Authentication in Next.js `proxy.ts`, is not linked from public navigation, and is excluded from robots indexing. Render generates the initial `ADMIN_PASSWORD`; the username is `band-admin`. Read the generated password from the Render service environment and rotate it if access needs to change. The inbox displays the latest 100 submissions; it is read-only.
 
 ## Quality checks
 
