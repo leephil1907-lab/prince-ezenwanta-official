@@ -198,7 +198,7 @@ export default async function HomePage() {
             </Reveal>
             <Reveal delay={0.08}>
               <h2 className="launch-title" id="launch-title">
-                <span>{ALBUM.imprint}</span>
+                <span>{SITE.shortName}</span>
                 Nmor
                 <br />
                 Na Kesu
@@ -474,11 +474,11 @@ export default async function HomePage() {
             </h2>
           </Reveal>
           <StaggerGroup className="release-grid">
-            {RELEASES.map((r) => (
+            {RELEASES.map((r) => {\n              const isUpcoming = r.title === ALBUM.title\n                ? Date.now() < new Date(ALBUM.releaseDate).getTime()\n                : r.status === "upcoming";\n              return (
               <StaggerItem key={r.title}>
                 <Link href={r.href} className="card release">
                   <div className="release-art">
-                    {r.status === "upcoming" && (
+                    {isUpcoming && (
                       <span className="badge launch-tag" style={{ background: "#f0d27d", color: "#12100a", border: 0 }}>
                         New
                       </span>
