@@ -37,7 +37,7 @@ const SLIDES: Slide[] = [
   },
 ];
 
-export const revalidate = 1800;
+export const revalidate = 60;
 
 /** The symbols the band's story is told through. */
 const HERITAGE: { mark: CulturalKey; title: string; body: string }[] = [
