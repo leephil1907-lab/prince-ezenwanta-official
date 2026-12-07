@@ -144,7 +144,7 @@ export default async function HomePage() {
               <figure className="hero-portrait">
                 <Image
                   src="/images/prince-udorji-achuka.webp"
-                  alt="Prince Udorji Achuka, founder and bandleader of De Eze Ewenwata Dance Band of Africa"
+                  alt="Prince Udorji Achuka, founder and bandleader of De Ezenwata Dance Band of Africa"
                   fill
                   priority
                   sizes="(max-width: 1000px) 92vw, 460px"
