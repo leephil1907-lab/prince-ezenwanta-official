@@ -1,7 +1,7 @@
 import type { SVGProps } from "react";
 
 /**
- * The Ewenwata crest.
+ * The Ezenwata crest.
  *
  * Concept: an innermost "PUA" monogram (Prince Udorji Achuka) inside a ring of
  * 24 percussion beads — the hourglass talking-drum tick marks that open the
@@ -23,7 +23,7 @@ export function Crest({
       viewBox="0 0 96 96"
       fill="none"
       role="img"
-      aria-label="De Eze Ewenwata crest"
+      aria-label="De Ezenwata crest"
       {...props}
     >
       {/* outer ring, broken into four arcs */}
@@ -108,7 +108,7 @@ export function Wordmark({
     <span className={`wordmark wordmark-${orientation}${compact ? " is-compact" : ""}`}>
       <Crest size={compact ? 34 : 42} className="wordmark-crest" />
       <span className="wordmark-text">
-        <b>De Eze Ewenwata</b>
+        <b>De Eze Ezenwata</b>
         <small>Dance Band of Africa</small>
       </span>
     </span>
