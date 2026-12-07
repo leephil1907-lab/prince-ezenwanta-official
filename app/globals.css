@@ -512,3 +512,55 @@ blockquote,
   font-style: italic;
   font-variation-settings: "SOFT" 30, "WONK" 1;
 }
+
+
+/* Theme switch: the dark royal palette is the default; light mode keeps the same gold and wine identity. */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --ink: #f7f1e7; --ink-2: #fffaf1; --ink-3: #eee5d8; --ink-4: #e4d8c7;
+  --panel: #fffaf2; --panel-2: #f2e9dc; --paper: #261b16;
+  --muted: #65584d; --muted-2: #817467;
+  --line: rgba(168,124,52,.34); --line-soft: rgba(105,73,39,.14);
+  --line-strong: rgba(168,124,52,.58); --gold-glow: rgba(168,124,52,.18);
+  --card-bg: linear-gradient(158deg,rgba(217,176,97,.13),rgba(90,18,38,.035) 55%,transparent),var(--panel);
+}
+:root[data-theme="light"] body {
+  color: var(--paper);
+  background: radial-gradient(ellipse at 82% -8%,rgba(122,26,49,.07),transparent 52%),radial-gradient(ellipse at 6% 4%,rgba(217,176,97,.16),transparent 42%),var(--ink);
+}
+:root[data-theme="light"] .hdr[data-scrolled="true"] { background: rgba(250,245,235,.92); }
+:root[data-theme="light"] .hdr, :root[data-theme="light"] .hdr[data-open="true"] { color: #261b16; }
+:root[data-theme="light"] .sheet { background: rgba(247,241,231,.98); color: #261b16; }
+:root[data-theme="light"] .card, :root[data-theme="light"] .track { box-shadow: 0 12px 34px rgba(65,43,25,.045); }
+:root[data-theme="light"] .track-art-archive { background: linear-gradient(145deg,#efe3cf,#f9f4e9); color: #9a7138; }
+:root[data-theme="light"] .catalogue-search { background: rgba(255,250,242,.92); }
+:root[data-theme="light"] .site-footer-compact { background: #211713; color: #f8f2e6; }
+:root[data-theme="light"] .home-hero, :root[data-theme="light"] .home-hero-shade { color-scheme: dark; }
+
+/* Searchable, filterable music catalogue */
+.catalogue { margin-top: 28px; }
+.catalogue-tools { display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+.catalogue-search { min-height:48px; width:min(100%,390px); display:flex; align-items:center; gap:11px; padding:0 14px; border:1px solid var(--line-soft); background:rgba(255,255,255,.025); color:var(--muted); }
+.catalogue-search input { min-width:0; flex:1; border:0; outline:0; background:transparent; color:var(--paper); font:inherit; font-size:13px; }
+.catalogue-search input::placeholder { color:var(--muted-2); }
+.catalogue-search button { border:0; background:transparent; color:var(--muted); cursor:pointer; font-size:22px; line-height:1; }
+.catalogue-filters { display:flex; gap:6px; flex-wrap:wrap; }
+.catalogue-filter { min-height:40px; padding:0 13px; border:1px solid var(--line-soft); background:transparent; color:var(--muted); cursor:pointer; font-size:10px; letter-spacing:.08em; text-transform:uppercase; transition:.2s ease; }
+.catalogue-filter[data-active="true"], .catalogue-filter:hover { border-color:var(--gold); color:var(--gold-bright); background:rgba(217,176,97,.08); }
+.catalogue-count { margin:14px 0 8px; color:var(--muted-2); font-size:11px; }
+.catalogue-status { display:inline-flex; align-items:center; gap:7px; margin-top:8px; color:var(--muted-2); font-size:9px; letter-spacing:.08em; text-transform:uppercase; }
+.catalogue-status i { width:6px; height:6px; border-radius:50%; background:var(--muted-2); }
+.catalogue-status[data-playable="true"] i { background:#6cb88a; box-shadow:0 0 10px rgba(108,184,138,.45); }
+.track-art-archive { width:100%; height:100%; display:grid; place-items:center; background:linear-gradient(145deg,#281b16,#17100d); color:var(--gold); }
+.track-copy { min-width:0; }
+.catalogue-empty { display:grid; justify-items:center; gap:14px; padding:50px 20px; border:1px solid var(--line-soft); color:var(--muted); text-align:center; }
+.catalogue-empty p { font-family:var(--font-display),Georgia,serif; font-size:22px; color:var(--paper); }
+.hdr-theme { width:38px; height:38px; display:grid; place-items:center; border:1px solid var(--line-soft); background:transparent; color:var(--gold-bright); cursor:pointer; transition:border-color .2s,background .2s,color .2s; }
+.hdr-theme:hover { border-color:var(--gold); background:rgba(217,176,97,.08); }
+:root[data-theme="light"] .hdr-theme { color:#775322; border-color:rgba(105,73,39,.22); }
+@media(max-width:800px) {
+  .catalogue-tools { align-items:stretch; }
+  .catalogue-search { width:100%; }
+  .catalogue-filters { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .catalogue-filter { padding-inline:7px; font-size:9px; }
+}
