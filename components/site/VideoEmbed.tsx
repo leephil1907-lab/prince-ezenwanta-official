@@ -37,7 +37,7 @@ export function VideoEmbed({
             aria-label={`Play video: ${title}`}
           >
             <Image
-              src={`https://i.ytimg.com/vi/${id}/maxresdefault.jpg`}
+              src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`}
               alt=""
               fill
               sizes="(max-width: 900px) 92vw, 60vw"
