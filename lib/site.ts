@@ -9,14 +9,14 @@
  */
 
 export const SITE = {
-  /** Canonical production URL. Override with NEXT_PUBLIC_SITE_URL on Vercel. */
+  /** Canonical production URL. Override with NEXT_PUBLIC_SITE_URL in production. */
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://deezeewenwata.com",
-  name: "De Eze Ewenwata Dance Band of Africa",
-  shortName: "De Eze Ewenwata",
+  name: "Prince Udorji Achuka and De Ezenwata Dance Band of Africa",
+  shortName: "De Ezenwata",
   artist: "Prince Udorji Achuka",
   tagline: "The Voice of Ukwuani Heritage",
   description:
-    "The official home of Prince Udorji Achuka and De Eze Ewenwata Dance Band of Africa — Ukwuani highlife, dance-band tradition and living heritage from Abbi, Delta State, Nigeria.",
+    "The official home of Prince Udorji Achuka and De Ezenwata Dance Band of Africa — Ukwuani highlife, dance-band tradition and living heritage from Abbi, Delta State, Nigeria.",
   region: "Abbi, Delta State, Nigeria",
   address: {
     street: "No. 3 Ebokubor Street",
@@ -46,13 +46,11 @@ export const NAV: NavItem[] = [
   { label: "Contact", href: "/contact" },
 ];
 
-/** Surfaced in the header utility area, the mobile sheet and the footer. */
 export const SECONDARY_NAV: NavItem[] = [
   { label: "Fans Club", href: "/fans-club" },
   { label: "Support", href: "/support" },
 ];
 
-/** The release the whole site is currently built around. */
 export const ALBUM = {
   title: "Nmor Na Kesu",
   subtitle: "The album",
@@ -62,14 +60,13 @@ export const ALBUM = {
   releaseDateLabel: "12 December 2026",
   year: "2026",
   format: "Digital album · CD",
-  imprint: "De Eze Ewenwata Music",
+  imprint: "De Ezenwata Music",
   cover: "/images/albums/nmor-na-kesu-cover.jpg",
   coverWebp: "/images/albums/nmor-na-kesu-cover.webp",
   disc: "/images/albums/nmor-na-kesu-disc.webp",
-  /** Add track titles here when confirmed — the layout adapts automatically. */
   tracks: [] as string[],
   blurb:
-    "The new album from Prince Udorji Achuka and De Eze Ewenwata Dance Band of Africa. Ukwuani highlife, live horns and dance-band percussion, recorded with the living dance-band line-up.",
+    "The new album from Prince Udorji Achuka and De Ezenwata Dance Band of Africa. Ukwuani highlife, live horns and dance-band percussion, recorded with the living dance-band line-up.",
 } as const;
 
 export type ReleaseItem = {
@@ -113,18 +110,9 @@ export const RELEASES: ReleaseItem[] = [
 ];
 
 export type IconKey =
-  | "youtube"
-  | "tiktok"
-  | "instagram"
-  | "facebook"
-  | "x"
-  | "whatsapp"
-  | "phone"
-  | "mail"
-  | "location"
-  | "google"
-  | "audiomack"
-  | "boomplay";
+  | "youtube" | "tiktok" | "instagram" | "facebook" | "x"
+  | "whatsapp" | "phone" | "mail" | "location" | "google"
+  | "audiomack" | "boomplay";
 
 export type SocialLink = {
   label: string;
@@ -135,14 +123,12 @@ export type SocialLink = {
   note?: string;
 };
 
-/* -------------------------------------------------------------------------- */
-/*  Streaming — only the platforms confirmed by the owner.                    */
-/* -------------------------------------------------------------------------- */
+const BOOMPLAY_ARTIST_URL = "https://www.boomplay.com/share/artist/EQJAAtOPv8F5pXbkpGfsgPAA";
 
 export const STREAMING: SocialLink[] = [
   {
     label: "Boomplay",
-    href: "https://www.boomplay.com/share/shareUser/197465343",
+    href: BOOMPLAY_ARTIST_URL,
     icon: "boomplay",
     kind: "streaming",
     note: "Official artist profile",
@@ -163,10 +149,6 @@ export const STREAMING: SocialLink[] = [
   },
 ];
 
-/* -------------------------------------------------------------------------- */
-/*  Social                                                                     */
-/* -------------------------------------------------------------------------- */
-
 export const SOCIALS: SocialLink[] = [
   {
     label: "YouTube",
@@ -184,7 +166,7 @@ export const SOCIALS: SocialLink[] = [
   },
   {
     label: "Boomplay",
-    href: "https://www.boomplay.com/share/shareUser/197465343",
+    href: BOOMPLAY_ARTIST_URL,
     icon: "boomplay",
     kind: "social",
     handle: "Prince Udorji Achuka",
@@ -197,10 +179,6 @@ export const SOCIALS: SocialLink[] = [
     handle: "ezenwatadancebandofafrica",
   },
 ];
-
-/* -------------------------------------------------------------------------- */
-/*  Contact                                                                    */
-/* -------------------------------------------------------------------------- */
 
 export const CONTACT_CHANNELS: SocialLink[] = [
   {
@@ -247,10 +225,6 @@ export const CONTACT_CHANNELS: SocialLink[] = [
   },
 ];
 
-/* -------------------------------------------------------------------------- */
-/*  Fans club                                                                  */
-/* -------------------------------------------------------------------------- */
-
 export const FANS_CLUB = {
   name: "Urorji Fans Club Worldwide",
   shortName: "Urorji Fans Club",
@@ -263,26 +237,10 @@ export const FANS_CLUB = {
   )}`,
   email: `mailto:${SITE.email}?subject=${encodeURIComponent("Urorji Fans Club — membership")}`,
   benefits: [
-    {
-      title: "First to hear",
-      body: "New releases, previews and album news reach club members before they are announced publicly.",
-      icon: "spark",
-    },
-    {
-      title: "Member events",
-      body: "Fans-club gatherings, listening sessions and meet-ups around the band's live dates.",
-      icon: "stage",
-    },
-    {
-      title: "Behind the music",
-      body: "Studio footage, rehearsal clips and the stories behind the songs.",
-      icon: "drum",
-    },
-    {
-      title: "Carry the culture",
-      body: "Help preserve and promote Ukwuani music — the club's whole purpose, in the motto.",
-      icon: "kola",
-    },
+    { title: "First to hear", body: "New releases, previews and album news reach club members before they are announced publicly.", icon: "spark" },
+    { title: "Member events", body: "Fans-club gatherings, listening sessions and meet-ups around the band's live dates.", icon: "stage" },
+    { title: "Behind the music", body: "Studio footage, rehearsal clips and the stories behind the songs.", icon: "drum" },
+    { title: "Carry the culture", body: "Help preserve and promote Ukwuani music — the club's whole purpose, in the motto.", icon: "kola" },
   ],
   chapters: [
     { name: "Delta State", note: "Abbi · Obiaruku · Kwale" },
@@ -293,50 +251,24 @@ export const FANS_CLUB = {
     { name: "Worldwide online", note: "Anywhere you are" },
   ],
   tiers: [
-    {
-      name: "Member",
-      price: "Free",
-      note: "Join the family",
-      perks: ["Release news first", "Members-only updates", "Fans-club events"],
-    },
-    {
-      name: "Gold Member",
-      price: "₦10,000 / year",
-      note: "Support the music",
-      perks: ["Everything in Member", "Early ticket access", "Name on the supporters wall"],
-      featured: true,
-    },
-    {
-      name: "Patron",
-      price: "₦50,000 / year",
-      note: "Carry the legacy",
-      perks: ["Everything in Gold", "Signed album copy", "Meet-and-greet at a live show"],
-    },
+    { name: "Member", price: "Free", note: "Join the family", perks: ["Release news first", "Members-only updates", "Fans-club events"] },
+    { name: "Gold Member", price: "₦10,000 / year", note: "Support the music", perks: ["Everything in Member", "Early ticket access", "Name on the supporters wall"], featured: true },
+    { name: "Patron", price: "₦50,000 / year", note: "Carry the legacy", perks: ["Everything in Gold", "Signed album copy", "Meet-and-greet at a live show"] },
   ],
-  /** Populate the wall as members join — it stays hidden while empty. */
   wall: [] as { name: string; place: string }[],
 } as const;
 
-/* -------------------------------------------------------------------------- */
-/*  Catalogue — tracks confirmed to exist on the band's official profiles.    */
-/*  Audio plays through the platform's own official embed: nothing is         */
-/*  re-hosted, so the band keeps every stream, view and royalty.              */
-/* -------------------------------------------------------------------------- */
-
 export type Track = {
   title: string;
-  /** Cleaned title for URL/alt use */
   slug: string;
   release: string;
   year: string;
   duration?: string;
   cover: string;
   audiomackUrl?: string;
-  /** Official Audiomack player. Omit to link out instead. */
   embedUrl?: string;
   youtubeId?: string;
   note?: string;
-  /** Populated by lib/audiomack.ts */
   genre?: string;
   tags?: string[];
 };
@@ -365,7 +297,6 @@ export const TRACKS: Track[] = [
   },
 ];
 
-/** Official videos. */
 export const VIDEOS = [
   {
     id: "UWu4exyHKYg",
@@ -374,10 +305,6 @@ export const VIDEOS = [
     thumb: "https://i.ytimg.com/vi/UWu4exyHKYg/hqdefault.jpg",
   },
 ] as const;
-
-/* -------------------------------------------------------------------------- */
-/*  Supporter / donation                                                      */
-/* -------------------------------------------------------------------------- */
 
 export const SUPPORT = {
   eyebrow: "Support the music",
@@ -389,26 +316,12 @@ export const SUPPORT = {
     { title: "Keep the band on the road", body: "Transport, instruments and sound for performances across Delta State." },
     { title: "Carry the heritage", body: "Documenting and teaching the Ukwuani repertoire so it survives the next generation." },
   ],
-  /** Bank details are shown only when supplied — never invented. */
-  bank: {
-    bankName: "",
-    accountName: "",
-    accountNumber: "",
-  },
-  /** Optional external giving links. */
+  bank: { bankName: "", accountName: "", accountNumber: "" },
   links: [] as { label: string; href: string; note?: string }[],
   thanksNote:
     "Supporters are named on the fans-club wall (with permission). No contribution is too small, and none is taken for granted.",
 } as const;
 
-/* -------------------------------------------------------------------------- */
-/*  Misc content                                                               */
-/* -------------------------------------------------------------------------- */
-
-/**
- * Homepage proof strip. Deliberately contains no invented career claims —
- * swap in verified figures (years active, records sold, awards) once confirmed.
- */
 export const STATS = [
   { value: "2026", label: "New album", note: "Nmor Na Kesu" },
   { value: "02", label: "EPs", note: "Released & streaming" },
@@ -417,38 +330,14 @@ export const STATS = [
 ];
 
 export const SERVICES = [
-  {
-    title: "Live performances",
-    body: "Vocals, horns, guitars, bass, drums and traditional percussion for weddings, coronations, cultural festivals and civic events across Delta State and beyond.",
-    icon: "stage",
-  },
-  {
-    title: "Traditional ceremonies",
-    body: "Ukwuani ceremony repertoire — the music that carries an owha, a naming, a title-taking or a homecoming.",
-    icon: "kola",
-  },
-  {
-    title: "Private & corporate",
-    body: "Anniversaries, launches and state occasions, performed by a full live dance band.",
-    icon: "spark",
-  },
+  { title: "Live performances", body: "Vocals, horns, guitars, bass, drums and traditional percussion for weddings, coronations, cultural festivals and civic events across Delta State and beyond.", icon: "stage" },
+  { title: "Traditional ceremonies", body: "Ukwuani ceremony repertoire — the music that carries an owha, a naming, a title-taking or a homecoming.", icon: "kola" },
+  { title: "Private & corporate", body: "Anniversaries, launches and state occasions, performed by a full live dance band.", icon: "spark" },
 ];
 
 export const FAQ = [
-  {
-    q: "How do we book the band?",
-    a: "Send an enquiry with your date, venue or city, event type and expected audience. The band's management confirms availability and fees directly, usually within 48 hours.",
-  },
-  {
-    q: "How large is the band?",
-    a: "The full De Eze Ewenwata Dance Band of Africa travels with vocalists, horns, guitars, bass, drums and traditional percussion. A reduced ensemble can be arranged for smaller venues.",
-  },
-  {
-    q: "Where does the band travel?",
-    a: "The band is based in Abbi, Delta State, and performs throughout Nigeria. International bookings are considered with advance notice.",
-  },
-  {
-    q: "Where can we hear the music?",
-    a: "The new album Nmor Na Kesu arrives on 12 December 2026. Earlier releases Atuwe Eka Uwa and Nne Bu Nne are on Boomplay and Audiomack — and two tracks from Nne Bu Nne play directly on this site from the Music page.",
-  },
+  { q: "How do we book the band?", a: "Send an enquiry with your date, venue or city, event type and expected audience. The band's management confirms availability and fees directly, usually within 48 hours." },
+  { q: "How large is the band?", a: "The full De Ezenwata Dance Band of Africa travels with vocalists, horns, guitars, bass, drums and traditional percussion. A reduced ensemble can be arranged for smaller venues." },
+  { q: "Where does the band travel?", a: "The band is based in Abbi, Delta State, and performs throughout Nigeria. International bookings are considered with advance notice." },
+  { q: "Where can we hear the music?", a: "The new album Nmor Na Kesu arrives on 12 December 2026. Earlier releases Atuwe Eka Uwa and Nne Bu Nne are on Boomplay and Audiomack — and two tracks from Nne Bu Nne play directly on this site from the Music page." },
 ];
