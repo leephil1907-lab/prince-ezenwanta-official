@@ -109,7 +109,7 @@ export function Wordmark({
       <Crest size={compact ? 34 : 42} className="wordmark-crest" />
       <span className="wordmark-text">
         <b>De Eze Ewenwata</b>
-        <small>Dance Band of Africa</small>
+        <small>Dance Band Of Africa</small>
       </span>
     </span>
   );
