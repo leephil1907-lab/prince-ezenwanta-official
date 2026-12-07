@@ -293,7 +293,7 @@ export default async function InfoPage({ params }: { params: Promise<{ slug: str
                     <div style={{ padding: "18px 22px" }}>
                       <span className="release-type">Album · {ALBUM.year}</span>
                       <h3 className="release-title" style={{ fontSize: 26 }}>{ALBUM.title}</h3>
-                      <p className="release-blurb">Out {ALBUM.releaseDateLabel} — full details and countdown.</p>
+                      <p className="release-blurb">Release date: {ALBUM.releaseDateLabel}. Full release details and official streaming profiles.</p>
                     </div>
                   </div>
                 </Link>
