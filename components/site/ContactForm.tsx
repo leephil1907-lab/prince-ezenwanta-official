@@ -40,14 +40,14 @@ export function ContactForm() {
       if (!res.ok || !json.ok) throw new Error(json.error ?? "Request failed");
       setStatus({
         state: "ok",
-        message: "Thank you — your enquiry has reached the band. Management will reply directly.",
+        message: "Your enquiry has been saved. For urgent confirmation, contact the band directly on WhatsApp.",
       });
       form.reset();
     } catch {
       setStatus({
         state: "error",
         message:
-          "The form could not be sent just now. Please message the band on WhatsApp or email instead — the details are on this page.",
+          error instanceof Error ? error.message : "The form could not be sent just now. Please message the band on WhatsApp or email instead.",
       });
     }
   }
