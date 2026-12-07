@@ -74,7 +74,7 @@ const PAGES: Record<string, Page> = {
       },
       {
         heading: "Now playing on this site",
-        body: "Two songs from the Nne Bu Nne EP — Nne Bu Nne and Ife Chukwu Deni — stream below through the band's official player. Nothing is re-hosted: every play is counted on the band's own profile, so listening here supports the music directly.",
+        body: "Explore the band's growing catalogue. Verified Audiomack uploads can be played directly on this site; additional titles are listed in the archive while their official audio links are being confirmed.",
       },
     ],
   },
@@ -264,15 +264,15 @@ export default async function InfoPage({ params }: { params: Promise<{ slug: str
                   Listen now.
                 </h2>
                 <p className="lede" style={{ marginTop: 12 }}>
-                  Press play on any track — it streams from the band&rsquo;s official Audiomack
-                  profile. This list syncs itself from Audiomack, so every new upload appears here
-                  automatically.
+                  Search the catalogue, filter songs that are ready to stream, or browse the wider
+                  archive. Verified Audiomack uploads play here; unlinked entries remain clearly
+                  marked until their official recordings are confirmed.
                 </p>
               </Reveal>
               <div className="sync-note">
                 <span className="sync-dot" aria-hidden="true" />
-                Synced from the band&rsquo;s Audiomack profile — new uploads appear here within
-                30 minutes, automatically.
+                Official Audiomack uploads sync automatically. Archive entries are shown separately
+                until a verified listening link is available.
               </div>
               <TrackPlayer tracks={await getCatalogue()} />
             </div>
