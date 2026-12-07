@@ -2,10 +2,13 @@ import pg from "pg";
 
 const { Pool } = pg;
 
-type DbGlobal = typeof globalThis & { __princeEzenwantaPool?: InstanceType<typeof Pool> };
-const globalForDb = globalThis as DbGlobal;
+type PoolType = InstanceType<typeof Pool>;
+type DbGlobal = typeof globalThis & { __princeEzenwantaPool?: PoolType };
 
-function createPool() {
+function getPool(): PoolType {
+  const globalForDb = globalThis as DbGlobal;
+  if (globalForDb.__princeEzenwantaPool) return globalForDb.__princeEzenwantaPool;
+
   const connectionString = process.env.DATABASE_URL;
   if (!connectionString) {
     throw new Error("DATABASE_URL is not configured");
@@ -27,11 +30,18 @@ function createPool() {
     console.error("[postgres] idle client error", error);
   });
 
+  globalForDb.__princeEzenwantaPool = pool;
   return pool;
 }
 
-export const db = globalForDb.__princeEzenwantaPool ?? createPool();
-
-if (process.env.NODE_ENV !== "production") {
-  globalForDb.__princeEzenwantaPool = db;
-}
+/**
+ * Lazily create the connection pool so Next.js can compile the app without
+ * requiring a live database during the build phase.
+ */
+export const db = new Proxy({} as PoolType, {
+  get(_target, property) {
+    const pool = getPool();
+    const value = Reflect.get(pool, property, pool);
+    return typeof value === "function" ? value.bind(pool) : value;
+  },
+});
