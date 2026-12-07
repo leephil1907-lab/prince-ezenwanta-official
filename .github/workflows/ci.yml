@@ -26,7 +26,7 @@ jobs:
     env:
       DATABASE_URL: postgresql://postgres:postgres@localhost:5432/prince_ezenwanta
       PGSSLMODE: disable
-      NEXT_PUBLIC_SITE_URL: https://deezeewenwata.com
+      NEXT_PUBLIC_SITE_URL: https://deezeewenwata.com\n      ADMIN_USERNAME: ci-admin\n      ADMIN_PASSWORD: ci-password
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
