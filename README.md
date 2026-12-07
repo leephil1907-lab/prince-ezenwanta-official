@@ -49,7 +49,7 @@ The migration runner applies ordered SQL files in `migrations/` once, records th
 
 The repository includes `render.yaml`. Connect the repository to Render and create a Blueprint from the branch containing this file.
 
-The Blueprint creates a Render Project named **Prince Ezenwanta Official**, with a **Production** environment and private-network isolation. It provisions:
+The Blueprint creates a Render Project named **Prince Ezenwanta Official** with a **Production** environment. The database is reachable over Render's private internal network, while its public IP allow-list is empty. It provisions:
 - A paid **Starter** Node web service in Frankfurt (0.5 CPU / 512 MB RAM).
 - A private **Basic-256mb** PostgreSQL 18 database in Frankfurt with 1 GB initial storage.
 - Internal `DATABASE_URL` wiring; no public database IP allow-list entries.
