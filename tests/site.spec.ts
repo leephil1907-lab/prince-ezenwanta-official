@@ -28,13 +28,15 @@ test("database-backed health endpoint is ready", async ({ request }) => {
 
 for (const route of routes) {
   test(`page renders without horizontal overflow: ${route}`, async ({ page }) => {
-    await page.setViewportSize({ width: 390, height: 844 });
-    const response = await page.goto(route, { waitUntil: "domcontentloaded" });
-    expect(response?.status()).toBe(200);
-    await expect(page.locator("main")).toBeVisible();
-    await expect(page.locator("h1").first()).toBeVisible();
-    const width = await page.evaluate(() => document.documentElement.scrollWidth);
-    expect(width).toBeLessThanOrEqual(390);
+    for (const viewportWidth of [320, 390, 768]) {
+      await page.setViewportSize({ width: viewportWidth, height: 844 });
+      const response = await page.goto(route, { waitUntil: "domcontentloaded" });
+      expect(response?.status()).toBe(200);
+      await expect(page.locator("main")).toBeVisible();
+      await expect(page.locator("h1").first()).toBeVisible();
+      const width = await page.evaluate(() => document.documentElement.scrollWidth);
+      expect(width).toBeLessThanOrEqual(viewportWidth);
+    }
   });
 }
 
@@ -97,4 +99,19 @@ test("private admin inbox is accessible with valid credentials", async ({ page }
   const response = await page.goto("/admin");
   expect(response?.status()).toBe(200);
   await expect(page.getByRole("heading", { name: "Enquiry inbox" })).toBeVisible();
+});
+
+test("security headers and canonical metadata are present", async ({ page }) => {
+  const response = await page.goto("/");
+  expect(response?.headers()["x-content-type-options"]).toBe("nosniff");
+  expect(response?.headers()["x-frame-options"]).toBe("DENY");
+  expect(response?.headers()["content-security-policy"]).toContain("frame-ancestors 'none'");
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /prince-ezenwanta-official\.onrender\.com/);
+});
+
+test("desktop layout fits a standard 1440px viewport", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  const width = await page.evaluate(() => document.documentElement.scrollWidth);
+  expect(width).toBeLessThanOrEqual(1440);
 });
