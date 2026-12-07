@@ -91,7 +91,11 @@ export async function POST(req: Request) {
     if (raw.length > 16_384) {
       return NextResponse.json({ ok: false, error: "Request is too large." }, { status: 413 });
     }
-    const parsed: unknown = JSON.parse(raw);\n    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {\n      return NextResponse.json({ ok: false, error: "Invalid request body." }, { status: 400 });\n    }\n    body = parsed as Payload;
+    const parsed: unknown = JSON.parse(raw);
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+      return NextResponse.json({ ok: false, error: "Invalid request body." }, { status: 400 });
+    }
+    body = parsed as Payload;
   } catch {
     return NextResponse.json({ ok: false, error: "Invalid request body." }, { status: 400 });
   }
@@ -181,7 +185,8 @@ export async function POST(req: Request) {
               eventDate ? `Date: ${eventDate}` : null,
               clean(body.location) || clean(body.city) ? `Where: ${clean(body.location, 160) || clean(body.city, 120)}` : null,
               message || null,
-            ].filter(Boolean).join("\n"),
+            ].filter(Boolean).join("
+"),
           }),
           signal: AbortSignal.timeout(5000),
         });
