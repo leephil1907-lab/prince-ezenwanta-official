@@ -17,13 +17,14 @@ const routes = [
   "/disclosure",
 ];
 
-test("database-backed health endpoint is ready", async ({ request }) => {
-  const response = await request.get("/api/health");
-  expect(response.status()).toBe(200);
-  await expect(response.json()).resolves.toMatchObject({
-    status: "ok",
-    database: "connected",
-  });
+test("liveness and PostgreSQL readiness endpoints are healthy", async ({ request }) => {
+  const live = await request.get("/api/health");
+  expect(live.status()).toBe(200);
+  await expect(live.json()).resolves.toMatchObject({ status: "ok", service: "web" });
+
+  const ready = await request.get("/api/ready");
+  expect(ready.status()).toBe(200);
+  await expect(ready.json()).resolves.toMatchObject({ status: "ready", database: "connected" });
 });
 
 for (const route of routes) {
