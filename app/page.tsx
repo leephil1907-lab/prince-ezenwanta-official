@@ -172,7 +172,7 @@ export default function HomePage() {
         <div className="shell launch-grid">
           <Reveal className="launch-art" y={34}>
             <div className="launch-art-frame">
-              <span className="launch-badge">Out 12 · 12 · 26</span>
+              <span className="launch-badge">{Date.now() < new Date(ALBUM.releaseDate).getTime() ? `Coming · ${ALBUM.releaseDateLabel}` : "Out now"}</span>
               <Image
                 src={ALBUM.cover}
                 alt={`Album cover: ${ALBUM.title} by ${SITE.artist}`}
