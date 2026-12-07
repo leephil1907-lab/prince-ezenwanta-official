@@ -123,7 +123,7 @@ export type SocialLink = {
   note?: string;
 };
 
-const BOOMPLAY_ARTIST_URL = "https://www.boomplay.com/share/artist/EQJAAtOPv8F5pXbkpGfsgPAA";
+const BOOMPLAY_ARTIST_URL = "https://www.boomplay.com/share/artist/EQJj86GS8OgEJE3xtdPylMFP?share_platform=an&srList=ANDROID&srModel=COPYLINK&share_channel=copylink&share_content=artist";
 
 export const STREAMING: SocialLink[] = [
   {
