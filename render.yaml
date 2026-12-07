@@ -2,8 +2,6 @@ projects:
   - name: Prince Ezenwanta Official
     environments:
       - name: Production
-        networking:
-          isolation: enabled
         services:
           - type: web
             name: prince-ezenwanta-official
