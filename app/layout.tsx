@@ -88,7 +88,7 @@ const orgJsonLd = {
       "@type": "MusicGroup",
       "@id": `${SITE.url}#band`,
       name: SITE.name,
-      alternateName: "De Ezenwanta Dance Band of Africa",
+      alternateName: "De Ezenwata Dance Band of Africa",
       url: SITE.url,
       genre: ["Ukwuani highlife", "Traditional Nigerian music", "Dance band"],
       foundingLocation: {
