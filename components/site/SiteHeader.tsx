@@ -80,7 +80,7 @@ export function SiteHeader() {
     <>
       <header className="hdr" data-scrolled={scrolled} data-open={open}>
         <div className="hdr-inner">
-          <Link href="/" className="hdr-brand" aria-label="De Eze Ewenwata — home">
+          <Link href="/" className="hdr-brand" aria-label="Prince Udorji Achuka and De Ezenwata — home">
             <Wordmark compact />
           </Link>
 
