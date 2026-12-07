@@ -19,7 +19,9 @@ export const metadata: Metadata = {
   },
 };
 
-export const revalidate = 60;\n\nconst albumJsonLd = {
+export const revalidate = 60;
+
+const albumJsonLd = {
   "@context": "https://schema.org",
   "@type": "MusicAlbum",
   name: ALBUM.title,
