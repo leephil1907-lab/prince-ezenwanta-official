@@ -16,7 +16,7 @@ const securityHeaders = [
       "object-src 'none'",
       "script-src 'self' 'unsafe-inline'",
       "style-src 'self' 'unsafe-inline'",
-      "img-src 'self' data: blob: https://i.audiomack.com https://i.ytimg.com https://images.unsplash.com",
+      "img-src 'self' data: blob: https://i.audiomack.com https://*.audiomack.com https://audiomack.com https://i.ytimg.com https://images.unsplash.com",
       "font-src 'self' data:",
       "connect-src 'self' https://audiomack.com https://*.audiomack.com",
       "frame-src https://audiomack.com https://*.audiomack.com https://www.youtube-nocookie.com https://www.youtube.com",
@@ -32,6 +32,8 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       { protocol: "https", hostname: "images.unsplash.com" },
       { protocol: "https", hostname: "i.audiomack.com", pathname: "/**" },
+      { protocol: "https", hostname: "**.audiomack.com", pathname: "/**" },
+      { protocol: "https", hostname: "audiomack.com", pathname: "/**" },
     ],
   },
   async headers() {
