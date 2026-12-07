@@ -66,7 +66,7 @@ Before attaching the production domain, set `NEXT_PUBLIC_SITE_URL` to the verifi
 
 ### Database and enquiries
 
-The database schema is in `migrations/001_initial.sql`. Render runs `npm run db:migrate` before each deploy. The enquiry API validates payloads, enforces shared PostgreSQL-backed rate limits, stores leads with parameterized SQL, and stores only a SHA-256 hash of the source IP. The service-role Supabase variables are not used.
+The database schema is in `migrations/001_initial.sql`. Render runs `npm run db:migrate` before each deploy. The enquiry API validates payloads, enforces shared PostgreSQL-backed rate limits, stores leads with parameterized SQL, and stores only a SHA-256 hash of the source IP. No Supabase configuration is required.
 
 The health endpoint `/api/health` checks PostgreSQL connectivity. Render routes traffic only after the endpoint returns HTTP 200.\n\nThe private `/admin` enquiry inbox is protected by HTTP Basic Authentication in Next.js `proxy.ts`, is not linked from public navigation, and is excluded from robots indexing. Render generates the initial `ADMIN_PASSWORD`; the username is `band-admin`. Read the generated password from the Render service environment and rotate it if access needs to change. The inbox displays the latest 100 submissions; it is read-only.
 
