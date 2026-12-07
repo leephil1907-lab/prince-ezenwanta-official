@@ -11,12 +11,12 @@
 export const SITE = {
   /** Canonical production URL. Override with NEXT_PUBLIC_SITE_URL in production. */
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://prince-ezenwanta-official.onrender.com",
-  name: "Prince Udorji Achuka and De Eze Ewenwata Dance Band of Africa",
+  name: "Prince Udorji Achuka and De Eze Ewenwata Dance Band Of Africa",
   shortName: "De Eze Ewenwata",
   artist: "Prince Udorji Achuka",
   tagline: "The Voice of Ukwuani Heritage",
   description:
-    "The official home of Prince Udorji Achuka and De Eze Ewenwata Dance Band of Africa — Ukwuani highlife, dance-band tradition and living heritage from Abbi, Delta State, Nigeria.",
+    "The official home of Prince Udorji Achuka and De Eze Ewenwata Dance Band Of Africa — Ukwuani highlife, dance-band tradition and living heritage from Abbi, Delta State, Nigeria.",
   region: "Abbi, Delta State, Nigeria",
   address: {
     street: "No. 3 Ebokubor Street",
@@ -65,7 +65,7 @@ export const ALBUM = {
   disc: "/images/albums/nmor-na-kesu-disc.webp",
   tracks: [] as string[],
   blurb:
-    "The new album from Prince Udorji Achuka and De Eze Ewenwata Dance Band of Africa. Ukwuani highlife, live horns and dance-band percussion, recorded with the living dance-band line-up.",
+    "The new album from Prince Udorji Achuka and De Eze Ewenwata Dance Band Of Africa. Ukwuani highlife, live horns and dance-band percussion, recorded with the living dance-band line-up.",
 } as const;
 
 export type ReleaseItem = {
