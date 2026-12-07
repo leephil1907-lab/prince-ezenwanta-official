@@ -16,7 +16,7 @@ export function PaletteButton({
     <button
       type="button"
       className={className}
-      onClick={() => window.dispatchEvent(new Event("ewenwata:palette"))}
+      onClick={() => window.dispatchEvent(new Event("ezenwata:palette"))}
     >
       <svg
         width="13"
