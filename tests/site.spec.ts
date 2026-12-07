@@ -85,3 +85,16 @@ test("unknown routes return a branded 404", async ({ page }) => {
   expect(response?.status()).toBe(404);
   await expect(page.getByRole("heading", { level: 1 })).toContainText("This page");
 });
+
+test("private admin inbox requires authentication", async ({ page }) => {
+  const response = await page.goto("/admin");
+  expect(response?.status()).toBe(401);
+});
+
+test("private admin inbox is accessible with valid credentials", async ({ page }) => {
+  const credentials = Buffer.from("ci-admin:ci-password").toString("base64");
+  await page.setExtraHTTPHeaders({ Authorization: `Basic ${credentials}` });
+  const response = await page.goto("/admin");
+  expect(response?.status()).toBe(200);
+  await expect(page.getByRole("heading", { name: "Enquiry inbox" })).toBeVisible();
+});
