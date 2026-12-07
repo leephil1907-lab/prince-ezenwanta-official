@@ -474,8 +474,12 @@ export default async function HomePage() {
             </h2>
           </Reveal>
           <StaggerGroup className="release-grid">
-            {RELEASES.map((r) => {\n              const isUpcoming = r.title === ALBUM.title\n                ? Date.now() < new Date(ALBUM.releaseDate).getTime()\n                : r.status === "upcoming";\n              return (
-              <StaggerItem key={r.title}>
+            {RELEASES.map((r) => {
+              const isUpcoming = r.title === ALBUM.title
+                ? Date.now() < new Date(ALBUM.releaseDate).getTime()
+                : r.status === "upcoming";
+              return (
+                <StaggerItem key={r.title}>
                 <Link href={r.href} className="card release">
                   <div className="release-art">
                     {isUpcoming && (
@@ -500,7 +504,8 @@ export default async function HomePage() {
                   </div>
                 </Link>
               </StaggerItem>
-            ))}
+              );
+            })}
           </StaggerGroup>
         </div>
       </section>
