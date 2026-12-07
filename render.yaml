@@ -16,7 +16,10 @@ services:
       - key: NODE_VERSION
         value: 22.16.0
       - key: NEXT_PUBLIC_SITE_URL
-        value: https://prince-ezenwanta-official.onrender.com
+        fromService:
+          type: web
+          name: prince-ezenwanta-official
+          envVarKey: RENDER_EXTERNAL_URL
       - key: DATABASE_URL
         fromDatabase:
           name: prince-ezenwanta-postgres
