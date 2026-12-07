@@ -26,8 +26,8 @@ export const metadata: Metadata = {
   creator: SITE.artist,
   keywords: [
     "Prince Udorji Achuka",
-    "De Eze Ewenwata",
-    "De Eze Ewenwata Dance Band of Africa",
+    "De Ezenwata",
+    "De Ezenwata Dance Band of Africa",
     "Ukwuani music",
     "Delta State highlife",
     "Nigerian dance band",
@@ -76,7 +76,7 @@ export const viewport: Viewport = {
 const SOCIALS_URLS = [
   "https://youtube.com/@ezenwantabandofafrica",
   "https://www.tiktok.com/@de_ezenwatabandofafrica",
-  "https://www.boomplay.com/share/shareUser/197465343",
+  "https://www.boomplay.com/share/artist/EQJj86GS8OgEJE3xtdPylMFP?share_platform=an&srList=ANDROID&srModel=COPYLINK&share_channel=copylink&share_content=artist",
   "https://audiomack.com/ezenwatadancebandofafrica",
   "https://maps.app.goo.gl/XpDd6cPJeHY1jADK7",
 ];
