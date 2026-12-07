@@ -11,7 +11,7 @@
 
 import { CONTACT_CHANNELS, SITE } from "@/lib/site";
 
-export const LEGAL_UPDATED = "6 December 2026";
+export const LEGAL_UPDATED = "7 December 2026";
 export const LEGAL_CONTACT = SITE.email;
 export const LEGAL_WHATSAPP = CONTACT_CHANNELS.find((c) => c.icon === "whatsapp")?.href ?? "";
 
@@ -111,7 +111,7 @@ export const PRIVACY: LegalPage = {
         },
         {
           kind: "p",
-          text: "Two small items are stored in your own browser and never sent to us: a session flag that remembers the opening animation has played, and your reduced-motion or theme preference where your device provides one. Clearing your browser data removes them.",
+          text: "A session flag is stored in your browser to remember that the opening animation has played. It is not sent to us and expires when the browser session ends.",
         },
       ],
     },
