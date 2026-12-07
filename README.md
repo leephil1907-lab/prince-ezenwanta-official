@@ -1,6 +1,6 @@
-# De Eze Ewenwata Dance Band of Africa — Official Website
+# Prince Udorji Achuka and De Ezenwata Dance Band of Africa — Official Website
 
-The official site for **Prince Udorji Achuka** and **De Eze Ewenwata Dance Band of Africa** —
+The official site for **Prince Udorji Achuka** and **De Ezenwata Dance Band of Africa** —
 Ukwuani highlife and dance-band heritage from Delta State, Nigeria.
 
 Built around the album launch of **Nmor Na Kesu** (12 December 2026).
