@@ -96,11 +96,11 @@ const PAGES: Record<string, Page> = {
   gallery: {
     title: "Gallery",
     accent: "Moments, people and the culture.",
-    intro: "A visual archive of the band's performances, people and journey.",
+    intro: "A growing visual archive of the band, its founder and its music.",
     sections: [
       {
         heading: "An authentic archive",
-        body: "The gallery features original photographs from the band and its performances. Images are supplied or approved by the family and the band so the archive reflects the real people and events.",
+        body: "The current collection includes the official album artwork and a portrait of Prince Udorji Achuka. Performance photographs will be added as the family supplies and approves them, so the archive reflects real people and events.",
       },
       {
         heading: "Contribute to the collection",
