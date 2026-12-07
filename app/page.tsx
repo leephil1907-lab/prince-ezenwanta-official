@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import "./pages.css";
-import { ALBUM, FANS_CLUB, RELEASES, SERVICES, SITE, STATS, STREAMING, SUPPORT } from "@/lib/site";
+import { ALBUM, FANS_CLUB, RELEASES, SERVICES, SITE, STATS, STREAMING, SUPPORT, TRACKS } from "@/lib/site";
 
 import { CulturalIcon, SERVICE_ICONS, type CulturalKey } from "@/components/site/CulturalIcon";
 import { AmbientLight, Beam, CinemaWipe, Drift, KineticLines, NumberRoll, Rule } from "@/components/motion/Cinematic";
@@ -73,8 +73,8 @@ const HERITAGE: { mark: CulturalKey; title: string; body: string }[] = [
   },
 ];
 
-export default async function HomePage() {
-  const tracks = await getCatalogue();
+export default function HomePage() {
+  const tracks = TRACKS;
   return (
     <>
       {/* ---------------------------------------------------------------- HERO */}
