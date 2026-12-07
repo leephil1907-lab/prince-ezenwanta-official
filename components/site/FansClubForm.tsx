@@ -18,14 +18,24 @@ export function FansClubForm() {
       const res = await fetch("/api/enquiry", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...data, kind: "fansclub", message: `Fans club application — tier: ${data.tier ?? "Member"}. ${data.message ?? ""}` }),
+        body: JSON.stringify({
+          ...data,
+          kind: "fansclub",
+          message: `Fans club application — tier: ${data.tier ?? "Member"}. ${data.message ?? ""}`,
+        }),
       });
       const json = (await res.json()) as { ok?: boolean; error?: string };
       if (!res.ok || !json.ok) throw new Error(json.error ?? "Request failed");
-      setStatus({ state: "ok", message: "Welcome to the family. The club will confirm your membership by email." });
+      setStatus({
+        state: "ok",
+        message: "Your application has been received. The club will contact you using the details provided.",
+      });
       form.reset();
-    } catch {
-      setStatus({ state: "error", message: "Could not send just now — please message the club on WhatsApp instead." });
+    } catch (error) {
+      setStatus({
+        state: "error",
+        message: error instanceof Error ? error.message : "Could not send your application. Please contact the club on WhatsApp.",
+      });
     }
   }
 
@@ -49,9 +59,9 @@ export function FansClubForm() {
         <div className="field">
           <label htmlFor="f-tier">Membership</label>
           <select id="f-tier" name="tier" defaultValue="Member">
-            {FANS_CLUB.tiers.map((t) => (
-              <option key={t.name} value={t.name}>
-                {t.name} — {t.price}
+            {FANS_CLUB.tiers.map((tier) => (
+              <option key={tier.name} value={tier.name}>
+                {tier.name} — {tier.price}
               </option>
             ))}
           </select>
