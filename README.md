@@ -49,18 +49,18 @@ The migration runner applies ordered SQL files in `migrations/` once, records th
 
 The repository includes `render.yaml`. Connect the repository to Render and create a Blueprint from the branch containing this file.
 
-The Blueprint provisions:
+The Blueprint creates a Render Project named **Prince Ezenwanta Official**, with a **Production** environment and private-network isolation. It provisions:
 - A paid **Starter** Node web service in Frankfurt (0.5 CPU / 512 MB RAM).
 - A private **Basic-256mb** PostgreSQL 18 database in Frankfurt with 1 GB initial storage.
 - Internal `DATABASE_URL` wiring; no public database IP allow-list entries.
 - A pre-deploy migration command, HTTP health check, and 120-second graceful shutdown window.
-- Automatic deploys on commits to the configured branch.
+- Automatic deploys from the configured branch only after GitHub checks pass.
 
 The Starter web plan is always-on and does not idle-suspend like a Free web service. Render can still restart an instance for deployments, maintenance or infrastructure events; the health check and zero-downtime deploy flow reduce user-visible interruptions.
 
 ### Required Render configuration
 
-The Blueprint supplies `DATABASE_URL` from the private database. `NODE_ENV`, `NODE_VERSION`, `PGSSLMODE`, and `NEXT_PUBLIC_SITE_URL` are set in the Blueprint.
+The Blueprint supplies `DATABASE_URL` from the private database and derives `NEXT_PUBLIC_SITE_URL` from Render's assigned external URL. `NODE_ENV`, `NODE_VERSION`, `PGSSLMODE`, and the generated admin credentials are set in the Blueprint.
 
 Before attaching the production domain, set `NEXT_PUBLIC_SITE_URL` to the verified HTTPS origin. The current default is the Render subdomain. Configure `ENQUIRY_WEBHOOK_URL` if management needs an external notification for each saved enquiry; without it, enquiries are stored in PostgreSQL but no email or webhook notification is sent.
 
