@@ -34,7 +34,7 @@ export default function HomePage() {
         <div className="home-hero-content">
           <span className="home-kicker">The official website · Abbi, Delta State</span>
           <h1 id="home-title">Prince Udorji<br />Achuka</h1>
-          <p className="home-band-name">And De Eze Ewenwata Dance Band of Africa</p>
+          <p className="home-band-name">And De Eze Ewenwata Dance Band Of Africa</p>
           <p className="home-tagline">The Voice of Ukwuani Heritage</p>
           <div className="home-actions">
             <Link href="/music" className="home-button home-button-gold">Explore the music</Link>
