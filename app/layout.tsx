@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import "./motion.css";
 import "./cinema.css";
+import "./refined.css";
 import { sans, display } from "@/lib/fonts";
 import { SITE } from "@/lib/site";
 import { SiteHeader } from "@/components/site/SiteHeader";
