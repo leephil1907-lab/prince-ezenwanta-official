@@ -53,9 +53,7 @@ export function TrackPlayer({ tracks }: { tracks: Track[] }) {
                 <div>
                   <h3 className="track-title">{t.title}</h3>
                   <p className="track-meta">
-                    {t.release} · {t.year}
-                    {t.duration ? ` · ${t.duration}` : ""}
-                    {t.note ? ` · ${t.note}` : ""}
+                    {[t.release, t.year, t.duration, t.note].filter(Boolean).join(" · ")}
                   </p>
                 </div>
 
@@ -93,6 +91,9 @@ export function TrackPlayer({ tracks }: { tracks: Track[] }) {
                       <span>YouTube</span>
                       <Arrow />
                     </a>
+                  )}
+                  {!t.embedUrl && !t.audiomackUrl && !t.youtubeId && (
+                    <span className="track-meta">Audio link pending verification</span>
                   )}
                 </div>
               </div>
