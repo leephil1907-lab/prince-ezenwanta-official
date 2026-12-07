@@ -39,6 +39,7 @@ export default function HomePage() {
           <div className="home-actions">
             <Link href="/music" className="home-button home-button-gold">Explore the music</Link>
             <Link href="/contact" className="home-button home-button-outline">Book the band</Link>
+            <a href={`https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent("Hello, I found the official Ezenwata website and would like to connect with the band.")}`} target="_blank" rel="noopener noreferrer" className="home-button home-button-whatsapp"><BrandIcon icon="whatsapp" size={17} /> WhatsApp the band</a>
           </div>
         </div>
         <div className="home-hero-index"><span>01</span><i /> Ukwuani highlife · Living heritage</div>
@@ -79,14 +80,25 @@ export default function HomePage() {
         <div className="home-booking-side"><p>For cultural celebrations, weddings, ceremonies and event bookings, contact the band directly.</p><Link href="/contact" className="home-button home-button-gold">Contact & bookings</Link></div>
       </section>
 
-      <section className="home-listen" aria-label="Official streaming profiles">
-        <span className="home-kicker">Listen and follow</span>
-        <div className="home-stream-links">
-          {STREAMING.map((platform) => (
-            <a key={platform.label} href={platform.href} target="_blank" rel="noopener noreferrer">
-              <BrandIcon icon={platform.icon} size={17} /> {platform.label} <span aria-hidden="true">↗</span>
+      <section className="home-listen" aria-labelledby="home-listen-title">
+        <div className="home-listen-heading">
+          <span className="home-kicker">Official artist profiles</span>
+          <h2 id="home-listen-title">Follow the music.<br /><em>Keep the culture moving.</em></h2>
+          <p>Follow Prince Udorji Achuka and De Eze Ewenwata Dance Band Of Africa on the band's official streaming profiles. Stream releases, follow the artist pages and share the music.</p>
+        </div>
+        <div className="home-listen-actions">
+          {STREAMING.filter((platform) => platform.icon === "boomplay" || platform.icon === "audiomack").map((platform) => (
+            <a key={platform.label} href={platform.href} target="_blank" rel="noopener noreferrer" className={`home-platform-card home-platform-${platform.icon}`}>
+              <span className="home-platform-mark"><BrandIcon icon={platform.icon} size={28} /></span>
+              <span className="home-platform-copy"><small>Official artist profile</small><b>{platform.label}</b><span>{platform.icon === "boomplay" ? "Follow and stream on Boomplay" : "Listen and follow on Audiomack"}</span></span>
+              <span className="home-platform-arrow" aria-hidden="true">↗</span>
             </a>
           ))}
+          <a href={`https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent("Hello, I found the official Ezenwata website and would like to connect with the band.")}`} target="_blank" rel="noopener noreferrer" className="home-platform-card home-platform-whatsapp">
+            <span className="home-platform-mark"><BrandIcon icon="whatsapp" size={27} /></span>
+            <span className="home-platform-copy"><small>Direct contact</small><b>WhatsApp</b><span>Message the band and management</span></span>
+            <span className="home-platform-arrow" aria-hidden="true">↗</span>
+          </a>
         </div>
       </section>
     </div>
