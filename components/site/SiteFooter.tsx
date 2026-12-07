@@ -20,7 +20,7 @@ export function SiteFooter() {
         </nav>
         <nav className="site-footer-links" aria-label="Listen">
           <b>Listen</b>
-          {STREAMING.map((item) => <a key={item.label} href={item.href} target="_blank" rel="noopener noreferrer">{item.label}</a>)}
+          {STREAMING.map((item) => <a className="footer-stream-link" key={item.label} href={item.href} target="_blank" rel="noopener noreferrer"><BrandIcon icon={item.icon} size={15} /> <span>{item.label}</span></a>)}
           <Link href="/contact">Bookings</Link>
         </nav>
         <div className="site-footer-connect">
@@ -28,7 +28,7 @@ export function SiteFooter() {
           <div className="site-footer-socials">
             {SOCIALS.map((item) => <a key={item.label} href={item.href} target="_blank" rel="noopener noreferrer" aria-label={item.label} title={item.label}><BrandIcon icon={item.icon} size={17} /></a>)}
           </div>
-          <a href={`https://wa.me/${SITE.whatsapp}`} target="_blank" rel="noopener noreferrer" className="site-footer-whatsapp">WhatsApp the band ↗</a>
+          <a href={`https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent("Hello, I found the official Ezenwata website and would like to connect with the band.")}`} target="_blank" rel="noopener noreferrer" className="site-footer-whatsapp"><BrandIcon icon="whatsapp" size={16} /> <span>Chat with the band on WhatsApp</span> <span aria-hidden="true">↗</span></a>
         </div>
       </div>
       <div className="site-footer-bottom">
