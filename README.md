@@ -155,46 +155,33 @@ flagged on-page for the band to confirm before launch: the enquiry **retention p
 
 ## Environment variables
 
-Copy `.env.example` to `.env.local`. All are optional for local development.
+Copy `.env.example` to `.env.local`. All values are optional for local development; the three production values below are required for enquiry submissions.
 
 | Variable | Purpose |
 |---|---|
 | `NEXT_PUBLIC_SITE_URL` | Canonical URL used by metadata, sitemap and robots |
-| `SUPABASE_URL` | Enables storing enquiries |
-| `SUPABASE_SERVICE_ROLE_KEY` | Server-only key for inserting enquiries |
-| `ENQUIRY_WEBHOOK_URL` | Optional Slack/webhook notification per enquiry |
+| `SUPABASE_URL` | Supabase project URL; required in production |
+| `SUPABASE_SERVICE_ROLE_KEY` | Server-only key for storing enquiries and invoking the rate-limit RPC |
+| `ENQUIRY_WEBHOOK_URL` | Optional notification webhook |
 
-Without Supabase configured, the enquiry endpoint still validates and returns success but
-only logs the lead — so the form is usable before the database exists.
+In local development without Supabase, submissions are logged to the server console. Production requests require Supabase and return an error if the submission cannot be stored.
 
-### Supabase table
+### Supabase setup
 
-```sql
-create table enquiries (
-  id uuid primary key default gen_random_uuid(),
-  name text not null,
-  email text not null,
-  phone text,
-  event_date date,
-  event_type text,
-  location text,
-  message text not null,
-  source_ip text,
-  created_at timestamptz default now()
-);
-
-alter table enquiries enable row level security;
--- no anon policies: writes happen only through the service role on the server
-```
+Apply `supabase/migrations/20261207000000_enquiries_and_rate_limits.sql` in the Supabase SQL editor before deploying. The migration creates or updates the enquiries table, enables row-level security, and installs the atomic shared rate-limit function. Do not use a separate, abbreviated table definition.
 
 ---
 
-## Deploying to Vercel
+## Deploying to Render
 
-1. Push the repo to GitHub.
-2. Vercel → **Add New Project** → import the repo. Framework is detected as Next.js.
-3. Add the environment variables above (Production + Preview).
-4. Deploy, then add the custom domain under **Settings → Domains**.
+1. Create a **Web Service** in Render and connect this repository.
+2. Select the `main` branch and use the Node runtime.
+3. Set **Build Command** to `npm ci && npm run build` and **Start Command** to `npm start`.
+4. Use Node 20 or newer. Add `NEXT_PUBLIC_SITE_URL`, `SUPABASE_URL`, and `SUPABASE_SERVICE_ROLE_KEY`; add `ENQUIRY_WEBHOOK_URL` only if notifications are required.
+5. Apply the Supabase migration above before enabling production enquiries.
+6. Deploy, configure the custom domain, and set `NEXT_PUBLIC_SITE_URL` to the final HTTPS origin.
+
+Production rate limiting is shared across instances through Supabase. The in-memory limiter is used only for local development. Paid fans-club tiers are arranged manually with the club; this website does not process payments.
 
 ---
 
