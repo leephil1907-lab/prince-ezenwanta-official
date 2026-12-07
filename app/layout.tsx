@@ -183,7 +183,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <ScrollProgress />
         <SiteHeader />
         <PageTransition>
-          <main id="main">{children}</main>
+          <div id="main">{children}</main>
         </PageTransition>
         <SiteFooter />
         <script
