@@ -1,18 +1,14 @@
+import { createHash } from "node:crypto";
 import { NextResponse } from "next/server";
 import { SITE } from "@/lib/site";
 
 /**
- * Enquiry endpoint — one route, three kinds of lead:
- *   kind = "booking"      → /contact        (Event date, venue, audience)
- *   kind = "partnership"  → (reserved — sponsorship pages withdrawn for now)
- *   kind = "fansclub"     → /fans-club      (City / chapter, tier)
- *
- * Validates server-side, blocks bots with a honeypot, rate-limits per IP,
- * stores in Supabase when configured, and optionally notifies a webhook.
+ * Enquiry endpoint for booking, partnership and fans-club applications.
+ * Production requires Supabase so submissions are never silently discarded.
+ * Rate limiting is atomic and shared across instances through a Supabase RPC.
  */
 
 type Kind = "booking" | "partnership" | "fansclub";
-
 type Payload = {
   kind?: Kind;
   name?: string;
@@ -26,24 +22,13 @@ type Payload = {
   package?: string;
   city?: string;
   tier?: string;
-  /** honeypots */
   company?: string;
   website?: string;
 };
 
-const WINDOW_MS = 60_000;
+const WINDOW_SECONDS = 60;
 const MAX_PER_WINDOW = 4;
-const hits = new Map<string, number[]>();
-
-function rateLimited(ip: string) {
-  const now = Date.now();
-  const arr = (hits.get(ip) ?? []).filter((t) => now - t < WINDOW_MS);
-  arr.push(now);
-  hits.set(ip, arr);
-  if (hits.size > 5000) hits.clear();
-  return arr.length > MAX_PER_WINDOW;
-}
-
+const localHits = new Map<string, number[]>();
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 function clean(value: unknown, max = 2000) {
@@ -51,19 +36,54 @@ function clean(value: unknown, max = 2000) {
   return value.trim().slice(0, max);
 }
 
-export async function POST(req: Request) {
-  const ip =
-    req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ??
-    req.headers.get("x-real-ip") ??
-    "unknown";
+function getClientIp(req: Request) {
+  // Render and common reverse proxies set x-forwarded-for. Use the first
+  // address supplied by the trusted edge; x-real-ip is the fallback.
+  return req.headers.get("x-forwarded-for")?.split(",")[0]?.trim()
+    || req.headers.get("x-real-ip")?.trim()
+    || "unknown";
+}
 
-  if (rateLimited(ip)) {
-    return NextResponse.json(
-      { ok: false, error: "Too many requests. Please try again in a minute." },
-      { status: 429 }
-    );
+async function isRateLimited(ip: string) {
+  const supabaseUrl = process.env.SUPABASE_URL;
+  const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+
+  if (supabaseUrl && supabaseKey) {
+    const ipHash = createHash("sha256").update(ip).digest("hex");
+    const response = await fetch(`${supabaseUrl}/rest/v1/rpc/check_enquiry_rate_limit`, {
+      method: "POST",
+      headers: {
+        apikey: supabaseKey,
+        Authorization: `Bearer ${supabaseKey}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        p_ip_hash: ipHash,
+        p_window_seconds: WINDOW_SECONDS,
+        p_max_requests: MAX_PER_WINDOW,
+      }),
+      cache: "no-store",
+    });
+    if (!response.ok) {
+      console.error("[enquiry] shared rate-limit check failed", response.status, await response.text());
+      throw new Error("Rate-limit service unavailable");
+    }
+    return (await response.json()) === true;
   }
 
+  // Local development fallback only. Production must use the shared store.
+  if (process.env.NODE_ENV === "production") {
+    throw new Error("Supabase is required for production enquiry handling");
+  }
+  const now = Date.now();
+  const recent = (localHits.get(ip) ?? []).filter((time) => now - time < WINDOW_SECONDS * 1000);
+  recent.push(now);
+  localHits.set(ip, recent);
+  if (localHits.size > 5000) localHits.clear();
+  return recent.length > MAX_PER_WINDOW;
+}
+
+export async function POST(req: Request) {
   let body: Payload;
   try {
     body = (await req.json()) as Payload;
@@ -71,14 +91,13 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: false, error: "Invalid request body." }, { status: 400 });
   }
 
-  // honeypot: silently accept and discard
+  // Honeypot: silently accept and discard automated submissions.
   if (clean(body.company) || clean(body.website)) {
     return NextResponse.json({ ok: true });
   }
 
   const kind: Kind =
     body.kind === "partnership" || body.kind === "fansclub" ? body.kind : "booking";
-
   const name = clean(body.name, 120);
   const email = clean(body.email, 180);
   const message = clean(body.message, 4000);
@@ -91,6 +110,22 @@ export async function POST(req: Request) {
     return NextResponse.json(
       { ok: false, error: `Please check the ${errors.join(" and ")} field(s).` },
       { status: 422 }
+    );
+  }
+
+  const ip = getClientIp(req);
+  try {
+    if (await isRateLimited(ip)) {
+      return NextResponse.json(
+        { ok: false, error: "Too many requests. Please try again in a minute." },
+        { status: 429 }
+      );
+    }
+  } catch (error) {
+    console.error("[enquiry] rate-limit service unavailable", error);
+    return NextResponse.json(
+      { ok: false, error: "Enquiries are temporarily unavailable. Please use the official WhatsApp contact." },
+      { status: 503 }
     );
   }
 
@@ -110,7 +145,6 @@ export async function POST(req: Request) {
     created_at: new Date().toISOString(),
   };
 
-  // ---- persist (Supabase REST, no extra dependency) ----------------------
   const supabaseUrl = process.env.SUPABASE_URL;
   const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
   let stored = false;
@@ -126,33 +160,34 @@ export async function POST(req: Request) {
           Prefer: "return=minimal",
         },
         body: JSON.stringify(record),
+        cache: "no-store",
       });
       stored = res.ok;
-      if (!res.ok) console.error("[enquiry] supabase insert failed", res.status, await res.text());
+      if (!res.ok) {
+        console.error("[enquiry] Supabase insert failed", res.status, await res.text());
+      }
     } catch (err) {
-      console.error("[enquiry] supabase request error", err);
+      console.error("[enquiry] Supabase request error", err);
     }
-  } else {
-    console.info(`[enquiry:${kind}] no Supabase env configured — logging lead only`, {
-      name,
-      email,
-      company: record.company_name || undefined,
-      package: record.package || undefined,
-    });
   }
 
-  // ---- optional notification webhook -------------------------------------
+  if (!stored) {
+    // Never report success for a lead that was not durably stored.
+    return NextResponse.json(
+      { ok: false, error: "Your enquiry could not be saved. Please contact the band on WhatsApp." },
+      { status: 503 }
+    );
+  }
+
   const webhook = process.env.ENQUIRY_WEBHOOK_URL;
   if (webhook) {
     const heading =
-      kind === "partnership"
-        ? "New sponsorship enquiry"
-        : kind === "fansclub"
-          ? "New fans club application"
+      kind === "partnership" ? "New partnership enquiry"
+        : kind === "fansclub" ? "New fans club application"
           : "New booking enquiry";
 
     try {
-      await fetch(webhook, {
+      const response = await fetch(webhook, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -167,18 +202,17 @@ export async function POST(req: Request) {
             record.event_type ? `Type: ${record.event_type}` : null,
             record.event_date ? `Date: ${record.event_date}` : null,
             record.location ? `Where: ${record.location}` : null,
-            message ? `\n${message}` : null,
-          ]
-            .filter(Boolean)
-            .join("\n"),
+            message ? `\\n${message}` : null,
+          ].filter(Boolean).join("\\n"),
         }),
       });
+      if (!response.ok) console.error("[enquiry] notification webhook failed", response.status);
     } catch (err) {
-      console.error("[enquiry] webhook failed", err);
+      console.error("[enquiry] notification webhook failed", err);
     }
   }
 
-  return NextResponse.json({ ok: true, stored, kind });
+  return NextResponse.json({ ok: true, stored: true, kind });
 }
 
 export async function GET() {
