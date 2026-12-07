@@ -23,7 +23,7 @@ export function Crest({
       viewBox="0 0 96 96"
       fill="none"
       role="img"
-      aria-label="De Ezenwata crest"
+      aria-label="De Eze Ewenwata crest"
       {...props}
     >
       {/* outer ring, broken into four arcs */}
@@ -108,7 +108,7 @@ export function Wordmark({
     <span className={`wordmark wordmark-${orientation}${compact ? " is-compact" : ""}`}>
       <Crest size={compact ? 34 : 42} className="wordmark-crest" />
       <span className="wordmark-text">
-        <b>De Eze Ezenwata</b>
+        <b>De Eze Ewenwata</b>
         <small>Dance Band of Africa</small>
       </span>
     </span>
