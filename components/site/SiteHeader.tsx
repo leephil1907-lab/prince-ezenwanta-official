@@ -120,7 +120,7 @@ export function SiteHeader() {
               ))}
             </div>
             <div className="hdr-socials">
-              {SOCIALS.slice(0, 2).map((s) => (
+              {SOCIALS.map((s) => (
                 <a
                   key={s.label}
                   href={s.href}
