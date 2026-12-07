@@ -3,7 +3,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import "./pages.css";
 import { ALBUM, FANS_CLUB, RELEASES, SERVICES, SITE, STATS, STREAMING, SUPPORT } from "@/lib/site";
-import { getCatalogue } from "@/lib/audiomack";
+
 import { CulturalIcon, SERVICE_ICONS, type CulturalKey } from "@/components/site/CulturalIcon";
 import { AmbientLight, Beam, CinemaWipe, Drift, KineticLines, NumberRoll, Rule } from "@/components/motion/Cinematic";
 import { HoverWords, Magnetic, TiltCard } from "@/components/motion/Interactive";
@@ -368,9 +368,8 @@ export default async function HomePage() {
                   Hear him now.
                 </h2>
                 <p className="lede" style={{ marginTop: 12 }}>
-                  {tracks.length} {tracks.length === 1 ? "song streams" : "songs stream"} straight
-                  from the band&rsquo;s official Audiomack profile — press play, no download. New
-                  uploads appear here on their own.
+                  Selected tracks from the band&rsquo;s official Audiomack profile. The full catalogue syncs
+                  on the Music page, where you can play each track.
                 </p>
               </Reveal>
             </div>
