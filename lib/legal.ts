@@ -130,7 +130,7 @@ export const PRIVACY: LegalPage = {
             "YouTube (Google) — the video player on the Videos page, loaded behind a click-to-play poster.",
             "Boomplay and TikTok — links out to the band's official profiles.",
             "Google Maps — a link to the band's business listing; we do not embed a map.",
-            "Our hosting and email providers, which process form data on our instructions so that enquiries reach the band.",
+            "Render, which hosts the website and stores enquiry records in its private PostgreSQL database. If management configures an external notification webhook, that provider receives the enquiry details needed for notification.",
           ],
         },
         {
@@ -145,7 +145,7 @@ export const PRIVACY: LegalPage = {
       blocks: [
         {
           kind: "p",
-          text: "We never sell your information and never share it for advertising. It is seen only by the band and by the service providers that host the site and deliver its email.",
+          text: "We never sell your information and never share it for advertising. Enquiry records are stored in the band's private Render PostgreSQL database. Database access is restricted to authorised account administrators. If an external notification webhook is configured, the relevant enquiry details are also sent to that provider.",
         },
         {
           kind: "p",
@@ -227,7 +227,7 @@ export const TERMS: LegalPage = {
       blocks: [
         {
           kind: "p",
-          text: "The name De Eze Ewenwata Dance Band of Africa, the crest and monogram, the photography, the artwork and the recordings are the band's property or are used with permission. You are welcome to share links and to quote short passages with credit; you may not copy the site wholesale, re-upload the music, or use the band's name and imagery to suggest an endorsement that does not exist.",
+          text: "The name De Ezenwata Dance Band of Africa, the crest and monogram, the photography, the artwork and the recordings are the band's property or are used with permission. You are welcome to share links and to quote short passages with credit; you may not copy the site wholesale, re-upload the music, or use the band's name and imagery to suggest an endorsement that does not exist.",
         },
         {
           kind: "p",
