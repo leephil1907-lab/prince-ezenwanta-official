@@ -10,7 +10,7 @@
 
 export const SITE = {
   /** Canonical production URL. Override with NEXT_PUBLIC_SITE_URL in production. */
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://prince-ezenwanta-official.onrender.com",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://prince-ezenwanta-official-ifxt.onrender.com",
   name: "Prince Udorji Achuka and De Eze Ewenwata Dance Band Of Africa",
   shortName: "De Eze Ewenwata",
   artist: "Prince Udorji Achuka",
