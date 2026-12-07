@@ -117,7 +117,9 @@ export function TrackPlayer({ tracks }: { tracks: Track[] }) {
                       frameBorder="0"
                       scrolling="no"
                       loading="lazy"
+                      referrerPolicy="strict-origin-when-cross-origin"
                       allow="autoplay"
+                      allowFullScreen
                     />
                   </motion.div>
                 )}
