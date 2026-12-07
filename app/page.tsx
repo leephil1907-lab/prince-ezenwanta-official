@@ -25,7 +25,7 @@ const destinations = [
 export default function HomePage() {
   const upcoming = Date.now() < new Date(ALBUM.releaseDate).getTime();
   return (
-    <main className="home-refined">
+    <div className="home-refined">
       <section className="home-hero" aria-labelledby="home-title">
         <div className="home-hero-image">
           <Image src="/images/prince-udorji-achuka.webp" alt="Prince Udorji Achuka, founder and bandleader" fill priority sizes="(max-width: 760px) 100vw, 54vw" quality={92} />
@@ -89,6 +89,6 @@ export default function HomePage() {
           ))}
         </div>
       </section>
-    </main>
+    </div>
   );
 }
