@@ -145,13 +145,22 @@ export const getCatalogue = cache(async (): Promise<CatalogueTrack[]> => {
     const songs = parseArtistPage(await res.text());
     if (!songs.length) throw new Error("No songs found in Audiomack payload");
 
-    return songs
+    const liveTracks = songs
       .sort((a, b) => (b.released ?? 0) - (a.released ?? 0))
       .map((song) => ({
         ...toTrack(song),
         // Keep the hand-written editorial note where we have one.
         note: TRACKS.find((t) => t.slug === song.slug)?.note,
       }));
+
+    // Keep curated catalogue titles visible even when a track has no confirmed
+    // Audiomack upload yet. Live platform records take precedence by slug.
+    const liveSlugs = new Set(liveTracks.map((track) => track.slug));
+    const curatedOnly = TRACKS
+      .filter((track) => !liveSlugs.has(track.slug))
+      .map((track) => ({ ...track, source: "fallback" as const }));
+
+    return [...liveTracks, ...curatedOnly];
   } catch (error) {
     console.warn("[audiomack] falling back to the checked catalogue:", (error as Error).message);
     return TRACKS.map((track) => ({ ...track, source: "fallback" as const }));
