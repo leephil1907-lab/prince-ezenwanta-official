@@ -91,7 +91,7 @@ export async function POST(req: Request) {
     if (raw.length > 16_384) {
       return NextResponse.json({ ok: false, error: "Request is too large." }, { status: 413 });
     }
-    body = JSON.parse(raw) as Payload;
+    const parsed: unknown = JSON.parse(raw);\n    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {\n      return NextResponse.json({ ok: false, error: "Invalid request body." }, { status: 400 });\n    }\n    body = parsed as Payload;
   } catch {
     return NextResponse.json({ ok: false, error: "Invalid request body." }, { status: 400 });
   }
