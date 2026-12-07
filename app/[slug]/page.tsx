@@ -350,7 +350,7 @@ export default async function InfoPage({ params }: { params: Promise<{ slug: str
                   Watch
                 </h2>
               </Reveal>
-              <div style={{ display: "grid", gap: 16, gridTemplateColumns: "repeat(auto-fit,minmax(280px,1fr))" }}>
+              <div style={{ display: "grid", gap: 16, gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,280px),1fr))" }}>
                 {VIDEOS.map((v) => (
                   <VideoEmbed key={v.id} id={v.id} title={v.title} note={v.note} />
                 ))}
@@ -369,7 +369,7 @@ export default async function InfoPage({ params }: { params: Promise<{ slug: str
                 Latest from the channel.
               </h2>
             </Reveal>
-            <div style={{ display: "grid", gap: 16, gridTemplateColumns: "repeat(auto-fit,minmax(300px,1fr))" }}>
+            <div style={{ display: "grid", gap: 16, gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,300px),1fr))" }}>
               {VIDEOS.map((v) => (
                 <VideoEmbed key={v.id} id={v.id} title={v.title} note={v.note} />
               ))}
