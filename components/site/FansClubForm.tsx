@@ -28,7 +28,7 @@ export function FansClubForm() {
       if (!res.ok || !json.ok) throw new Error(json.error ?? "Request failed");
       setStatus({
         state: "ok",
-        message: "Your application has been received. The application has been saved. For urgent confirmation, contact the club on WhatsApp.",
+        message: "Your application has been saved. For urgent confirmation, contact the club on WhatsApp.",
       });
       form.reset();
     } catch (error) {
