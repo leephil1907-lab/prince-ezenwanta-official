@@ -41,9 +41,9 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: Apply database migrations
         run: npm run db:migrate
-      - name: TypeScript
-        run: npm run typecheck
       - name: Production build
         run: npm run build
+      - name: TypeScript
+        run: npm run typecheck
       - name: Browser and route tests
         run: npm run test:e2e
