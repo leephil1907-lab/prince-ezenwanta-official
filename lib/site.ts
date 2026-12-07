@@ -87,7 +87,7 @@ export const RELEASES: ReleaseItem[] = [
     status: "upcoming",
     cover: "/images/albums/nmor-na-kesu-cover.jpg",
     href: "/nmor-na-kesu",
-    blurb: "New album — 12 December 2026.",
+    blurb: "Album release — 12 December 2026.",
   },
   {
     title: "Atuwe Eka Uwa",
@@ -339,5 +339,5 @@ export const FAQ = [
   { q: "How do we book the band?", a: "Send an enquiry with your date, venue or city, event type and expected audience. The band's management confirms availability and fees directly, usually within 48 hours." },
   { q: "How large is the band?", a: "The full De Ezenwata Dance Band of Africa travels with vocalists, horns, guitars, bass, drums and traditional percussion. A reduced ensemble can be arranged for smaller venues." },
   { q: "Where does the band travel?", a: "The band is based in Abbi, Delta State, and performs throughout Nigeria. International bookings are considered with advance notice." },
-  { q: "Where can we hear the music?", a: "The new album Nmor Na Kesu arrives on 12 December 2026. Earlier releases Atuwe Eka Uwa and Nne Bu Nne are on Boomplay and Audiomack — and two tracks from Nne Bu Nne play directly on this site from the Music page." },
+  { q: "Where can we hear the music?", a: "Nmor Na Kesu is dated 12 December 2026. Earlier releases Atuwe Eka Uwa and Nne Bu Nne are on Boomplay and Audiomack — and two tracks from Nne Bu Nne play directly on this site from the Music page." },
 ];
