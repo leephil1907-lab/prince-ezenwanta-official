@@ -126,7 +126,7 @@ export function ContactForm() {
       )}
 
       <p className="form-note">
-        Your details are used only to respond to this enquiry and are never published or shared.
+        Your details are stored privately for this enquiry and are accessible to authorised management. If a notification webhook is configured, the details needed to notify management are sent to that service.
       </p>
     </form>
   );
