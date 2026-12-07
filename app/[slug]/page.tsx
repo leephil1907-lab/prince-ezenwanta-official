@@ -66,11 +66,11 @@ const PAGES: Record<string, Page> = {
   music: {
     title: "Music & Discography",
     accent: "Listen to the sound of Ezenwata.",
-    intro: `The new album ${ALBUM.title} arrives ${ALBUM.releaseDateLabel}. Earlier releases are streaming now.`,
+    intro: `${ALBUM.title} is the 2026 album from ${SITE.artist} and ${SITE.name}. Earlier releases are streaming now.`,
     sections: [
       {
         heading: "Nmor Na Kesu — 2026",
-        body: `The forthcoming album from ${SITE.artist} and ${SITE.name}, releasing ${ALBUM.releaseDateLabel}. Release formats and platform links will be confirmed by management before launch.`,
+        body: `${ALBUM.title} by ${SITE.artist} and ${SITE.name} is dated ${ALBUM.releaseDateLabel}. Release formats and platform availability are confirmed through the official artist profiles.`,
       },
       {
         heading: "Now playing on this site",
@@ -214,7 +214,7 @@ export default async function InfoPage({ params }: { params: Promise<{ slug: str
           <div>
             <Reveal y={10}>
               <span className="eyebrow eyebrow-flat">
-                De Eze Ewenwata / {slug}
+                De Ezenwata / {slug}
               </span>
             </Reveal>
             <h1 className="page-hero-title">
