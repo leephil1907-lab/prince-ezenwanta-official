@@ -60,7 +60,7 @@ export default function AlbumPage() {
                   Format <b>{ALBUM.format}</b>
                 </span>
                 <span>
-                  Imprint <b>{ALBUM.imprint}</b>
+                  Artist <b>{SITE.artist}</b>
                 </span>
               </div>
             </Reveal>
