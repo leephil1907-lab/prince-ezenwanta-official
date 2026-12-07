@@ -43,11 +43,10 @@ function validDate(value: string) {
 }
 
 function clientIp(req: Request) {
-  const direct = req.headers.get("x-real-ip")?.trim();
-  if (direct) return direct;
   const forwarded = req.headers.get("x-forwarded-for");
-  // Proxies append their observed client address to the forwarded chain.
-  return forwarded?.split(",").map((part) => part.trim()).filter(Boolean).at(-1) ?? "unknown";
+  // Render's proxy appends the address it observed to the end of this chain.
+  const observed = forwarded?.split(",").map((part) => part.trim()).filter(Boolean).at(-1);
+  return observed || req.headers.get("x-real-ip")?.trim() || "unknown";
 }
 
 async function isRateLimited(ipHash: string) {
