@@ -94,7 +94,7 @@ export default async function HomePage() {
           <div className="hero-copy">
             <Reveal y={14}>
               <div className="hero-top">
-                <span className="badge badge-live">New album · {ALBUM.releaseDateLabel}</span>
+                <span className="badge badge-live">{Date.now() < new Date(ALBUM.releaseDate).getTime() ? `New album · ${ALBUM.releaseDateLabel}` : "Nmor Na Kesu · Out now"}</span>
                 <span className="eyebrow eyebrow-flat">The official website</span>
               </div>
             </Reveal>
