@@ -129,9 +129,10 @@ export async function POST(req: Request) {
     );
   }
 
-  const ipHash = createHash("sha256").update(clientIp(req)).digest("hex");
+  const ip = clientIp(req);
+  const ipHash = createHash("sha256").update(ip).digest("hex");
   try {
-    if (await isRateLimited(clientIp(req))) {
+    if (await isRateLimited(ipHash)) {
       return NextResponse.json(
         { ok: false, error: "Too many requests. Please try again in a minute." },
         { status: 429, headers: { "Retry-After": String(WINDOW_SECONDS) } },
