@@ -1,5 +1,7 @@
 import type { NextConfig } from "next";
-const nextConfig: NextConfig = { poweredByHeader: false, images: {
+const nextConfig: NextConfig = {
+  poweredByHeader: false,
+  images: {
     remotePatterns: [
       { protocol: "https", hostname: "images.unsplash.com" },
       // Audiomack cover art for the live catalogue.
