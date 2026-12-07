@@ -1,0 +1,87 @@
+import { test, expect } from "@playwright/test";
+
+const routes = [
+  "/",
+  "/band",
+  "/founder",
+  "/music",
+  "/videos",
+  "/gallery",
+  "/events",
+  "/contact",
+  "/nmor-na-kesu",
+  "/fans-club",
+  "/support",
+  "/privacy",
+  "/terms",
+  "/disclosure",
+];
+
+test("database-backed health endpoint is ready", async ({ request }) => {
+  const response = await request.get("/api/health");
+  expect(response.status()).toBe(200);
+  await expect(response.json()).resolves.toMatchObject({
+    status: "ok",
+    database: "connected",
+  });
+});
+
+for (const route of routes) {
+  test(`page renders without horizontal overflow: ${route}`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    const response = await page.goto(route, { waitUntil: "domcontentloaded" });
+    expect(response?.status()).toBe(200);
+    await expect(page.locator("main")).toBeVisible();
+    await expect(page.locator("h1").first()).toBeVisible();
+    const width = await page.evaluate(() => document.documentElement.scrollWidth);
+    expect(width).toBeLessThanOrEqual(390);
+  });
+}
+
+test("mobile navigation opens, navigates and closes", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Open menu" }).click();
+  const menu = page.getByRole("dialog", { name: "Site menu" });
+  await expect(menu).toBeVisible();
+  await menu.getByRole("link", { name: "Music" }).click();
+  await expect(page).toHaveURL(/\/music$/);
+  await expect(page.getByRole("dialog", { name: "Site menu" })).toHaveCount(0);
+});
+
+test("Audiomack track player loads only after play is selected", async ({ page }) => {
+  await page.goto("/music", { waitUntil: "domcontentloaded" });
+  const play = page.locator(".track-play").first();
+  await expect(play).toBeVisible();
+  await play.click();
+  await expect(page.locator('iframe[src*="audiomack.com/embed"]').first()).toBeVisible();
+});
+
+test("YouTube video loads after the poster is selected", async ({ page }) => {
+  await page.goto("/videos", { waitUntil: "domcontentloaded" });
+  await page.getByRole("button", { name: /Play video:/ }).first().click();
+  await expect(page.locator('iframe[src*="youtube-nocookie.com/embed"]').first()).toBeVisible();
+});
+
+test("booking enquiry is persisted and acknowledged", async ({ page }) => {
+  await page.goto("/contact");
+  await page.getByLabel("Your name *").fill("CI Booking Test");
+  await page.getByLabel("Email *").fill("ci-booking@example.com");
+  await page.getByLabel("Tell us about the event *").fill("Automated booking form verification.");
+  await page.getByRole("button", { name: "Send enquiry" }).click();
+  await expect(page.getByRole("status")).toContainText("Your enquiry has been saved", { timeout: 10_000 });
+});
+
+test("fans club application is persisted and acknowledged", async ({ page }) => {
+  await page.goto("/fans-club");
+  await page.getByLabel("Your name *").fill("CI Fans Test");
+  await page.getByLabel("Email *").fill("ci-fans@example.com");
+  await page.getByRole("button", { name: "Join the fans club" }).click();
+  await expect(page.getByRole("status")).toContainText("application has been saved", { timeout: 10_000 });
+});
+
+test("unknown routes return a branded 404", async ({ page }) => {
+  const response = await page.goto("/this-route-does-not-exist");
+  expect(response?.status()).toBe(404);
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("This page");
+});
