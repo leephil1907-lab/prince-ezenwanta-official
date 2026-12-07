@@ -19,6 +19,8 @@ export const metadata: Metadata = {
   },
 };
 
+export const revalidate = 60;
+
 const albumJsonLd = {
   "@context": "https://schema.org",
   "@type": "MusicAlbum",
@@ -37,7 +39,7 @@ export default function AlbumPage() {
         <div className="shell page-hero-inner">
           <div>
             <Reveal y={10}>
-              <span className="badge badge-live">Pre-release · {ALBUM.releaseDateLabel}</span>
+              <span className="badge badge-live">{Date.now() < new Date(ALBUM.releaseDate).getTime() ? `Pre-release · ${ALBUM.releaseDateLabel}` : "Album out now"}</span>
             </Reveal>
             <h1 className="page-hero-title">
               <TextReveal text={"Nmor\nNa Kesu"} lineClassName="hero-title-line" />
@@ -58,7 +60,7 @@ export default function AlbumPage() {
                   Format <b>{ALBUM.format}</b>
                 </span>
                 <span>
-                  Imprint <b>{ALBUM.imprint}</b>
+                  Artist <b>{SITE.artist}</b>
                 </span>
               </div>
             </Reveal>
@@ -87,7 +89,7 @@ export default function AlbumPage() {
 
           <div className="launch-copy">
             <Reveal>
-              <span className="eyebrow">Arriving in</span>
+              <span className="eyebrow">{Date.now() < new Date(ALBUM.releaseDate).getTime() ? "Arriving in" : "Available now"}</span>
             </Reveal>
             <Reveal delay={0.08} className="launch-countdown">
               <Countdown iso={ALBUM.releaseDate} label={`Countdown to ${ALBUM.title}`} />
@@ -111,7 +113,7 @@ export default function AlbumPage() {
                 </ol>
               ) : (
                 <p className="lede">
-                  The tracklist is being finalised and will be published here before release day.
+                  The tracklist will be published here when the final release metadata is confirmed by management.
                 </p>
               )}
             </Reveal>
@@ -158,7 +160,7 @@ export default function AlbumPage() {
           <Reveal>
             <span className="eyebrow">Stay close</span>
             <h2 className="h2" id="follow" style={{ marginTop: 20 }}>
-              Follow for release day.
+              Follow the official profiles.
             </h2>
             <p className="lede" style={{ marginTop: 14 }}>
               Streaming links go live on {ALBUM.releaseDateLabel}. Until then, the band&rsquo;s

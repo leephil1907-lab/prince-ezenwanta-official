@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import "./motion.css";
 import "./cinema.css";
+import "./refined.css";
 import { sans, display } from "@/lib/fonts";
 import { SITE } from "@/lib/site";
 import { SiteHeader } from "@/components/site/SiteHeader";
@@ -76,7 +77,7 @@ export const viewport: Viewport = {
 const SOCIALS_URLS = [
   "https://youtube.com/@ezenwantabandofafrica",
   "https://www.tiktok.com/@de_ezenwatabandofafrica",
-  "https://www.boomplay.com/share/shareUser/197465343",
+  "https://www.boomplay.com/share/artist/EQJj86GS8OgEJE3xtdPylMFP?share_platform=an&srList=ANDROID&srModel=COPYLINK&share_channel=copylink&share_content=artist",
   "https://audiomack.com/ezenwatadancebandofafrica",
   "https://maps.app.goo.gl/XpDd6cPJeHY1jADK7",
 ];
@@ -88,7 +89,7 @@ const orgJsonLd = {
       "@type": "MusicGroup",
       "@id": `${SITE.url}#band`,
       name: SITE.name,
-      alternateName: "De Ezenwanta Dance Band of Africa",
+      alternateName: "De Eze Ewenwata Dance Band of Africa",
       url: SITE.url,
       genre: ["Ukwuani highlife", "Traditional Nigerian music", "Dance band"],
       foundingLocation: {
@@ -164,7 +165,7 @@ const PALETTE: PaletteItem[] = [
   { label: "WhatsApp the band", href: "https://wa.me/2348164470777", group: "Contact", hint: "+234 816 447 0777" },
   { label: "Email the band", href: "mailto:princeudorjiezenwata@gmail.com", group: "Contact", hint: "Bookings and enquiries" },
   { label: "Audiomack", href: "https://audiomack.com/ezenwatadancebandofafrica", group: "Listen", hint: "Official profile" },
-  { label: "Boomplay", href: "https://www.boomplay.com/share/shareUser/197465343", group: "Listen", hint: "Official profile" },
+  { label: "Boomplay", href: "https://www.boomplay.com/share/artist/EQJj86GS8OgEJE3xtdPylMFP?share_platform=an&srList=ANDROID&srModel=COPYLINK&share_channel=copylink&share_content=artist", group: "Listen", hint: "Official profile" },
   { label: "YouTube", href: "https://youtube.com/@ezenwantabandofafrica", group: "Listen", hint: "Official channel" },
 ];
 

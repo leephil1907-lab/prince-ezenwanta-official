@@ -1,7 +1,7 @@
 import type { SVGProps } from "react";
 
 /**
- * The Ewenwata crest.
+ * The Ezenwata crest.
  *
  * Concept: an innermost "PUA" monogram (Prince Udorji Achuka) inside a ring of
  * 24 percussion beads — the hourglass talking-drum tick marks that open the

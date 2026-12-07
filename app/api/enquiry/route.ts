@@ -1,18 +1,12 @@
+import { createHash } from "node:crypto";
 import { NextResponse } from "next/server";
 import { SITE } from "@/lib/site";
+import { db } from "@/lib/db";
 
-/**
- * Enquiry endpoint — one route, three kinds of lead:
- *   kind = "booking"      → /contact        (Event date, venue, audience)
- *   kind = "partnership"  → (reserved — sponsorship pages withdrawn for now)
- *   kind = "fansclub"     → /fans-club      (City / chapter, tier)
- *
- * Validates server-side, blocks bots with a honeypot, rate-limits per IP,
- * stores in Supabase when configured, and optionally notifies a webhook.
- */
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
 
 type Kind = "booking" | "partnership" | "fansclub";
-
 type Payload = {
   kind?: Kind;
   name?: string;
@@ -26,161 +20,199 @@ type Payload = {
   package?: string;
   city?: string;
   tier?: string;
-  /** honeypots */
   company?: string;
   website?: string;
 };
 
-const WINDOW_MS = 60_000;
+const WINDOW_SECONDS = 60;
 const MAX_PER_WINDOW = 4;
-const hits = new Map<string, number[]>();
-
-function rateLimited(ip: string) {
-  const now = Date.now();
-  const arr = (hits.get(ip) ?? []).filter((t) => now - t < WINDOW_MS);
-  arr.push(now);
-  hits.set(ip, arr);
-  if (hits.size > 5000) hits.clear();
-  return arr.length > MAX_PER_WINDOW;
-}
-
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
 function clean(value: unknown, max = 2000) {
-  if (typeof value !== "string") return "";
-  return value.trim().slice(0, max);
+  return typeof value === "string" ? value.trim().slice(0, max) : "";
+}
+
+function validDate(value: string) {
+  if (!value) return null;
+  if (!DATE_RE.test(value)) return null;
+  const date = new Date(`${value}T00:00:00.000Z`);
+  return Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== value
+    ? null
+    : value;
+}
+
+function clientIp(req: Request) {
+  const forwarded = req.headers.get("x-forwarded-for");
+  // Render's proxy appends the address it observed to the end of this chain.
+  const observed = forwarded?.split(",").map((part) => part.trim()).filter(Boolean).at(-1);
+  return observed || req.headers.get("x-real-ip")?.trim() || "unknown";
+}
+
+async function isRateLimited(ipHash: string) {
+  const result = await db.query<{ request_count: number }>(
+    `insert into public.enquiry_rate_limits (ip_hash, window_started_at, request_count)
+     values ($1, now(), 1)
+     on conflict (ip_hash) do update
+       set window_started_at = case
+         when public.enquiry_rate_limits.window_started_at
+           <= now() - make_interval(secs => $2)
+         then now()
+         else public.enquiry_rate_limits.window_started_at
+       end,
+       request_count = case
+         when public.enquiry_rate_limits.window_started_at
+           <= now() - make_interval(secs => $2)
+         then 1
+         else public.enquiry_rate_limits.request_count + 1
+       end
+     returning request_count`,
+    [ipHash, WINDOW_SECONDS],
+  );
+
+  // Remove expired keys so the limiter table stays bounded over time.
+  await db.query(
+    "delete from public.enquiry_rate_limits where window_started_at < now() - interval '24 hours'",
+  );
+  return Number(result.rows[0]?.request_count ?? MAX_PER_WINDOW + 1) > MAX_PER_WINDOW;
 }
 
 export async function POST(req: Request) {
-  const ip =
-    req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ??
-    req.headers.get("x-real-ip") ??
-    "unknown";
-
-  if (rateLimited(ip)) {
-    return NextResponse.json(
-      { ok: false, error: "Too many requests. Please try again in a minute." },
-      { status: 429 }
-    );
+  const contentLength = Number(req.headers.get("content-length") ?? "0");
+  if (contentLength > 16_384) {
+    return NextResponse.json({ ok: false, error: "Request is too large." }, { status: 413 });
   }
 
   let body: Payload;
   try {
-    body = (await req.json()) as Payload;
+    const raw = await req.text();
+    if (raw.length > 16_384) {
+      return NextResponse.json({ ok: false, error: "Request is too large." }, { status: 413 });
+    }
+    const parsed: unknown = JSON.parse(raw);
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+      return NextResponse.json({ ok: false, error: "Invalid request body." }, { status: 400 });
+    }
+    body = parsed as Payload;
   } catch {
     return NextResponse.json({ ok: false, error: "Invalid request body." }, { status: 400 });
   }
 
-  // honeypot: silently accept and discard
+  // Honeypot: accept automated submissions without storing them.
   if (clean(body.company) || clean(body.website)) {
     return NextResponse.json({ ok: true });
   }
 
-  const kind: Kind =
-    body.kind === "partnership" || body.kind === "fansclub" ? body.kind : "booking";
+  const kind = body.kind ?? "booking";
+  if (!["booking", "partnership", "fansclub"].includes(kind)) {
+    return NextResponse.json({ ok: false, error: "Invalid enquiry type." }, { status: 422 });
+  }
 
   const name = clean(body.name, 120);
-  const email = clean(body.email, 180);
+  const email = clean(body.email, 180).toLowerCase();
+  const phone = clean(body.phone, 40);
   const message = clean(body.message, 4000);
+  const eventDateInput = clean(body.date, 10);
+  const eventDate = eventDateInput ? validDate(eventDateInput) : null;
 
   const errors: string[] = [];
   if (name.length < 2) errors.push("name");
   if (!EMAIL_RE.test(email)) errors.push("email");
   if (kind !== "fansclub" && message.length < 10) errors.push("message");
+  if (eventDateInput && !eventDate) errors.push("event date");
+
   if (errors.length) {
     return NextResponse.json(
       { ok: false, error: `Please check the ${errors.join(" and ")} field(s).` },
-      { status: 422 }
+      { status: 422 },
     );
   }
 
-  const record = {
-    kind,
-    name,
-    email,
-    phone: clean(body.phone, 40),
-    company_name: clean(body.company_name, 160),
-    package: clean(body.package, 120),
-    event_date: clean(body.date, 40) || null,
-    event_type: clean(body.type, 80),
-    location: clean(body.location, 160) || clean(body.city, 120),
-    tier: clean(body.tier, 60),
-    message,
-    source_ip: ip,
-    created_at: new Date().toISOString(),
-  };
-
-  // ---- persist (Supabase REST, no extra dependency) ----------------------
-  const supabaseUrl = process.env.SUPABASE_URL;
-  const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  let stored = false;
-
-  if (supabaseUrl && supabaseKey) {
-    try {
-      const res = await fetch(`${supabaseUrl}/rest/v1/enquiries`, {
-        method: "POST",
-        headers: {
-          apikey: supabaseKey,
-          Authorization: `Bearer ${supabaseKey}`,
-          "Content-Type": "application/json",
-          Prefer: "return=minimal",
-        },
-        body: JSON.stringify(record),
-      });
-      stored = res.ok;
-      if (!res.ok) console.error("[enquiry] supabase insert failed", res.status, await res.text());
-    } catch (err) {
-      console.error("[enquiry] supabase request error", err);
+  const ip = clientIp(req);
+  const ipHash = createHash("sha256").update(ip).digest("hex");
+  try {
+    if (await isRateLimited(ipHash)) {
+      return NextResponse.json(
+        { ok: false, error: "Too many requests. Please try again in a minute." },
+        { status: 429, headers: { "Retry-After": String(WINDOW_SECONDS) } },
+      );
     }
-  } else {
-    console.info(`[enquiry:${kind}] no Supabase env configured — logging lead only`, {
-      name,
-      email,
-      company: record.company_name || undefined,
-      package: record.package || undefined,
-    });
-  }
 
-  // ---- optional notification webhook -------------------------------------
-  const webhook = process.env.ENQUIRY_WEBHOOK_URL;
-  if (webhook) {
-    const heading =
-      kind === "partnership"
-        ? "New sponsorship enquiry"
-        : kind === "fansclub"
-          ? "New fans club application"
-          : "New booking enquiry";
+    const inserted = await db.query<{ id: string }>(
+      `insert into public.enquiries
+        (kind, name, email, phone, company_name, package, event_date,
+         event_type, location, tier, message, source_ip_hash)
+       values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)
+       returning id`,
+      [
+        kind,
+        name,
+        email,
+        phone || null,
+        clean(body.company_name, 160) || null,
+        clean(body.package, 120) || null,
+        eventDate,
+        clean(body.type, 80) || null,
+        clean(body.location, 160) || clean(body.city, 120) || null,
+        clean(body.tier, 60) || null,
+        message,
+        ipHash,
+      ],
+    );
 
-    try {
-      await fetch(webhook, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          text: [
-            `${heading} — ${SITE.shortName}`,
-            `Name: ${name}`,
-            `Email: ${email}`,
-            record.phone ? `Phone: ${record.phone}` : null,
-            record.company_name ? `Company: ${record.company_name}` : null,
-            record.package ? `Package: ${record.package}` : null,
-            record.tier ? `Tier: ${record.tier}` : null,
-            record.event_type ? `Type: ${record.event_type}` : null,
-            record.event_date ? `Date: ${record.event_date}` : null,
-            record.location ? `Where: ${record.location}` : null,
-            message ? `\n${message}` : null,
-          ]
-            .filter(Boolean)
-            .join("\n"),
-        }),
-      });
-    } catch (err) {
-      console.error("[enquiry] webhook failed", err);
+    const webhook = process.env.ENQUIRY_WEBHOOK_URL;
+    if (webhook) {
+      const heading =
+        kind === "partnership" ? "New partnership enquiry"
+          : kind === "fansclub" ? "New fans club application"
+            : "New booking enquiry";
+      try {
+        const response = await fetch(webhook, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            text: [
+              `${heading} — ${SITE.shortName}`,
+              `Reference: #${inserted.rows[0].id}`,
+              `Name: ${name}`,
+              `Email: ${email}`,
+              phone ? `Phone: ${phone}` : null,
+              clean(body.company_name) ? `Company: ${clean(body.company_name, 160)}` : null,
+              clean(body.package) ? `Package: ${clean(body.package, 120)}` : null,
+              clean(body.tier) ? `Tier: ${clean(body.tier, 60)}` : null,
+              clean(body.type) ? `Type: ${clean(body.type, 80)}` : null,
+              eventDate ? `Date: ${eventDate}` : null,
+              clean(body.location) || clean(body.city) ? `Where: ${clean(body.location, 160) || clean(body.city, 120)}` : null,
+              message || null,
+            ].filter(Boolean).join("\n"),
+          }),
+          signal: AbortSignal.timeout(5000),
+        });
+        if (!response.ok) {
+          console.error("[enquiry] notification webhook returned", response.status);
+        }
+      } catch (error) {
+        // The lead is already saved. Notification failure must not lose it.
+        console.error("[enquiry] notification webhook failed", error);
+      }
     }
-  }
 
-  return NextResponse.json({ ok: true, stored, kind });
+    return NextResponse.json(
+      { ok: true, stored: true, reference: inserted.rows[0].id, kind },
+      { status: 201, headers: { "Cache-Control": "no-store" } },
+    );
+  } catch (error) {
+    console.error("[enquiry] database write failed", error);
+    return NextResponse.json(
+      { ok: false, error: "Your enquiry could not be saved. Please contact the band on WhatsApp." },
+      { status: 503, headers: { "Cache-Control": "no-store" } },
+    );
+  }
 }
 
 export async function GET() {
-  return NextResponse.json({ ok: false, error: "Method not allowed" }, { status: 405 });
+  return NextResponse.json(
+    { ok: false, error: "Method not allowed" },
+    { status: 405, headers: { Allow: "POST" } },
+  );
 }

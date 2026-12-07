@@ -19,7 +19,7 @@ export function Preloader() {
       setVisible(false);
       return;
     }
-    if (sessionStorage.getItem("ewenwata-intro") === "done") {
+    if (sessionStorage.getItem("ezenwata-intro") === "done") {
       setVisible(false);
       return;
     }
@@ -38,7 +38,7 @@ export function Preloader() {
       setPct(Math.min(100, Math.round(value)));
       if (value >= 99.5) {
         setPct(100);
-        sessionStorage.setItem("ewenwata-intro", "done");
+        sessionStorage.setItem("ezenwata-intro", "done");
         window.setTimeout(() => setVisible(false), 260);
         return;
       }
@@ -67,7 +67,7 @@ export function Preloader() {
             <Crest size={92} />
           </motion.div>
           <div className="preloader-meta">
-            <span className="preloader-name">De Eze Ewenwata</span>
+            <span className="preloader-name">De Eze ezenwata</span>
             <span className="preloader-count mono">{String(pct).padStart(3, "0")}</span>
           </div>
           <div className="preloader-bar">

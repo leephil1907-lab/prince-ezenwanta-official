@@ -65,12 +65,12 @@ const PAGES: Record<string, Page> = {
   },
   music: {
     title: "Music & Discography",
-    accent: "Listen to the sound of Ewenwata.",
-    intro: `The new album ${ALBUM.title} arrives ${ALBUM.releaseDateLabel}. Earlier releases are streaming now.`,
+    accent: "Listen to the sound of Ezenwata.",
+    intro: `${ALBUM.title} is the 2026 album from ${SITE.artist} and ${SITE.name}. Earlier releases are streaming now.`,
     sections: [
       {
         heading: "Nmor Na Kesu — 2026",
-        body: `The forthcoming album from ${SITE.artist} and ${SITE.name}, releasing ${ALBUM.releaseDateLabel}. Vinyl is not planned; the record is available digitally and on CD through ${ALBUM.imprint}.`,
+        body: `${ALBUM.title} by ${SITE.artist} and ${SITE.name} is dated ${ALBUM.releaseDateLabel}. Release formats and platform availability are confirmed through the official artist profiles.`,
       },
       {
         heading: "Now playing on this site",
@@ -96,11 +96,11 @@ const PAGES: Record<string, Page> = {
   gallery: {
     title: "Gallery",
     accent: "Moments, people and the culture.",
-    intro: "A visual archive of the band's performances, people and journey.",
+    intro: "A growing visual archive of the band, its founder and its music.",
     sections: [
       {
         heading: "An authentic archive",
-        body: "The gallery features original photographs from the band and its performances. Images are supplied or approved by the family and the band so the archive reflects the real people and events.",
+        body: "The current collection includes the official album artwork and a portrait of Prince Udorji Achuka. Performance photographs will be added as the family supplies and approves them, so the archive reflects real people and events.",
       },
       {
         heading: "Contribute to the collection",
@@ -189,7 +189,7 @@ const PAGE_MARKS: Record<string, CulturalKey> = {
  * The catalogue is fetched live from Audiomack, so these pages revalidate
  * every 30 minutes — a new upload appears without a redeploy.
  */
-export const revalidate = 1800;
+export const revalidate = 60;
 
 export default async function InfoPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
@@ -214,7 +214,7 @@ export default async function InfoPage({ params }: { params: Promise<{ slug: str
           <div>
             <Reveal y={10}>
               <span className="eyebrow eyebrow-flat">
-                De Eze Ewenwata / {slug}
+                De Ezenwata / {slug}
               </span>
             </Reveal>
             <h1 className="page-hero-title">
@@ -293,7 +293,7 @@ export default async function InfoPage({ params }: { params: Promise<{ slug: str
                     <div style={{ padding: "18px 22px" }}>
                       <span className="release-type">Album · {ALBUM.year}</span>
                       <h3 className="release-title" style={{ fontSize: 26 }}>{ALBUM.title}</h3>
-                      <p className="release-blurb">Out {ALBUM.releaseDateLabel} — full details and countdown.</p>
+                      <p className="release-blurb">Release date: {ALBUM.releaseDateLabel}. Full release details and official streaming profiles.</p>
                     </div>
                   </div>
                 </Link>
@@ -350,7 +350,7 @@ export default async function InfoPage({ params }: { params: Promise<{ slug: str
                   Watch
                 </h2>
               </Reveal>
-              <div style={{ display: "grid", gap: 16, gridTemplateColumns: "repeat(auto-fit,minmax(280px,1fr))" }}>
+              <div style={{ display: "grid", gap: 16, gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,280px),1fr))" }}>
                 {VIDEOS.map((v) => (
                   <VideoEmbed key={v.id} id={v.id} title={v.title} note={v.note} />
                 ))}
@@ -369,7 +369,7 @@ export default async function InfoPage({ params }: { params: Promise<{ slug: str
                 Latest from the channel.
               </h2>
             </Reveal>
-            <div style={{ display: "grid", gap: 16, gridTemplateColumns: "repeat(auto-fit,minmax(300px,1fr))" }}>
+            <div style={{ display: "grid", gap: 16, gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,300px),1fr))" }}>
               {VIDEOS.map((v) => (
                 <VideoEmbed key={v.id} id={v.id} title={v.title} note={v.note} />
               ))}

@@ -28,6 +28,7 @@ export function VideoEmbed({
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             allowFullScreen
             loading="lazy"
+            referrerPolicy="strict-origin-when-cross-origin"
           />
         ) : (
           <button
@@ -37,7 +38,7 @@ export function VideoEmbed({
             aria-label={`Play video: ${title}`}
           >
             <Image
-              src={`https://i.ytimg.com/vi/${id}/maxresdefault.jpg`}
+              src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`}
               alt=""
               fill
               sizes="(max-width: 900px) 92vw, 60vw"
