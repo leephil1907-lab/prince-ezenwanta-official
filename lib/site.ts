@@ -11,12 +11,12 @@
 export const SITE = {
   /** Canonical production URL. Override with NEXT_PUBLIC_SITE_URL in production. */
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://prince-ezenwanta-official.onrender.com",
-  name: "Prince Udorji Achuka and De Ezenwata Dance Band of Africa",
-  shortName: "De Ezenwata",
+  name: "Prince Udorji Achuka and De Eze Ewenwata Dance Band of Africa",
+  shortName: "De Eze Ewenwata",
   artist: "Prince Udorji Achuka",
   tagline: "The Voice of Ukwuani Heritage",
   description:
-    "The official home of Prince Udorji Achuka and De Ezenwata Dance Band of Africa — Ukwuani highlife, dance-band tradition and living heritage from Abbi, Delta State, Nigeria.",
+    "The official home of Prince Udorji Achuka and De Eze Ewenwata Dance Band of Africa — Ukwuani highlife, dance-band tradition and living heritage from Abbi, Delta State, Nigeria.",
   region: "Abbi, Delta State, Nigeria",
   address: {
     street: "No. 3 Ebokubor Street",
@@ -65,7 +65,7 @@ export const ALBUM = {
   disc: "/images/albums/nmor-na-kesu-disc.webp",
   tracks: [] as string[],
   blurb:
-    "The new album from Prince Udorji Achuka and De Ezenwata Dance Band of Africa. Ukwuani highlife, live horns and dance-band percussion, recorded with the living dance-band line-up.",
+    "The new album from Prince Udorji Achuka and De Eze Ewenwata Dance Band of Africa. Ukwuani highlife, live horns and dance-band percussion, recorded with the living dance-band line-up.",
 } as const;
 
 export type ReleaseItem = {
@@ -336,7 +336,7 @@ export const SERVICES = [
 
 export const FAQ = [
   { q: "How do we book the band?", a: "Send an enquiry with your date, venue or city, event type and expected audience. The band's management confirms availability and fees directly, usually within 48 hours." },
-  { q: "How large is the band?", a: "The full De Ezenwata Dance Band of Africa travels with vocalists, horns, guitars, bass, drums and traditional percussion. A reduced ensemble can be arranged for smaller venues." },
+  { q: "How large is the band?", a: "The full De Eze Ewenwata Dance Band Of Africa travels with vocalists, horns, guitars, bass, drums and traditional percussion. A reduced ensemble can be arranged for smaller venues." },
   { q: "Where does the band travel?", a: "The band is based in Abbi, Delta State, and performs throughout Nigeria. International bookings are considered with advance notice." },
   { q: "Where can we hear the music?", a: "Nmor Na Kesu is dated 12 December 2026. Earlier releases Atuwe Eka Uwa and Nne Bu Nne are on Boomplay and Audiomack — and two tracks from Nne Bu Nne play directly on this site from the Music page." },
 ];
