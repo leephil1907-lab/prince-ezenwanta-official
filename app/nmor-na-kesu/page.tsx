@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   },
 };
 
-const albumJsonLd = {
+export const revalidate = 60;\n\nconst albumJsonLd = {
   "@context": "https://schema.org",
   "@type": "MusicAlbum",
   name: ALBUM.title,
@@ -37,7 +37,7 @@ export default function AlbumPage() {
         <div className="shell page-hero-inner">
           <div>
             <Reveal y={10}>
-              <span className="badge badge-live">Pre-release · {ALBUM.releaseDateLabel}</span>
+              <span className="badge badge-live">{Date.now() < new Date(ALBUM.releaseDate).getTime() ? `Pre-release · ${ALBUM.releaseDateLabel}` : "Album out now"}</span>
             </Reveal>
             <h1 className="page-hero-title">
               <TextReveal text={"Nmor\nNa Kesu"} lineClassName="hero-title-line" />
@@ -87,7 +87,7 @@ export default function AlbumPage() {
 
           <div className="launch-copy">
             <Reveal>
-              <span className="eyebrow">Arriving in</span>
+              <span className="eyebrow">{Date.now() < new Date(ALBUM.releaseDate).getTime() ? "Arriving in" : "Available now"}</span>
             </Reveal>
             <Reveal delay={0.08} className="launch-countdown">
               <Countdown iso={ALBUM.releaseDate} label={`Countdown to ${ALBUM.title}`} />
@@ -111,7 +111,7 @@ export default function AlbumPage() {
                 </ol>
               ) : (
                 <p className="lede">
-                  The tracklist is being finalised and will be published here before release day.
+                  The tracklist will be published here when the final release metadata is confirmed by management.
                 </p>
               )}
             </Reveal>
