@@ -66,10 +66,10 @@ export function TrackPlayer({ tracks }: { tracks: Track[] }) {
                       className="btn btn-solid track-play"
                       onClick={() => toggle(t.slug)}
                       aria-expanded={isOpen}
-                      aria-controls={`player-${t.slug}`}
+                      aria-controls={isOpen ? `player-${t.slug}` : undefined}
                     >
                       <PlayPause open={isOpen} />
-                      <span>{isOpen ? "Pause" : "Play"}</span>
+                      <span>{isOpen ? "Close player" : "Play"}</span>
                     </button>
                   ) : null}
                   {t.audiomackUrl && (
