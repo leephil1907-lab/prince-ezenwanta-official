@@ -50,8 +50,7 @@ function clientIp(req: Request) {
   return forwarded?.split(",").map((part) => part.trim()).filter(Boolean).at(-1) ?? "unknown";
 }
 
-async function isRateLimited(ip: string) {
-  const ipHash = createHash("sha256").update(ip).digest("hex");
+async function isRateLimited(ipHash: string) {
   const result = await db.query<{ request_count: number }>(
     `insert into public.enquiry_rate_limits (ip_hash, window_started_at, request_count)
      values ($1, now(), 1)
@@ -185,8 +184,7 @@ export async function POST(req: Request) {
               eventDate ? `Date: ${eventDate}` : null,
               clean(body.location) || clean(body.city) ? `Where: ${clean(body.location, 160) || clean(body.city, 120)}` : null,
               message || null,
-            ].filter(Boolean).join("
-"),
+            ].filter(Boolean).join("\n"),
           }),
           signal: AbortSignal.timeout(5000),
         });
