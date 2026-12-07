@@ -158,7 +158,7 @@ export default function AlbumPage() {
           <Reveal>
             <span className="eyebrow">Stay close</span>
             <h2 className="h2" id="follow" style={{ marginTop: 20 }}>
-              Follow for release day.
+              Follow the official profiles.
             </h2>
             <p className="lede" style={{ marginTop: 14 }}>
               Streaming links go live on {ALBUM.releaseDateLabel}. Until then, the band&rsquo;s
