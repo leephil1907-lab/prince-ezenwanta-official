@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   keywords: [
     "Prince Udorji Achuka",
     "De Eze Ewenwata",
-    "De Eze Ewenwata Dance Band of Africa",
+    "De Eze Ewenwata Dance Band Of Africa",
     "Ukwuani music",
     "Delta State highlife",
     "Nigerian dance band",
@@ -89,7 +89,7 @@ const orgJsonLd = {
       "@type": "MusicGroup",
       "@id": `${SITE.url}#band`,
       name: SITE.name,
-      alternateName: "De Eze Ewenwata Dance Band of Africa",
+      alternateName: "De Eze Ewenwata Dance Band Of Africa",
       url: SITE.url,
       genre: ["Ukwuani highlife", "Traditional Nigerian music", "Dance band"],
       foundingLocation: {
