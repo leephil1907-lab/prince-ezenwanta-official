@@ -16,10 +16,8 @@ const EVENT_TYPES = [
 
 /**
  * Booking enquiry form.
- * POSTs to /api/enquiry, which validates, rate-limits and (if Supabase is
- * configured) stores the lead in `enquiries`, then emails the band.
- * Falls back to a clearly-labelled WhatsApp/mailto prompt if the route is
- * unreachable, so a lead is never silently lost.
+ * POSTs to /api/enquiry, which validates, rate-limits and stores the enquiry in Render PostgreSQL.
+ * An optional webhook can notify management after the record is saved.
  */
 export function ContactForm() {
   const [status, setStatus] = useState<Status>({ state: "idle" });
@@ -43,7 +41,7 @@ export function ContactForm() {
         message: "Your enquiry has been saved. For urgent confirmation, contact the band directly on WhatsApp.",
       });
       form.reset();
-    } catch {
+    } catch (error) {
       setStatus({
         state: "error",
         message:
