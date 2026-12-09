@@ -151,3 +151,9 @@ test("homepage is visible immediately without a full-screen intro curtain", asyn
   await expect(page.getByRole("heading", { level: 1, name: /Prince Udorji Achuka/i })).toBeVisible();
   await expect(page.getByRole("link", { name: /Explore the album/i })).toBeVisible();
 });
+test("music page lists only the curated playable tracks", async ({ page }) => {
+  await page.goto("/music", { waitUntil: "domcontentloaded" });
+  await expect(page.locator(".track")).toHaveCount(13);
+  await expect(page.getByRole("heading", { name: "Late Mrs. Victoria Mba" })).toHaveCount(0);
+  await expect(page.locator(".track-play")).toHaveCount(13);
+});
