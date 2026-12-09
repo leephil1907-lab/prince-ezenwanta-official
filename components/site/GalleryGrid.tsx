@@ -71,16 +71,28 @@ export function GalleryGrid() {
             viewport={{ once: true, margin: "-8%" }}
             transition={{ duration: 0.55, delay: (i % 3) * 0.06, ease: [0.22, 1, 0.36, 1] }}
           >
+            {/*
+              The frame keeps the photograph's own proportions, so nothing is
+              cropped and nothing can spill over a neighbour. `aspect-ratio`
+              with the real width/height means the box is reserved before the
+              file arrives — no reflow, no overlap while loading.
+            */}
             <span
               className="archive-tile-art"
-              style={{ backgroundImage: `url(${img.lqip})` }}
+              data-orientation={img.orientation}
+              style={{
+                aspectRatio: `${img.width} / ${img.height}`,
+                backgroundImage: `url(${img.lqip})`,
+              }}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={img.thumb}
+                srcSet={`${img.thumb} 640w, ${img.mid} 1000w`}
+                sizes="(max-width: 560px) 92vw, (max-width: 900px) 46vw, 31vw"
                 alt={`${img.title} — ${img.caption}`}
-                width={640}
-                height={640}
+                width={img.width}
+                height={img.height}
                 loading="lazy"
                 decoding="async"
               />

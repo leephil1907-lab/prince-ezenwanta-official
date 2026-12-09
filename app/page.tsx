@@ -14,6 +14,8 @@ import { Countdown } from "@/components/site/Countdown";
 import { Marquee } from "@/components/site/Marquee";
 import { Carousel, type Slide } from "@/components/site/Carousel";
 import { HeroCarousel } from "@/components/site/HeroCarousel";
+import { FollowBand } from "@/components/site/FollowBand";
+import { GALLERY } from "@/lib/gallery";
 import { Reveal, StaggerGroup, StaggerItem, Parallax } from "@/components/motion/Reveal";
 import { BrandIcon } from "@/components/site/BrandIcon";
 
@@ -274,6 +276,32 @@ export default async function HomePage() {
             </div>
           </Reveal>
         </div>
+
+        {/*
+          A full-bleed strip of real photographs under the preview. It gives the
+          homepage the density of an active band rather than a single framed
+          image, and it links through to the archive. Thumbnails only — the strip
+          costs about 30 KB per frame and the full files are fetched by the
+          gallery page.
+        */}
+        <div className="strip" aria-hidden="true">
+          <div className="strip-track">
+            {[...GALLERY.slice(0, 6), ...GALLERY.slice(0, 6)].map((img, i) => (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                key={`${img.slug}-${i}`}
+                src={img.thumb}
+                alt=""
+                width={img.width}
+                height={img.height}
+                loading="lazy"
+                decoding="async"
+                className="strip-frame"
+                data-orientation={img.orientation}
+              />
+            ))}
+          </div>
+        </div>
       </section>
 
       <div className="shell">
@@ -524,6 +552,9 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* ------------------------------------------------------------ FOLLOW -- */}
+      <FollowBand />
     </>
   );
 }

@@ -127,19 +127,30 @@ export function Emblem({
   );
 }
 
+/**
+ * The lockup: the artist's emblem, his name, and the descriptor that sits under
+ * it on the official artwork — "De Eze Ewenwata Dance Band of Africa".
+ *
+ * `compact` is the header version: the same three elements, but the descriptor
+ * drops to one line and hides below 1180px so the navigation keeps its room.
+ * `orientation="stacked"` is the ceremonial footer version, where the subtitle
+ * is set in full and never truncated.
+ */
 export function Wordmark({
   orientation = "horizontal",
   compact = false,
+  description = "De Eze Ewenwata Dance Band of Africa",
 }: {
   orientation?: "horizontal" | "stacked";
   compact?: boolean;
+  description?: string;
 }) {
   return (
     <span className={`wordmark wordmark-${orientation}${compact ? " is-compact" : ""}`}>
-      <Emblem size={compact ? 38 : 46} className="wordmark-crest" priority />
+      <Emblem size={compact ? 40 : 56} className="wordmark-crest" priority />
       <span className="wordmark-text">
         <b>Prince Udorji Achuka</b>
-        <small>De Eze Ewenwata Dance Band</small>
+        <small className="wordmark-sub">{description}</small>
       </span>
     </span>
   );

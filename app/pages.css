@@ -14,7 +14,7 @@
   overflow: hidden;
   isolation: isolate;
   border-bottom: 1px solid var(--line-soft);
-  padding-block: calc(var(--header-h) + clamp(28px, 5vw, 64px)) clamp(34px, 5vw, 64px);
+  padding-block: calc(var(--chrome-h) + clamp(28px, 5vw, 64px)) clamp(34px, 5vw, 64px);
   /* One warm gold pool behind the portrait, one whisper of emerald at the
      floor. Anything stronger turns the charcoal green. */
   background:
@@ -564,7 +564,7 @@
 /* ---------- page hero (inner pages) ------------------------------------ */
 .page-hero {
   position: relative;
-  padding-block: calc(var(--header-h) + clamp(48px, 8vw, 96px)) clamp(38px, 5vw, 64px);
+  padding-block: calc(var(--chrome-h) + clamp(48px, 8vw, 96px)) clamp(38px, 5vw, 64px);
   border-bottom: 1px solid var(--line-soft);
   background:
     radial-gradient(ellipse at 88% 8%, rgba(212, 160, 23, 0.17), transparent 48%),
@@ -897,7 +897,7 @@
   place-items: center;
   text-align: center;
   overflow: hidden;
-  padding-block: calc(var(--header-h) + 60px) 80px;
+  padding-block: calc(var(--chrome-h) + 60px) 80px;
 }
 
 .nf-inner {
@@ -1004,7 +1004,7 @@
 @media (max-width: 760px) {
   .hero {
     min-height: auto;
-    padding-block: calc(var(--header-h) + 22px) 42px;
+    padding-block: calc(var(--chrome-h) + 22px) 42px;
   }
 
   .hero-portrait {
@@ -1106,7 +1106,7 @@
 .fans-hero {
   position: relative;
   overflow: hidden;
-  padding-block: calc(var(--header-h) + clamp(48px, 7vw, 88px)) clamp(40px, 5vw, 68px);
+  padding-block: calc(var(--chrome-h) + clamp(48px, 7vw, 88px)) clamp(40px, 5vw, 68px);
   background:
     radial-gradient(ellipse at 78% 16%, rgba(212, 160, 23, 0.22), transparent 52%),
     radial-gradient(ellipse at 8% 96%, rgba(122, 26, 49, 0.7), transparent 58%),
@@ -1679,7 +1679,7 @@
 .support-hero {
   position: relative;
   overflow: hidden;
-  padding-block: calc(var(--header-h) + clamp(48px, 7vw, 88px)) clamp(40px, 5vw, 68px);
+  padding-block: calc(var(--chrome-h) + clamp(48px, 7vw, 88px)) clamp(40px, 5vw, 68px);
   background:
     radial-gradient(ellipse at 80% 14%, rgba(212, 160, 23, 0.2), transparent 52%),
     radial-gradient(ellipse at 6% 98%, rgba(122, 26, 49, 0.62), transparent 58%),
@@ -2388,7 +2388,7 @@
   position: relative;
   z-index: 3;
   width: 100%;
-  padding-block: calc(var(--header-h) + clamp(40px, 7vw, 90px)) clamp(64px, 7vw, 96px);
+  padding-block: calc(var(--chrome-h) + clamp(40px, 7vw, 90px)) clamp(64px, 7vw, 96px);
 }
 
 .hero-kicker {
@@ -2585,7 +2585,7 @@
   .hero-carousel-dot { width: 22px; }
 
   .hero-carousel-body {
-    padding-block: calc(var(--header-h) + 28px) clamp(70px, 12vw, 96px);
+    padding-block: calc(var(--chrome-h) + 28px) clamp(70px, 12vw, 96px);
   }
 
   .hero-name { font-size: clamp(40px, 12vw, 62px); }
@@ -2614,15 +2614,26 @@
    Photographs from the band's own collection. Square crops, three across on
    desktop, two on tablet, one on phones. */
 
+/*
+  A balanced masonry. The photographs arrive in their true proportions — some
+  portrait, some landscape — so a fixed three-column grid would either crop
+  them or leave ragged holes beside the short ones. CSS columns let each tile
+  keep its own height and pack them without overlap, and `break-inside: avoid`
+  stops a tile being split across two columns (which is what makes tiles
+  appear to bleed into one another).
+*/
 .archive-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(10px, 1.4vw, 18px);
+  columns: 3;
+  column-gap: clamp(10px, 1.4vw, 18px);
 }
 
 .archive-tile {
   position: relative;
   display: block;
+  width: 100%;
+  margin: 0 0 clamp(10px, 1.4vw, 18px);
+  break-inside: avoid;
+  page-break-inside: avoid;
   padding: 0;
   border: 1px solid rgba(212, 160, 23, 0.16);
   border-radius: var(--radius);
@@ -2646,18 +2657,26 @@
 .archive-tile-art {
   display: block;
   position: relative;
-  aspect-ratio: 1 / 1;
   background-size: cover;
   background-position: center;
   overflow: hidden;
 }
 
+/* `contain`-style fitting: the whole photograph, never a crop. The box already
+   has the file's own aspect ratio, so this is belt and braces. */
 .archive-tile-art img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
   transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Very tall phone portraits would otherwise dominate the column height; they
+   are capped and centred rather than stretched. */
+.archive-tile-art[data-orientation="portrait"] img {
+  object-fit: cover;
+  object-position: center 32%;
 }
 
 .archive-tile:hover .archive-tile-art img {
@@ -2792,11 +2811,11 @@
 .lightbox-arrow.is-next { right: clamp(8px, 1.6vw, 24px); }
 
 @media (max-width: 900px) {
-  .archive-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .archive-grid { columns: 2; }
 }
 
 @media (max-width: 560px) {
-  .archive-grid { grid-template-columns: 1fr; }
+  .archive-grid { columns: 1; }
   .archive-tile-copy { padding: 11px 13px 13px; }
   .lightbox-arrow {
     width: 40px; height: 40px;
@@ -2805,4 +2824,214 @@
   .lightbox-arrow.is-prev { left: 16px; }
   .lightbox-arrow.is-next { right: 16px; }
   .lightbox-stage { padding-bottom: 54px; }
+}
+
+/* ============================================================= FOLLOW BAND
+   Three channels, given real presence rather than a row of small icons. The
+   Audiomack card is the primary: it is where the album lands. */
+
+.follow-band {
+  position: relative;
+  border-top: 1px solid var(--line-soft);
+  background:
+    radial-gradient(ellipse at 12% 0%, rgba(212, 160, 23, 0.1), transparent 55%),
+    radial-gradient(ellipse at 88% 100%, rgba(15, 123, 74, 0.09), transparent 58%),
+    var(--ink-2);
+}
+
+.follow-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28px;
+  flex-wrap: wrap;
+  margin-bottom: clamp(22px, 3vw, 34px);
+}
+
+.follow-lede {
+  margin-top: 14px;
+  max-width: 56ch;
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.75;
+}
+
+.follow-share {
+  flex: none;
+}
+
+.follow-share svg {
+  flex: none;
+}
+
+.follow-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(10px, 1.4vw, 16px);
+}
+
+.follow-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+  padding: clamp(18px, 2vw, 24px);
+  border: 1px solid rgba(212, 160, 23, 0.2);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.008));
+  color: inherit;
+  overflow: hidden;
+  transition: border-color 0.4s var(--ease), background 0.4s var(--ease);
+}
+
+.follow-card::after {
+  /* a gold sweep that crosses the card on hover */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 35%, rgba(240, 201, 107, 0.14) 50%, transparent 65%);
+  transform: translateX(-110%);
+  transition: transform 0.9s var(--ease);
+  pointer-events: none;
+}
+
+.follow-card:hover::after,
+.follow-card:focus-visible::after {
+  transform: translateX(110%);
+}
+
+.follow-card:hover,
+.follow-card:focus-visible {
+  border-color: rgba(212, 160, 23, 0.55);
+  outline: none;
+}
+
+.follow-card[data-primary="true"] {
+  border-color: rgba(212, 160, 23, 0.45);
+  background:
+    radial-gradient(ellipse at 0% 0%, rgba(212, 160, 23, 0.16), transparent 62%),
+    linear-gradient(160deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.01));
+}
+
+.follow-icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid rgba(212, 160, 23, 0.4);
+  color: var(--gold-bright);
+  background: rgba(212, 160, 23, 0.08);
+  flex: none;
+}
+
+.follow-body {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.follow-body b {
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 500;
+  font-size: 17px;
+  letter-spacing: 0.01em;
+  color: var(--paper);
+}
+
+.follow-body small {
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  overflow-wrap: anywhere;
+}
+
+.follow-note {
+  margin-top: 7px;
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--muted-2);
+}
+
+.follow-go {
+  grid-column: 1 / -1;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  justify-self: start;
+  margin-top: 4px;
+  font-size: 9.5px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+}
+
+@media (max-width: 980px) {
+  .follow-grid {
+    grid-template-columns: 1fr;
+  }
+  .follow-head {
+    align-items: flex-start;
+  }
+}
+
+/* ============================================================ PHOTO STRIP
+   A full-bleed band of the artist's own photographs, duplicated once and
+   translated by -50% so the loop is seamless. Frames keep their true aspect
+   ratio and are height-capped, so portraits and landscapes sit on the same
+   baseline instead of stretching each other. Pauses on hover. */
+
+.strip {
+  position: relative;
+  margin-top: clamp(26px, 4vw, 46px);
+  overflow: hidden;
+  border-block: 1px solid rgba(212, 160, 23, 0.18);
+  background: #0b0b0c;
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+
+.strip-track {
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 1vw, 14px);
+  width: max-content;
+  padding-block: clamp(12px, 1.6vw, 20px);
+  animation: strip-scroll 72s linear infinite;
+}
+
+.strip:hover .strip-track,
+.strip:focus-within .strip-track {
+  animation-play-state: paused;
+}
+
+@keyframes strip-scroll {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+.strip-frame {
+  display: block;
+  height: clamp(150px, 20vw, 250px);
+  width: auto;
+  max-width: none;
+  border-radius: 8px;
+  object-fit: cover;
+  filter: saturate(0.94) contrast(1.03);
+  transition: filter 0.5s var(--ease), transform 0.6s var(--ease);
+}
+
+.strip:hover .strip-frame {
+  filter: none;
+}
+
+.strip-frame:hover {
+  transform: scale(1.03);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .strip-track { animation: none; }
+  .strip { mask-image: none; -webkit-mask-image: none; overflow-x: auto; }
 }

@@ -6,38 +6,78 @@ import { BrandIcon } from "./BrandIcon";
 import { CulturalIcon } from "./CulturalIcon";
 import { PaletteButton } from "./PaletteButton";
 
+/**
+ * The closing section.
+ *
+ * Three tiers, in descending weight: the call to action, the directory, and the
+ * fine print. The whole thing is one grid so the baseline of the brand column
+ * lines up with the link columns instead of floating, and the bottom bar is a
+ * single row that wraps to two lines on phones rather than stacking into a tall
+ * ragged block.
+ */
 export function SiteFooter() {
   const year = new Date().getFullYear();
+  const audiomack = STREAMING.find((s) => s.icon === "audiomack");
 
   return (
     <footer className="ftr">
       <CulturalIcon name="ancilla" size={320} className="ftr-mark" />
+
+      {/* ---------------------------------------------------------- call to action */}
       <div className="ftr-cta">
         <div className="shell ftr-cta-inner">
-          <h2 className="h2">
-            Bring the band
-            <br />
-            <span className="accent">to your celebration.</span>
-          </h2>
+          <div className="ftr-cta-copy">
+            <span className="eyebrow">Bookings &amp; enquiries</span>
+            <h2 className="h2 ftr-cta-title">
+              Bring the band
+              <br />
+              <span className="accent">to your celebration.</span>
+            </h2>
+            <p className="ftr-cta-note">
+              Weddings, coronations, festivals and private ceremonies across Delta State and
+              beyond. Management answers every enquiry.
+            </p>
+          </div>
           <div className="ftr-cta-actions">
-            <Link href="/contact" className="btn btn-solid">
+            <Link href="/contact" className="btn btn-solid btn-block">
               <span>Book the band</span>
             </Link>
-            <a href={`https://wa.me/${SITE.whatsapp}`} target="_blank" rel="noopener noreferrer" className="btn">
+            <a
+              href={`https://wa.me/${SITE.whatsapp}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-block"
+            >
               <BrandIcon icon="whatsapp" size={16} />
-              <span>WhatsApp</span>
+              <span>WhatsApp the band</span>
             </a>
+            {audiomack && (
+              <a
+                href={audiomack.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-block"
+              >
+                <BrandIcon icon="audiomack" size={16} />
+                <span>Follow on Audiomack</span>
+              </a>
+            )}
           </div>
         </div>
       </div>
 
+      {/* ------------------------------------------------------------- directory */}
       <div className="shell ftr-main">
         <div className="ftr-brand">
           <Wordmark orientation="stacked" />
           <p>{SITE.description}</p>
-          <a className="ftr-mail" href={`mailto:${SITE.email}`}>
-            {SITE.email}
-          </a>
+          <div className="ftr-contact">
+            <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+            <a href={`tel:${SITE.phonePrimary}`}>{SITE.phonePrimary}</a>
+            <a href={SITE.mapsUrl} target="_blank" rel="noopener noreferrer">
+              {SITE.address.street}, {SITE.address.locality}
+            </a>
+          </div>
           <PaletteButton />
           <div className="ftr-marks" aria-hidden="true">
             {(["talking-drum", "gong", "kola", "feather", "palm"] as const).map((mark) => (
@@ -66,16 +106,6 @@ export function SiteFooter() {
           ))}
         </div>
 
-        <div className="ftr-col ftr-legal">
-          <h3>Legal</h3>
-          {LEGAL_PAGES.map((page) => (
-            <Link key={page.href} href={page.href}>
-              {page.title}
-            </Link>
-          ))}
-          <Link href="/contact">Contact the band</Link>
-        </div>
-
         <div className="ftr-col">
           <h3>Connect</h3>
           {CONTACT_CHANNELS.map((c) => (
@@ -89,8 +119,19 @@ export function SiteFooter() {
             </a>
           ))}
         </div>
+
+        <div className="ftr-col ftr-legal">
+          <h3>Legal</h3>
+          {LEGAL_PAGES.map((page) => (
+            <Link key={page.href} href={page.href}>
+              {page.title}
+            </Link>
+          ))}
+          <Link href="/contact">Contact the band</Link>
+        </div>
       </div>
 
+      {/* --------------------------------------------------------------- socials */}
       <div className="shell ftr-social-row">
         {[...SOCIALS, ...STREAMING.filter((s) => !SOCIALS.some((x) => x.href === s.href))].map((s) => (
           <a
@@ -101,27 +142,34 @@ export function SiteFooter() {
             className="ftr-social"
             aria-label={s.label}
           >
-            <BrandIcon icon={s.icon} size={17} />
+            <BrandIcon icon={s.icon} size={16} />
             <span>{s.label}</span>
           </a>
         ))}
       </div>
 
-      <div className="shell ftr-bottom">
-        <span>
-          © {year} {SITE.name}
-        </span>
-        <span>
-          Founded by {SITE.artist} · {SITE.region}
-        </span>
-        <nav className="ftr-bottom-links" aria-label="Legal and site information">
-          {LEGAL_PAGES.map((page) => (
-            <Link key={page.href} href={page.href}>
-              {page.title}
+      {/* -------------------------------------------------------------- bottom bar */}
+      <div className="ftr-bottom-wrap">
+        <div className="shell ftr-bottom">
+          <p className="ftr-copy">
+            © {year} {SITE.name}
+            <span className="ftr-dot" aria-hidden="true">·</span>
+            Founded by {SITE.artist}
+            <span className="ftr-dot" aria-hidden="true">·</span>
+            {SITE.region}
+          </p>
+          <nav className="ftr-bottom-links" aria-label="Legal and site information">
+            {LEGAL_PAGES.map((page) => (
+              <Link key={page.href} href={page.href}>
+                {page.title}
+              </Link>
+            ))}
+            <a href="/sitemap.xml">Sitemap</a>
+            <Link href="/admin" rel="nofollow">
+              Management
             </Link>
-          ))}
-          <a href="/sitemap.xml">Sitemap</a>
-        </nav>
+          </nav>
+        </div>
       </div>
     </footer>
   );
