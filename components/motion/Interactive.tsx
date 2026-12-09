@@ -210,10 +210,10 @@ export function CommandPalette({ items }: { items: PaletteItem[] }) {
     };
     const onOpen = () => setOpen(true);
     window.addEventListener("keydown", onKey);
-    window.addEventListener("ewenwata:palette", onOpen);
+    window.addEventListener("ezenwata:palette", onOpen);
     return () => {
       window.removeEventListener("keydown", onKey);
-      window.removeEventListener("ewenwata:palette", onOpen);
+      window.removeEventListener("ezenwata:palette", onOpen);
     };
   }, [open]);
 

@@ -114,6 +114,8 @@ type EnquiryEmail = {
   event_date?: string | null;
   location?: string | null;
   message?: string | null;
+  /** Database id, when the lead was persisted. Shown to the band for reference. */
+  reference?: string | null;
 };
 
 function esc(s: string) {
@@ -127,6 +129,7 @@ function esc(s: string) {
 /** The notification that goes to the band's inbox. */
 function notification(e: EnquiryEmail) {
   const rows: [string, string | null | undefined][] = [
+    ["Reference", e.reference ? `#${e.reference}` : null],
     ["Name", e.name],
     ["Email", e.email],
     ["Phone", e.phone],
@@ -157,7 +160,7 @@ function notification(e: EnquiryEmail) {
   const label = KIND_LABEL[e.kind] ?? "Website enquiry";
 
   return {
-    subject: `${label} — ${e.name}`,
+    subject: `${label} — ${e.name}${e.reference ? ` (#${e.reference})` : ""}`,
     html: `<!doctype html><html><body style="margin:0;padding:0;background:#efece4">
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#efece4;padding:28px 0">
         <tr><td align="center">

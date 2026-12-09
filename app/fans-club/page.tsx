@@ -136,8 +136,8 @@ export default function FansClubPage() {
               Choose how you carry it.
             </h2>
             <p className="lede" style={{ marginTop: 14 }}>
-              Joining is free. Gold and Patron memberships fund the band&rsquo;s recordings and the
-              club&rsquo;s community work.
+              Joining the club is free. Gold and Patron are optional paid support levels; payment is arranged
+              directly with the club after your application is reviewed. No online checkout is provided.
             </p>
           </Reveal>
           <div className="tiers">
@@ -173,9 +173,9 @@ export default function FansClubPage() {
             ))}
           </div>
           <p className="small" style={{ marginTop: 18, color: "var(--muted-2)" }}>
-            Membership is confirmed directly by the club. Payment details are shared on request —
-            never send money to an account that did not come from this page or the band&rsquo;s
-            official WhatsApp.
+            Membership applications are reviewed by the club. Paid membership is handled manually; this site
+            does not collect card or bank payments. Only use payment instructions confirmed through
+            the band&rsquo;s official WhatsApp contact.
           </p>
         </div>
       </section>
@@ -211,8 +211,8 @@ export default function FansClubPage() {
               Become a member
             </h2>
             <p className="lede" style={{ marginBottom: 22 }}>
-              Fill this in and the club will confirm your membership. Prefer to talk? The WhatsApp
-              button above reaches the club directly.
+              Submit your application and the club will contact you using the details provided. Prefer to talk?
+              The WhatsApp button above reaches the club directly.
             </p>
             <FansClubForm />
           </Reveal>

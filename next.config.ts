@@ -21,7 +21,7 @@ const csp = [
   // Next's bootstrap is an inline script; the app has no user-generated HTML.
   `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob: https://i.audiomack.com https://*.audiomack.com",
+  "img-src 'self' data: blob: https://i.audiomack.com https://*.audiomack.com https://images.unsplash.com https://i.ytimg.com",
   "font-src 'self' data:",
   "media-src 'self' https://*.audiomack.com blob:",
   "frame-src https://audiomack.com https://*.audiomack.com https://www.youtube.com https://www.youtube-nocookie.com https://www.tiktok.com",
@@ -56,6 +56,9 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   compress: true,
   reactStrictMode: true,
+  // `pg` uses dynamic requires and native bits; keep it out of the bundler so
+  // the Postgres pool works unchanged in the standalone server.
+  serverExternalPackages: ["pg"],
 
   images: {
     // AVIF first (30-50% smaller than WebP), WebP as the fallback.
@@ -66,6 +69,8 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       // Audiomack cover art for the live catalogue.
       { protocol: "https", hostname: "i.audiomack.com", pathname: "/**" },
+      // Fallback photography used by a few editorial pages.
+      { protocol: "https", hostname: "images.unsplash.com", pathname: "/**" },
     ],
   },
 

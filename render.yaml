@@ -1,85 +1,100 @@
 # ---------------------------------------------------------------------------
 # Render blueprint — the ONLY deployment target for this site.
 #
-# One Node web service (Starter plan) + one managed PostgreSQL (Starter).
-# Everything the app needs is declared here; secrets marked `sync: false` are
-# filled in once from the Render dashboard and never committed.
+# One Node web service (Starter) + one managed PostgreSQL, same region.
+# Secrets marked `sync: false` are filled in once from the Render dashboard and
+# are never committed. Everything else is declared here so a fresh deploy needs
+# no manual wiring.
 #
 # Docs: https://render.com/docs/blueprint-spec
 # ---------------------------------------------------------------------------
 
-databases:
-  - name: prince-ezenwanta-postgres
-    databaseName: prince_ezenwanta
-    user: prince_ezenwanta
-    # Starter: no spin-down, daily backups, metrics retention.
-    plan: starter
-    region: frankfurt
-    postgresMajorVersion: "17"
+projects:
+  - name: Prince Ezenwanta Official
+    environments:
+      - name: Production
+        services:
+          - type: web
+            name: prince-ezenwanta-official
+            runtime: node
+            # Starter is required: the free plan spins the service down after
+            # idle, which breaks the health check and delays the first visitor.
+            plan: starter
+            region: frankfurt
+            branch: main
+            # `npm ci` keeps deploys reproducible from package-lock.json, and
+            # devDependencies are needed because the build runs Tailwind/PostCSS.
+            buildCommand: npm ci --include=dev --no-audit --no-fund && npm run build
+            # Schema lands before the new release takes traffic. Safe to re-run:
+            # every migration is idempotent and applied files are recorded.
+            preDeployCommand: npm run db:migrate
+            startCommand: npm run start
+            healthCheckPath: /api/health
+            maxShutdownDelaySeconds: 120
+            autoDeployTrigger: checksPass
+            envVars:
+              - key: NODE_ENV
+                value: production
+              - key: NODE_VERSION
+                value: 22.16.0
 
-services:
-  - type: web
-    name: prince-ezenwanta-official
-    runtime: node
-    # Starter is required: the free plan spins the service down after idle,
-    # which breaks the health check and delays the first visitor.
-    plan: starter
-    region: frankfurt
-    branch: main
-    autoDeploy: true
-    healthCheckPath: /api/health
-    # Node 22 LTS — matches .nvmrc and the Next 15 requirement.
-    envVars:
-      - key: NODE_VERSION
-        value: "22.16.0"
-      - key: NODE_ENV
-        value: production
+              # ---- canonical URL ------------------------------------------
+              # Render injects RENDER_EXTERNAL_URL when the service is created;
+              # wiring it here makes the canonical link, sitemap and Open Graph
+              # tags correct with no manual step.
+              - key: NEXT_PUBLIC_SITE_URL
+                fromService:
+                  type: web
+                  name: prince-ezenwanta-official
+                  envVarKey: RENDER_EXTERNAL_URL
 
-      # ---- database -------------------------------------------------------
-      - key: DATABASE_URL
-        fromDatabase:
-          name: prince-ezenwanta-postgres
-          property: connectionString
-      # Render's internal Postgres is same-region private; SSL is not required
-      # for the internal connection string. Change to "require" if you switch
-      # to an external database.
-      - key: PGSSLMODE
-        value: disable
+              # ---- database -----------------------------------------------
+              - key: DATABASE_URL
+                fromDatabase:
+                  name: prince-ezenwanta-postgres
+                  property: connectionString
+              # Render's internal Postgres is same-region private traffic, so
+              # SSL is not required. Switch to "require" for an external DB.
+              - key: PGSSLMODE
+                value: disable
 
-      # ---- canonical URL --------------------------------------------------
-      # Render injects RENDER_EXTERNAL_URL automatically when the service is
-      # created; wiring it here means the canonical link, sitemap and Open
-      # Graph tags are correct without a manual step.
-      - key: NEXT_PUBLIC_SITE_URL
-        fromService:
-          type: web
-          name: prince-ezenwanta-official
-          envVarKey: RENDER_EXTERNAL_URL
+              # ---- private admin ------------------------------------------
+              # /admin is behind HTTP Basic auth (proxy.ts). Render generates
+              # the password on first create; read it from the dashboard.
+              - key: ADMIN_USERNAME
+                value: band-admin
+              - key: ADMIN_PASSWORD
+                generateValue: true
 
-      # ---- mail (Gmail SMTP) ---------------------------------------------
-      # Left blank on purpose. The site runs fine without them and logs
-      # enquiries instead of sending. Fill these in the dashboard to switch
-      # notifications on — see docs/EMAIL.md.
-      - key: SMTP_HOST
-        value: smtp.gmail.com
-      - key: SMTP_PORT
-        value: "587"
-      - key: SMTP_SECURE
-        value: "false"
-      - key: SMTP_USER
-        sync: false
-      - key: SMTP_PASS
-        sync: false
-      - key: MAIL_FROM
-        sync: false
-      - key: MAIL_TO
-        sync: false
-      - key: MAIL_FROM_NAME
-        value: Prince Udorji Achuka — Official Website
+              # ---- mail (Gmail SMTP) --------------------------------------
+              # Blank on purpose. Without them the site works: enquiries are
+              # validated, rate-limited and logged, and the visitor still sees
+              # success. Fill these in to switch notifications on.
+              # See docs/EMAIL.md.
+              - key: SMTP_HOST
+                value: smtp.gmail.com
+              - key: SMTP_PORT
+                value: "587"
+              - key: SMTP_SECURE
+                value: "false"
+              - key: SMTP_USER
+                sync: false
+              - key: SMTP_PASS
+                sync: false
+              - key: MAIL_FROM
+                sync: false
+              - key: MAIL_TO
+                sync: false
+              - key: MAIL_FROM_NAME
+                value: Prince Udorji Achuka — Official Website
 
-    # `npm ci` when a lockfile is present keeps deploys reproducible.
-    buildCommand: npm ci && npm run build
-    # Apply migrations against the attached database before the new release
-    # takes traffic. Safe to re-run: every statement is idempotent.
-    preDeployCommand: npm run db:migrate
-    startCommand: npm run start
+        databases:
+          - name: prince-ezenwanta-postgres
+            databaseName: prince_ezenwanta
+            user: prince_ezenwanta
+            # Starter: no spin-down, daily backups, metrics retention.
+            plan: 0.1c-256mb
+            region: frankfurt
+            postgresMajorVersion: "18"
+            diskSizeGB: 1
+            ipAllowList: []

@@ -49,16 +49,6 @@ create table if not exists public.enquiry_rate_limits (
 create index if not exists enquiry_rate_limits_window_idx
   on public.enquiry_rate_limits (window_started_at);
 
--- Housekeeping: a tiny function so the app can prune stale windows without a
--- cron job.
-create or replace function public.prune_rate_limits()
-returns void
-language sql
-as $$
-  delete from public.enquiry_rate_limits
-  where window_started_at < now() - interval '1 day';
-$$;
-
 -- The site reaches the database as the table owner over the private internal
 -- connection string, so RLS is not the access control here; keep the default
 -- Postgres grants away from the public roles anyway.
