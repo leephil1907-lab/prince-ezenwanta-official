@@ -15,7 +15,7 @@ npm run build
 npm start
 ```
 
-Requires Node 20 or newer.
+Requires Node.js 22 or newer (matches the production Render runtime).
 
 ## Structure
 
