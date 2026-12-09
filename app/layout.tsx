@@ -8,7 +8,6 @@ import { SiteFooter } from "@/components/site/SiteFooter";
 import { ScrollProgress } from "@/components/site/ScrollProgress";
 import { AnnouncementBar } from "@/components/site/AnnouncementBar";
 import { PageTransition } from "@/components/motion/PageTransition";
-import { Preloader } from "@/components/site/Preloader";
 import { Letterbox } from "@/components/motion/Cinematic";
 import { CommandPalette, CursorRing, type PaletteItem } from "@/components/motion/Interactive";
 import { LEGAL_PAGES } from "@/lib/legal";
@@ -207,7 +206,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <a href="#main" className="skip-link">
           Skip to content
         </a>
-        <Preloader />
         <Letterbox />
         <CursorRing />
         <CommandPalette items={PALETTE} />

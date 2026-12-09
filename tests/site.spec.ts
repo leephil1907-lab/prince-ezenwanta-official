@@ -116,3 +116,44 @@ test("desktop layout fits a standard 1440px viewport", async ({ page }) => {
   const width = await page.evaluate(() => document.documentElement.scrollWidth);
   expect(width).toBeLessThanOrEqual(1440);
 });
+
+test("theme toggle changes the actual site palette and persists", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.addInitScript(() => window.localStorage.setItem("ezenwata-theme", "dark"));
+  await page.goto("/");
+  const toggle = page.getByRole("button", { name: "Switch to light theme" });
+  await expect(toggle).toBeVisible();
+  await toggle.click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  await expect(page.locator("html")).toHaveCSS("color-scheme", "light");
+  await expect(page.locator("body")).toHaveCSS("color", "rgb(36, 35, 31)");
+  await expect(page.getByRole("button", { name: "Switch to dark theme" })).toHaveAttribute("aria-pressed", "true");
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+});
+
+test("hero carousel responds to keyboard and visible controls", async ({ page }) => {
+  await page.goto("/");
+  const carousel = page.getByRole("region", { name: /live photography/i });
+  await expect(carousel).toBeVisible();
+  await expect(carousel.locator(".sr-only")).toContainText("Photo 1 of");
+  await carousel.focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(carousel.locator(".sr-only")).toContainText("Photo 2 of");
+  await page.getByRole("button", { name: "Previous photo" }).click();
+  await expect(carousel.locator(".sr-only")).toContainText("Photo 1 of");
+});
+test("homepage is visible immediately without a full-screen intro curtain", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+  await expect(page.locator(".preloader")).toHaveCount(0);
+  await expect(page.getByRole("region", { name: /live photography/i })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: /Prince Udorji Achuka/i })).toBeVisible();
+  await expect(page.getByRole("link", { name: /Explore the album/i })).toBeVisible();
+});
+test("music page lists only the curated playable tracks", async ({ page }) => {
+  await page.goto("/music", { waitUntil: "domcontentloaded" });
+  await expect(page.locator(".track")).toHaveCount(13);
+  await expect(page.getByRole("heading", { name: "Late Mrs. Victoria Mba" })).toHaveCount(0);
+  await expect(page.locator(".track-play")).toHaveCount(13);
+});

@@ -337,6 +337,20 @@ export async function POST(req: Request) {
     }
   }
 
+  // Never tell a visitor the enquiry was received when neither durable
+  // storage nor the management inbox accepted it. This prevents silent lead loss.
+  if (!reference && !mail.notified) {
+    return NextResponse.json(
+      {
+        ok: false,
+        error: "We could not securely receive your enquiry. Please contact the band directly by WhatsApp or email.",
+        stored: false,
+        notified: false,
+      },
+      { status: 503, headers: { "Cache-Control": "no-store", "Retry-After": "30" } },
+    );
+  }
+
   return NextResponse.json(
     { ok: true, kind, stored: Boolean(reference), reference, notified: mail.notified },
     { status: 201, headers: { "Cache-Control": "no-store" } },

@@ -4,7 +4,7 @@ import raw from "@/lib/catalogue.json";
 /**
  * The catalogue
  * -------------
- * Fourteen releases, published on the band's **own** Audiomack profile.
+ * Curated releases with individual playable embeds from the band's Audiomack profile.
  *
  * Two rules shape this file:
  *
