@@ -1,174 +1,163 @@
 {
- "artist": {
-  "name": "Prince Udorji Achuka",
-  "band": "De Eze Ewenwata Dance Band of Africa",
-  "audiomack": "https://audiomack.com/ezenwatadancebandofafrica",
-  "audiomackAlbum": "https://audiomack.com/ezenwatadancebandofafrica/album/nne-bu-nne-1",
-  "boomplay": "https://www.boomplay.com/share/shareUser/197465343",
-  "youtube": "https://youtube.com/@ezenwantabandofafrica",
-  "tiktok": "https://www.tiktok.com/@de_ezenwatabandofafrica"
- },
- "album": {
-  "title": "Nne Bu Nne",
-  "tracks": 14,
-  "url": "https://audiomack.com/ezenwatadancebandofafrica/album/nne-bu-nne-1",
-  "embed": "https://audiomack.com/embed/album/ezenwatadancebandofafrica/nne-bu-nne-1"
- },
- "verified": "2026-12-09",
- "tracks": [
-  {
-   "n": 1,
-   "title": "Atuwe Eka Uwa",
-   "slug": "udorji-achuka-atuwe-eka-uwa",
-   "uploadedAs": "UDORJI-ACHUKA_ATUWE-EKA-UWA",
-   "durationMs": 1202000,
-   "songId": "111857955",
-   "cover": "/images/tracks/udorji-achuka-atuwe-eka-uwa-cover.jpg",
-   "url": "https://audiomack.com/ezenwatadancebandofafrica/song/udorji-achuka-atuwe-eka-uwa",
-   "embed": "https://audiomack.com/embed/song/ezenwatadancebandofafrica/udorji-achuka-atuwe-eka-uwa"
+  "artist": {
+    "name": "Prince Udorji Achuka",
+    "band": "De Eze Ewenwata Dance Band of Africa",
+    "audiomack": "https://audiomack.com/ezenwatadancebandofafrica",
+    "audiomackAlbum": "https://audiomack.com/ezenwatadancebandofafrica/album/nne-bu-nne-1",
+    "boomplay": "https://www.boomplay.com/share/shareUser/197465343",
+    "youtube": "https://youtube.com/@ezenwantabandofafrica",
+    "tiktok": "https://www.tiktok.com/@de_ezenwatabandofafrica"
   },
-  {
-   "n": 2,
-   "title": "Onwu Ifido",
-   "slug": "onwu-ifido",
-   "uploadedAs": "Onwu-Ifido",
-   "durationMs": 1224000,
-   "songId": "111727506",
-   "cover": "/images/tracks/onwu-ifido-cover.jpg",
-   "url": "https://audiomack.com/ezenwatadancebandofafrica/song/onwu-ifido",
-   "embed": "https://audiomack.com/embed/song/ezenwatadancebandofafrica/onwu-ifido"
+  "album": {
+    "title": "Nne Bu Nne",
+    "tracks": 13,
+    "url": "https://audiomack.com/ezenwatadancebandofafrica/album/nne-bu-nne-1",
+    "embed": "https://audiomack.com/embed/album/ezenwatadancebandofafrica/nne-bu-nne-1"
   },
-  {
-   "n": 3,
-   "title": "Ife Chukwu Deni",
-   "slug": "ifechukwudeni",
-   "uploadedAs": "Ife Chukwu Deni",
-   "durationMs": 986000,
-   "songId": "111509087",
-   "cover": "/images/tracks/ifechukwudeni-cover.jpg",
-   "url": "https://audiomack.com/ezenwatadancebandofafrica/song/ifechukwudeni",
-   "embed": "https://audiomack.com/embed/song/ezenwatadancebandofafrica/ifechukwudeni"
-  },
-  {
-   "n": 4,
-   "title": "Nne Bu Nne",
-   "slug": "nne-bu-nne",
-   "uploadedAs": "Nne Bu Nne",
-   "durationMs": 1035000,
-   "songId": "111508539",
-   "cover": "/images/tracks/nne-bu-nne-cover.jpg",
-   "url": "https://audiomack.com/ezenwatadancebandofafrica/song/nne-bu-nne",
-   "embed": "https://audiomack.com/embed/song/ezenwatadancebandofafrica/nne-bu-nne"
-  },
-  {
-   "n": 5,
-   "title": "Chukwu Bu Ikem",
-   "slug": "udorji-achuka-chukwu-bu-ikem",
-   "uploadedAs": "UDORJI-ACHUKA_CHUKWU-BU-IKEM",
-   "durationMs": 1171000,
-   "songId": "111860797",
-   "cover": "/images/tracks/udorji-achuka-chukwu-bu-ikem-cover.jpg",
-   "url": "https://audiomack.com/ezenwatadancebandofafrica/song/udorji-achuka-chukwu-bu-ikem",
-   "embed": "https://audiomack.com/embed/song/ezenwatadancebandofafrica/udorji-achuka-chukwu-bu-ikem"
-  },
-  {
-   "n": 6,
-   "title": "Chukwu Yemike",
-   "slug": "udorji-achuka-chukwu-yemike",
-   "uploadedAs": "UDORJI-ACHUKA_CHUKWU-YEMIKE",
-   "durationMs": 1041000,
-   "songId": "111861107",
-   "cover": "/images/tracks/udorji-achuka-chukwu-yemike-cover.jpg",
-   "url": "https://audiomack.com/ezenwatadancebandofafrica/song/udorji-achuka-chukwu-yemike",
-   "embed": "https://audiomack.com/embed/song/ezenwatadancebandofafrica/udorji-achuka-chukwu-yemike"
-  },
-  {
-   "n": 7,
-   "title": "Chi Ne Chieze",
-   "slug": "udorji-achuka-chi-ne-chieze",
-   "uploadedAs": "UDORJI-ACHUKA_CHI-NE-CHIEZE",
-   "durationMs": 1209000,
-   "songId": "111860617",
-   "cover": "/images/tracks/udorji-achuka-chi-ne-chieze-cover.jpg",
-   "url": "https://audiomack.com/ezenwatadancebandofafrica/song/udorji-achuka-chi-ne-chieze",
-   "embed": "https://audiomack.com/embed/song/ezenwatadancebandofafrica/udorji-achuka-chi-ne-chieze"
-  },
-  {
-   "n": 8,
-   "title": "Ebenodi",
-   "slug": "udorji-achuka-ebenodi",
-   "uploadedAs": "UDORJI-ACHUKA_EBENODI",
-   "durationMs": 1150000,
-   "songId": "111861221",
-   "cover": "/images/tracks/udorji-achuka-ebenodi-cover.jpg",
-   "url": "https://audiomack.com/ezenwatadancebandofafrica/song/udorji-achuka-ebenodi",
-   "embed": "https://audiomack.com/embed/song/ezenwatadancebandofafrica/udorji-achuka-ebenodi"
-  },
-  {
-   "n": 9,
-   "title": "Echi Ebuke",
-   "slug": "udorji-achuka-echi-ebuke",
-   "uploadedAs": "UDORJI-ACHUKA_ECHI-EBUKE",
-   "durationMs": 1070000,
-   "songId": "111861300",
-   "cover": "/images/tracks/udorji-achuka-echi-ebuke-cover.jpg",
-   "url": "https://audiomack.com/ezenwatadancebandofafrica/song/udorji-achuka-echi-ebuke",
-   "embed": "https://audiomack.com/embed/song/ezenwatadancebandofafrica/udorji-achuka-echi-ebuke"
-  },
-  {
-   "n": 10,
-   "title": "Ndokwa Pillars",
-   "slug": "udorji-achuka-ndokwa-pillars",
-   "uploadedAs": "UDORJI-ACHUKA_NDOKWA-PILLARS",
-   "durationMs": 1095000,
-   "songId": "111862334",
-   "cover": "/images/tracks/udorji-achuka-ndokwa-pillars-cover.jpg",
-   "url": "https://audiomack.com/ezenwatadancebandofafrica/song/udorji-achuka-ndokwa-pillars",
-   "embed": "https://audiomack.com/embed/song/ezenwatadancebandofafrica/udorji-achuka-ndokwa-pillars"
-  },
-  {
-   "n": 11,
-   "title": "Nwakego",
-   "slug": "udorji-achuka-nwakego",
-   "uploadedAs": "UDORJI-ACHUKA_NWAKEGO",
-   "durationMs": 985000,
-   "songId": "111862327",
-   "cover": "/images/tracks/udorji-achuka-nwakego-cover.jpg",
-   "url": "https://audiomack.com/ezenwatadancebandofafrica/song/udorji-achuka-nwakego",
-   "embed": "https://audiomack.com/embed/song/ezenwatadancebandofafrica/udorji-achuka-nwakego"
-  },
-  {
-   "n": 12,
-   "title": "Emu Dini Eze",
-   "slug": "udorji-achuka-emu-dini-eze",
-   "uploadedAs": "UDORJI-ACHUKA_EMU-DINI-EZE",
-   "durationMs": 1198000,
-   "songId": "111861694",
-   "cover": "/images/tracks/udorji-achuka-emu-dini-eze-cover.jpg",
-   "url": "https://audiomack.com/ezenwatadancebandofafrica/song/udorji-achuka-emu-dini-eze",
-   "embed": "https://audiomack.com/embed/song/ezenwatadancebandofafrica/udorji-achuka-emu-dini-eze"
-  },
-  {
-   "n": 13,
-   "title": "Chim Aso Alusa",
-   "slug": "udorji-achuka-chim-aso-alusa",
-   "uploadedAs": "UDORJI-ACHUKA_CHIM-ASO-ALUSA",
-   "durationMs": 1079000,
-   "songId": "111862473",
-   "cover": "/images/tracks/udorji-achuka-chim-aso-alusa-cover.jpg",
-   "url": "https://audiomack.com/ezenwatadancebandofafrica/song/udorji-achuka-chim-aso-alusa",
-   "embed": "https://audiomack.com/embed/song/ezenwatadancebandofafrica/udorji-achuka-chim-aso-alusa"
-  },
-  {
-   "n": 14,
-   "title": "Late Mrs. Victoria Mba",
-   "slug": "udorji-achuka-late-mrs-victoria-mba",
-   "uploadedAs": "UDORJI-ACHUKA_LATE-MRS.-VICTORIA-MBA",
-   "durationMs": 1180000,
-   "songId": "111862744",
-   "cover": "/images/tracks/udorji-achuka-late-mrs-victoria-mba-cover.jpg",
-   "url": "https://audiomack.com/ezenwatadancebandofafrica/song/udorji-achuka-late-mrs-victoria-mba",
-   "embed": "https://audiomack.com/embed/song/ezenwatadancebandofafrica/udorji-achuka-late-mrs-victoria-mba"
-  }
- ]
+  "verified": "2026-12-09",
+  "tracks": [
+    {
+      "n": 1,
+      "title": "Atuwe Eka Uwa",
+      "slug": "udorji-achuka-atuwe-eka-uwa",
+      "uploadedAs": "UDORJI-ACHUKA_ATUWE-EKA-UWA",
+      "durationMs": 1202000,
+      "songId": "111857955",
+      "cover": "/images/tracks/udorji-achuka-atuwe-eka-uwa-cover.jpg",
+      "url": "https://audiomack.com/ezenwatadancebandofafrica/song/udorji-achuka-atuwe-eka-uwa",
+      "embed": "https://audiomack.com/embed/song/ezenwatadancebandofafrica/udorji-achuka-atuwe-eka-uwa"
+    },
+    {
+      "n": 2,
+      "title": "Onwu Ifido",
+      "slug": "onwu-ifido",
+      "uploadedAs": "Onwu-Ifido",
+      "durationMs": 1224000,
+      "songId": "111727506",
+      "cover": "/images/tracks/onwu-ifido-cover.jpg",
+      "url": "https://audiomack.com/ezenwatadancebandofafrica/song/onwu-ifido",
+      "embed": "https://audiomack.com/embed/song/ezenwatadancebandofafrica/onwu-ifido"
+    },
+    {
+      "n": 3,
+      "title": "Ife Chukwu Deni",
+      "slug": "ifechukwudeni",
+      "uploadedAs": "Ife Chukwu Deni",
+      "durationMs": 986000,
+      "songId": "111509087",
+      "cover": "/images/tracks/ifechukwudeni-cover.jpg",
+      "url": "https://audiomack.com/ezenwatadancebandofafrica/song/ifechukwudeni",
+      "embed": "https://audiomack.com/embed/song/ezenwatadancebandofafrica/ifechukwudeni"
+    },
+    {
+      "n": 4,
+      "title": "Nne Bu Nne",
+      "slug": "nne-bu-nne",
+      "uploadedAs": "Nne Bu Nne",
+      "durationMs": 1035000,
+      "songId": "111508539",
+      "cover": "/images/tracks/nne-bu-nne-cover.jpg",
+      "url": "https://audiomack.com/ezenwatadancebandofafrica/song/nne-bu-nne",
+      "embed": "https://audiomack.com/embed/song/ezenwatadancebandofafrica/nne-bu-nne"
+    },
+    {
+      "n": 5,
+      "title": "Chukwu Bu Ikem",
+      "slug": "udorji-achuka-chukwu-bu-ikem",
+      "uploadedAs": "UDORJI-ACHUKA_CHUKWU-BU-IKEM",
+      "durationMs": 1171000,
+      "songId": "111860797",
+      "cover": "/images/tracks/udorji-achuka-chukwu-bu-ikem-cover.jpg",
+      "url": "https://audiomack.com/ezenwatadancebandofafrica/song/udorji-achuka-chukwu-bu-ikem",
+      "embed": "https://audiomack.com/embed/song/ezenwatadancebandofafrica/udorji-achuka-chukwu-bu-ikem"
+    },
+    {
+      "n": 6,
+      "title": "Chukwu Yemike",
+      "slug": "udorji-achuka-chukwu-yemike",
+      "uploadedAs": "UDORJI-ACHUKA_CHUKWU-YEMIKE",
+      "durationMs": 1041000,
+      "songId": "111861107",
+      "cover": "/images/tracks/udorji-achuka-chukwu-yemike-cover.jpg",
+      "url": "https://audiomack.com/ezenwatadancebandofafrica/song/udorji-achuka-chukwu-yemike",
+      "embed": "https://audiomack.com/embed/song/ezenwatadancebandofafrica/udorji-achuka-chukwu-yemike"
+    },
+    {
+      "n": 7,
+      "title": "Chi Ne Chieze",
+      "slug": "udorji-achuka-chi-ne-chieze",
+      "uploadedAs": "UDORJI-ACHUKA_CHI-NE-CHIEZE",
+      "durationMs": 1209000,
+      "songId": "111860617",
+      "cover": "/images/tracks/udorji-achuka-chi-ne-chieze-cover.jpg",
+      "url": "https://audiomack.com/ezenwatadancebandofafrica/song/udorji-achuka-chi-ne-chieze",
+      "embed": "https://audiomack.com/embed/song/ezenwatadancebandofafrica/udorji-achuka-chi-ne-chieze"
+    },
+    {
+      "n": 8,
+      "title": "Ebenodi",
+      "slug": "udorji-achuka-ebenodi",
+      "uploadedAs": "UDORJI-ACHUKA_EBENODI",
+      "durationMs": 1150000,
+      "songId": "111861221",
+      "cover": "/images/tracks/udorji-achuka-ebenodi-cover.jpg",
+      "url": "https://audiomack.com/ezenwatadancebandofafrica/song/udorji-achuka-ebenodi",
+      "embed": "https://audiomack.com/embed/song/ezenwatadancebandofafrica/udorji-achuka-ebenodi"
+    },
+    {
+      "n": 9,
+      "title": "Echi Ebuke",
+      "slug": "udorji-achuka-echi-ebuke",
+      "uploadedAs": "UDORJI-ACHUKA_ECHI-EBUKE",
+      "durationMs": 1070000,
+      "songId": "111861300",
+      "cover": "/images/tracks/udorji-achuka-echi-ebuke-cover.jpg",
+      "url": "https://audiomack.com/ezenwatadancebandofafrica/song/udorji-achuka-echi-ebuke",
+      "embed": "https://audiomack.com/embed/song/ezenwatadancebandofafrica/udorji-achuka-echi-ebuke"
+    },
+    {
+      "n": 10,
+      "title": "Ndokwa Pillars",
+      "slug": "udorji-achuka-ndokwa-pillars",
+      "uploadedAs": "UDORJI-ACHUKA_NDOKWA-PILLARS",
+      "durationMs": 1095000,
+      "songId": "111862334",
+      "cover": "/images/tracks/udorji-achuka-ndokwa-pillars-cover.jpg",
+      "url": "https://audiomack.com/ezenwatadancebandofafrica/song/udorji-achuka-ndokwa-pillars",
+      "embed": "https://audiomack.com/embed/song/ezenwatadancebandofafrica/udorji-achuka-ndokwa-pillars"
+    },
+    {
+      "n": 11,
+      "title": "Nwakego",
+      "slug": "udorji-achuka-nwakego",
+      "uploadedAs": "UDORJI-ACHUKA_NWAKEGO",
+      "durationMs": 985000,
+      "songId": "111862327",
+      "cover": "/images/tracks/udorji-achuka-nwakego-cover.jpg",
+      "url": "https://audiomack.com/ezenwatadancebandofafrica/song/udorji-achuka-nwakego",
+      "embed": "https://audiomack.com/embed/song/ezenwatadancebandofafrica/udorji-achuka-nwakego"
+    },
+    {
+      "n": 12,
+      "title": "Emu Dini Eze",
+      "slug": "udorji-achuka-emu-dini-eze",
+      "uploadedAs": "UDORJI-ACHUKA_EMU-DINI-EZE",
+      "durationMs": 1198000,
+      "songId": "111861694",
+      "cover": "/images/tracks/udorji-achuka-emu-dini-eze-cover.jpg",
+      "url": "https://audiomack.com/ezenwatadancebandofafrica/song/udorji-achuka-emu-dini-eze",
+      "embed": "https://audiomack.com/embed/song/ezenwatadancebandofafrica/udorji-achuka-emu-dini-eze"
+    },
+    {
+      "n": 13,
+      "title": "Chim Aso Alusa",
+      "slug": "udorji-achuka-chim-aso-alusa",
+      "uploadedAs": "UDORJI-ACHUKA_CHIM-ASO-ALUSA",
+      "durationMs": 1079000,
+      "songId": "111862473",
+      "cover": "/images/tracks/udorji-achuka-chim-aso-alusa-cover.jpg",
+      "url": "https://audiomack.com/ezenwatadancebandofafrica/song/udorji-achuka-chim-aso-alusa",
+      "embed": "https://audiomack.com/embed/song/ezenwatadancebandofafrica/udorji-achuka-chim-aso-alusa"
+    }
+  ]
 }
