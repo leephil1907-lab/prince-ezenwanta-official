@@ -888,3 +888,31 @@ blockquote,
   background: #d0a936;
   color: #201a0b;
 }
+:root[data-theme="light"] .hero-stat small,
+:root[data-theme="light"] .launch-meta,
+:root[data-theme="light"] .launch-meta b,
+:root[data-theme="light"] .platform-body small,
+:root[data-theme="light"] .track-meta,
+:root[data-theme="light"] .page-hero-lede,
+:root[data-theme="light"] .legal-lede {
+  color: var(--muted) !important;
+}
+
+:root[data-theme="light"] .launch-copy ol,
+:root[data-theme="light"] .launch-copy li,
+:root[data-theme="light"] .launch-copy li span {
+  color: var(--paper) !important;
+}
+
+:root[data-theme="light"] .hero-stat,
+:root[data-theme="light"] .platform,
+:root[data-theme="light"] .track-row,
+:root[data-theme="light"] .event-card,
+:root[data-theme="light"] .faq-item {
+  border-color: var(--line-soft);
+}
+
+:root[data-theme="light"] .album-player-frame,
+:root[data-theme="light"] .video-frame {
+  background: #ebe7de;
+}
