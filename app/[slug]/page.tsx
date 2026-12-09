@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import "../pages.css";
-import { ALBUM, CONTACT_CHANNELS, FAQ, RELEASES, SERVICES, SITE, SOCIALS, STREAMING, VIDEOS } from "@/lib/site";
+import { ALBUM, CONTACT_CHANNELS, FAQ, FILM, RELEASES, SERVICES, SITE, SOCIALS, STREAMING, VIDEOS } from "@/lib/site";
 import { getCatalogue } from "@/lib/audiomack";
 import { Crest } from "@/components/site/Crest";
 import { BrandIcon } from "@/components/site/BrandIcon";
@@ -17,6 +17,7 @@ import { TrackPlayer } from "@/components/site/TrackPlayer";
 import { SpotifyCard } from "@/components/site/SpotifyCard";
 import { CATALOGUE_SIZE, ALBUM_RELEASE } from "@/lib/catalogue";
 import { VideoEmbed } from "@/components/site/VideoEmbed";
+import { FilmEmbed } from "@/components/site/FilmEmbed";
 
 type Section = { heading: string; body: string };
 
@@ -179,6 +180,52 @@ const GALLERY_SLIDES: Slide[] = [
   },
 ];
 
+/**
+ * Photographic backdrop for each page hero.
+ *
+ * The copy-only heroes read as if the page were still a placeholder — a band
+ * page with no band in it. Each route now carries one of the artist's own
+ * photographs behind the headline, scrimmed so the type stays legible. These
+ * are the 1600px gallery renditions, so no extra weight is added to the repo.
+ */
+const PAGE_BACKDROPS: Record<string, { src: string; position: string; alt: string }> = {
+  band: {
+    src: "/images/gallery/archive-02.webp",
+    position: "50% 32%",
+    alt: "De Eze Ewenwata Dance Band performing at an outdoor ceremony",
+  },
+  founder: {
+    src: "/images/gallery/archive-05.webp",
+    position: "50% 18%",
+    alt: "Prince Udorji Achuka, founder of the band",
+  },
+  music: {
+    src: "/images/gallery/archive-07.webp",
+    position: "50% 42%",
+    alt: "An evening celebration with the band playing",
+  },
+  videos: {
+    src: "/images/gallery/archive-06.webp",
+    position: "50% 38%",
+    alt: "The band and family gathered together",
+  },
+  gallery: {
+    src: "/images/gallery/archive-08.webp",
+    position: "50% 26%",
+    alt: "Guests at a Delta State ceremony",
+  },
+  events: {
+    src: "/images/gallery/archive-03.webp",
+    position: "50% 30%",
+    alt: "Guests arriving at a family celebration",
+  },
+  contact: {
+    src: "/images/gallery/archive-10.webp",
+    position: "50% 24%",
+    alt: "The bandleader greeting guests",
+  },
+};
+
 /** A cultural mark for each section, used as the hero watermark. */
 const PAGE_MARKS: Record<string, CulturalKey> = {
   band: "talking-drum",
@@ -208,6 +255,19 @@ export default async function InfoPage({ params }: { params: Promise<{ slug: str
   return (
     <>
       <section className="page-hero">
+        {PAGE_BACKDROPS[slug] && (
+          <div className="page-hero-photo" aria-hidden="true">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={PAGE_BACKDROPS[slug].src}
+              alt=""
+              loading="eager"
+              decoding="async"
+              fetchPriority="high"
+              style={{ objectPosition: PAGE_BACKDROPS[slug].position }}
+            />
+          </div>
+        )}
         <AmbientLight className="hero-ambient" />
         <CulturalIcon
           name={PAGE_MARKS[slug] ?? "ancilla"}
@@ -371,10 +431,26 @@ export default async function InfoPage({ params }: { params: Promise<{ slug: str
                 Latest from the channel.
               </h2>
             </Reveal>
-            <div style={{ display: "grid", gap: 16, gridTemplateColumns: "repeat(auto-fit,minmax(300px,1fr))" }}>
-              {VIDEOS.map((v) => (
-                <VideoEmbed key={v.id} id={v.id} title={v.title} note={v.note} />
-              ))}
+
+            {/* The band's own studio film, hosted here rather than embedded. */}
+            <div className="film-row">
+              <Reveal>
+                <FilmEmbed
+                  src={FILM.src}
+                  poster={FILM.poster}
+                  title={FILM.title}
+                  caption={FILM.caption}
+                  note={FILM.note}
+                  duration={FILM.duration}
+                  width={FILM.width}
+                  height={FILM.height}
+                />
+              </Reveal>
+              <div style={{ display: "grid", gap: 16 }}>
+                {VIDEOS.map((v) => (
+                  <VideoEmbed key={v.id} id={v.id} title={v.title} note={v.note} />
+                ))}
+              </div>
             </div>
           </div>
         </section>

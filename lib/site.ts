@@ -376,6 +376,26 @@ export const VIDEOS = [
   },
 ] as const;
 
+/**
+ * A video the band posted itself, hosted on this site.
+ *
+ * Taken from the band's own Facebook page (Ukwuani Trumpet) with the family's
+ * permission and re-encoded for the web: 720p, faststart, no third-party
+ * player. Portable and poster-framed with a real frame from the session so it
+ * never shows a black box on a slow connection.
+ */
+export const FILM = {
+  title: "The making of Nmor Na Kesu",
+  note: "Studio session · Ukwuani Trumpet Record Label",
+  caption:
+    "Prince Udorji Achuka and the band in the studio, putting the finishing touches to the album.",
+  src: "/media/making-of-nmor-na-kesu-web.mp4",
+  poster: "/images/video/making-poster.jpg",
+  duration: "3:01",
+  width: 405,
+  height: 720,
+} as const;
+
 /* -------------------------------------------------------------------------- */
 /*  Supporter / donation                                                      */
 /* -------------------------------------------------------------------------- */

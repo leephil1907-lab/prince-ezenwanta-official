@@ -33,6 +33,29 @@ function unauthorized() {
 }
 
 export function middleware(request: NextRequest) {
+  /*
+   * Prefetch must never be authenticated.
+   *
+   * Next's router (and Safari/Chrome speculative prefetch) will request a link
+   * before the visitor clicks it. A 401 carrying WWW-Authenticate makes the
+   * browser treat that as a challenge and pop its native credential dialog —
+   * which is exactly what happened on the public homepage. Answering prefetches
+   * with an empty 204 keeps the route private without ever challenging a
+   * visitor who has not asked for it.
+   */
+  const isPrefetch =
+    request.headers.get("next-router-prefetch") === "1" ||
+    request.headers.get("purpose") === "prefetch" ||
+    request.headers.get("x-purpose") === "prefetch" ||
+    request.headers.get("x-moz") === "prefetch";
+
+  if (isPrefetch) {
+    return new NextResponse(null, {
+      status: 204,
+      headers: { "Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow" },
+    });
+  }
+
   const username = process.env.ADMIN_USERNAME;
   const password = process.env.ADMIN_PASSWORD;
 

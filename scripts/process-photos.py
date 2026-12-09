@@ -47,41 +47,40 @@ GAL_FULL, GAL_MID, GAL_THUMB = 1600, 1000, 640
 # ---------------------------------------------------------------------------
 CAROUSEL_SLIDES = [
     {
-        "file": "IMG-20261209-WA0016.jpg",
-        "title": "Among the titled men",
-        "caption": "Red caps and ivory beads at a Delta State ceremony.",
-        "face": (0.500, 0.190), "head_at": 0.20,
+        "file": "1796830882354.jpg",
+        "title": "The spray of blessing",
+        "caption": "Money thrown in celebration while the dancers hold the circle.",
+        "face": (0.520, 0.290), "head_at": 0.20,
+    },
+    {
+        "file": "1796830875277.jpg",
+        "title": "The founder steps in",
+        "caption": "Leading the ensemble from inside the rhythm.",
+        "face": (0.610, 0.520), "head_at": 0.30,
     },
     {
         "file": "IMG-20261209-WA0018.jpg",
         "title": "With family, in colour",
-        "caption": "Traditional red and gold — the celebration side of the band.",
-        "face": (0.660, 0.180), "head_at": 0.30,
+        "caption": "Traditional red and gold \u2014 the celebration side of the band.",
+        "face": (0.420, 0.240), "head_at": 0.20,
     },
     {
-        "file": "IMG-20261209-WA0019.jpg",
-        "title": "The bandleader, off stage",
-        "caption": "Joining the lineup before a set — no spotlight required.",
-        "face": (0.555, 0.285), "head_at": 0.22,
+        "file": "1796830837617.jpg",
+        "title": "The voice, mid-song",
+        "caption": "A hand raised over the microphone stand, no spotlight required.",
+        "face": (0.660, 0.330), "head_at": 0.22,
     },
     {
-        "file": "IMG-20261209-WA0014.jpg",
-        "title": "Between performances",
-        "caption": "Greetings and handshakes before the drums start.",
-        "face": (0.200, 0.330), "head_at": 0.24,
+        "file": "IMG-20261209-WA0010.jpg",
+        "title": "A full gathering",
+        "caption": "The band with family and friends beneath the canopy.",
+        "face": (0.500, 0.330), "head_at": 0.24,
     },
     {
-        "file": "IMG-20261209-WA0012.jpg",
-        "title": "Under the canopy",
-        "caption": "The band seated with the family at an outdoor ceremony.",
-        "face": (0.330, 0.420), "head_at": 0.30,
-    },
-    {
-        "file": "IMG-20261209-WA0015.jpg",
-        "title": "The voice, close up",
-        "caption": "A quick portrait between songs — the face behind the records.",
-        "face": (0.760, 0.520), "head_at": 0.34,
-        "archival": True,
+        "file": "1796830824443.jpg",
+        "title": "With the elder",
+        "caption": "An arm around the generation that came before.",
+        "face": (0.560, 0.310), "head_at": 0.22,
     },
 ]
 
@@ -89,16 +88,16 @@ CAROUSEL_SLIDES = [
 # Everything else goes to the archive gallery. Square crops suit a grid.
 # ---------------------------------------------------------------------------
 GALLERY_IMAGES = [
-    ("IMG-20261209-WA0010.jpg", "A full gathering of family", "Ceremony attendees, Delta State", (0.430, 0.260)),
     ("IMG-20261209-WA0011.jpg", "With the elders", "Caps, beads and carved wood", (0.520, 0.230)),
-    ("IMG-20261209-WA0013.jpg", "Evening celebration", "At an indoor reception", (0.520, 0.420)),
-    ("IMG-20261209-WA0017.jpg", "Arriving together", "Outside the family compound", (0.560, 0.240)),
     ("1796830884499.jpg", "Live on the field", "Ukwuani highlife at full pace", (0.390, 0.352)),
-    ("1796830875277.jpg", "The founder steps in", "Leading the ensemble from inside the rhythm", (0.560, 0.600)),
+    ("IMG-20261209-WA0017.jpg", "Arriving together", "Outside the family compound", (0.560, 0.240)),
     ("1796830811471.jpg", "Twenty-two years of the same voice", "Photographed in 2013", (0.775, 0.290)),
-    ("1796830837617.jpg", "Praise in motion", "The dance line around him", (0.190, 0.235)),
     ("1796830671111.jpg", "The bandleader", "Founder of the band", (0.545, 0.105)),
     ("1796830595062.jpg", "A family inheritance", "From the family archive", (0.500, 0.280)),
+    ("IMG-20261209-WA0013.jpg", "Evening celebration", "At an indoor reception", (0.520, 0.420)),
+    ("IMG-20261209-WA0016.jpg", "Among the titled men", "Red caps and ivory beads", (0.500, 0.190)),
+    ("IMG-20261209-WA0014.jpg", "Between performances", "Greetings before the drums start", (0.200, 0.330)),
+    ("IMG-20261209-WA0019.jpg", "The bandleader, off stage", "Before a set", (0.555, 0.285)),
 ]
 
 
@@ -243,10 +242,39 @@ def smart_crop(img, tw, th, fx, fy, head_at=0.30, anchor_x=0.5):
     return out
 
 
+
+def trim_letterbox(img, tol=26):
+    """Strip baked-in black bars from a phone video still.
+
+    Several of the source frames were screenshotted from a video, so they carry
+    50-90px of pure black above and below the photograph. Left in place those
+    bars survive the crop, compress as legitimate content and end up as dead
+    bands at the top and bottom of the hero. Trim them before grading so the
+    crop, the face anchor and the vignette all act on the photograph only.
+    """
+    h, w = img.shape[:2]
+    top, bottom = 0, h
+    limit_v = int(h * 0.18)
+    while top < limit_v and float(img[top].mean()) < tol:
+        top += 1
+    while bottom > h - limit_v and float(img[bottom - 1].mean()) < tol:
+        bottom -= 1
+    left, right = 0, w
+    limit_h = int(w * 0.12)
+    while left < limit_h and float(img[:, left].mean()) < tol:
+        left += 1
+    while right > w - limit_h and float(img[:, right - 1].mean()) < tol:
+        right -= 1
+    if (top or left) and bottom - top > h * 0.55 and right - left > w * 0.55:
+        return img[top:bottom, left:right]
+    return img
+
+
 def grade(path, archival=False):
     img = cv2.imread(path, cv2.IMREAD_COLOR)
     if img is None:
         raise SystemExit(f"cannot read {path}")
+    img = trim_letterbox(img)
     work = resample(denoise(img))
     for fn in (white_balance, local_contrast, tone_curve, vibrance, split_tone, unsharp):
         work = fn(work)

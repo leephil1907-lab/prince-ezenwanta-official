@@ -77,7 +77,7 @@ export function SiteHeader() {
     href === "/" ? pathname === "/" : pathname.startsWith(href);
 
   return (
-    <>
+    <div className="chrome">
       <header className="hdr" data-scrolled={scrolled} data-open={open}>
         <div className="hdr-inner">
           <Link href="/" className="hdr-brand" aria-label="De Eze Ewenwata — home">
@@ -246,6 +246,6 @@ export function SiteHeader() {
           </motion.div>
         )}
       </AnimatePresence>
-    </>
+    </div>
   );
 }

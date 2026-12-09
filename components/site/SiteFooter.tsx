@@ -165,9 +165,20 @@ export function SiteFooter() {
               </Link>
             ))}
             <a href="/sitemap.xml">Sitemap</a>
-            <Link href="/admin" rel="nofollow">
+            {/*
+              A plain anchor, not next/link.
+
+              next/link prefetches on viewport entry, and /admin answers 401
+              with a WWW-Authenticate header. That combination made the browser
+              show its native "requires a username and password" dialog to
+              ordinary visitors loading the public homepage — the prompt in the
+              footer link's name, not an admin login. A bare anchor only
+              requests the URL if the operator actually clicks it, and with
+              prefetch off nothing is fetched in the background.
+            */}
+            <a href="/admin" rel="nofollow" data-prefetch="off">
               Management
-            </Link>
+            </a>
           </nav>
         </div>
       </div>

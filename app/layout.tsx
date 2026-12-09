@@ -51,6 +51,7 @@ export const metadata: Metadata = {
         url: "/og/og-default.jpg",
         width: 1200,
         height: 630,
+        type: "image/jpeg",
         alt: "Prince Udorji Achuka — The Legendary Voice Behind De Ezenwata Dance Band of Africa",
       },
     ],
@@ -60,17 +61,35 @@ export const metadata: Metadata = {
     site: "@ezenwataband",
     title: `${SITE.artist} | Official Website`,
     description: SITE.description,
-    images: ["/og/og-default.jpg"],
+    images: [
+      {
+        url: "/og/og-default.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Prince Udorji Achuka — official website",
+      },
+    ],
   },
   icons: {
     icon: [
-      { url: "/icon.svg", type: "image/svg+xml" },
-      { url: "/images/brand/icon-512.png", sizes: "512x512", type: "image/png" },
+      { url: "/images/brand/favicon-32.png", sizes: "32x32", type: "image/png" },
+      { url: "/images/brand/favicon-16.png", sizes: "16x16", type: "image/png" },
+      { url: "/images/brand/emblem-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/images/brand/emblem-512.png", sizes: "512x512", type: "image/png" },
     ],
-    apple: [{ url: "/images/brand/apple-touch-icon.png", sizes: "180x180" }],
-    shortcut: ["/icon.svg"],
+    apple: [{ url: "/images/brand/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+    shortcut: ["/images/brand/favicon-32.png"],
   },
   manifest: "/manifest.webmanifest",
+  /*
+   * iOS ignores the web manifest for the home-screen label and the browser
+   * chrome colour, so both are declared here as well.
+   */
+  appleWebApp: {
+    capable: true,
+    title: "Udorji Achuka",
+    statusBarStyle: "black-translucent",
+  },
   robots: {
     index: true,
     follow: true,

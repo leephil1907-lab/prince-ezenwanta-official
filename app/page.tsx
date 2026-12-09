@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import "./pages.css";
-import { ALBUM, FANS_CLUB, RELEASES, SERVICES, SITE, STATS, STREAMING, SUPPORT } from "@/lib/site";
+import { ALBUM, FANS_CLUB, FILM, RELEASES, SERVICES, SITE, STATS, STREAMING, SUPPORT } from "@/lib/site";
 import { getCatalogue } from "@/lib/audiomack";
 import { ALBUM_RELEASE } from "@/lib/catalogue";
 import { TrackPlayer } from "@/components/site/TrackPlayer";
@@ -12,10 +12,18 @@ import { Beam, CinemaWipe, Rule } from "@/components/motion/Cinematic";
 import { HoverWords, Magnetic, TiltCard } from "@/components/motion/Interactive";
 import { Countdown } from "@/components/site/Countdown";
 import { Marquee } from "@/components/site/Marquee";
-import { Carousel, type Slide } from "@/components/site/Carousel";
 import { HeroCarousel } from "@/components/site/HeroCarousel";
 import { FollowBand } from "@/components/site/FollowBand";
 import { GALLERY } from "@/lib/gallery";
+import { FilmEmbed } from "@/components/site/FilmEmbed";
+
+/** Four archive frames chosen for a balanced mosaic: two portraits, two landscapes. */
+const GAL_MOSAIC = [
+  GALLERY[0],
+  GALLERY[5],
+  GALLERY[1],
+  GALLERY[7],
+];
 import { Reveal, StaggerGroup, StaggerItem, Parallax } from "@/components/motion/Reveal";
 import { BrandIcon } from "@/components/site/BrandIcon";
 
@@ -26,22 +34,6 @@ export const metadata: Metadata = {
 };
 
 /** Gallery slides — swap src for real photography as it arrives. */
-const SLIDES: Slide[] = [
-  {
-    src: "/images/albums/nmor-na-kesu-cover.webp",
-    alt: "Prince Udorji Achuka on the cover of Nmor Na Kesu",
-    title: "Nmor Na Kesu",
-    caption: "Album artwork · 2026",
-    focus: "center 28%",
-  },
-  {
-    src: "/images/prince-udorji-achuka.webp",
-    alt: "Portrait of Prince Udorji Achuka",
-    title: "Prince Udorji Achuka",
-    caption: "Founder · bandleader",
-    focus: "center 22%",
-  },
-];
 
 export const revalidate = 1800;
 
@@ -253,52 +245,59 @@ export default async function HomePage() {
       </section>
 
       {/* ------------------------------------------------------------ GALLERY */}
-      <section className="section" aria-labelledby="gal-title">
-        <div className="shell gallery-preview">
+      <section className="section gal-section" aria-labelledby="gal-title">
+        <div className="shell">
           <Reveal>
-            <Carousel slides={SLIDES} aspect="1 / 1" sizes="(max-width: 1000px) 92vw, 52vw" />
-          </Reveal>
-          <Reveal delay={0.1}>
-            <div className="stack">
-              <span className="eyebrow">The archive</span>
-              <h2 className="h2" id="gal-title">
-                People, places,
-                <br />
-                <span className="accent">and the music between.</span>
-              </h2>
-              <p className="lede">
-                Photographs, artwork and moments from the band&rsquo;s journey. Drag the frame, or
-                use the arrows — the archive grows as new material arrives.
-              </p>
-              <Link href="/gallery" className="btn">
-                <span>Open the gallery</span>
-              </Link>
+            <div className="gal-head">
+              <div>
+                <span className="eyebrow">The archive</span>
+                <h2 className="h2" id="gal-title">
+                  People, places,
+                  <br />
+                  <span className="accent">and the music between.</span>
+                </h2>
+              </div>
+              <div className="gal-head-side">
+                <p className="lede">
+                  Photographs from the band&rsquo;s own archive — ceremonies, rehearsals and the
+                  people who make the music happen. Every frame keeps the shape it was shot at.
+                </p>
+                <Link href="/gallery" className="btn link-arrow">
+                  <span>Open the gallery</span>
+                  <CulturalIcon name="arrow-up-right" size={15} strokeWidth={1.6} />
+                </Link>
+              </div>
             </div>
           </Reveal>
-        </div>
 
-        {/*
-          A full-bleed strip of real photographs under the preview. It gives the
-          homepage the density of an active band rather than a single framed
-          image, and it links through to the archive. Thumbnails only — the strip
-          costs about 30 KB per frame and the full files are fetched by the
-          gallery page.
-        */}
-        <div className="strip" aria-hidden="true">
-          <div className="strip-track">
-            {[...GALLERY.slice(0, 6), ...GALLERY.slice(0, 6)].map((img, i) => (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                key={`${img.slug}-${i}`}
-                src={img.thumb}
-                alt=""
-                width={img.width}
-                height={img.height}
-                loading="lazy"
-                decoding="async"
-                className="strip-frame"
-                data-orientation={img.orientation}
-              />
+          {/*
+            A composed mosaic rather than a single square frame plus a scrolling
+            strip of duplicates. Four photographs, each in its own aspect-ratio
+            box, arranged so the tall portraits anchor the outer columns and the
+            landscape frames carry the middle. Nothing is cropped to a square and
+            nothing overlaps at any width: the grid declares its rows, and each
+            tile is `object-fit: cover` inside a box the browser can size before
+            the pixels arrive.
+          */}
+          <div className="gal-mosaic">
+            {GAL_MOSAIC.map((img, i) => (
+              <Reveal key={img.slug} delay={i * 0.06} className={`gal-tile gal-tile-${i + 1}`}>
+                <Link href="/gallery" className="gal-tile-link" aria-label={`${img.title} — open the gallery`}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={img.mid}
+                    alt={`${img.title} — ${img.caption}`}
+                    width={img.width}
+                    height={img.height}
+                    loading={i === 0 ? "eager" : "lazy"}
+                    decoding="async"
+                  />
+                  <span className="gal-tile-caption">
+                    <b>{img.title}</b>
+                    <small>{img.caption}</small>
+                  </span>
+                </Link>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -401,6 +400,43 @@ export default async function HomePage() {
             <div className="quote-attrib">
               <i />
               {SITE.artist} · founder
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ------------------------------------------------------------- FILM */}
+      <section className="section-tight" aria-labelledby="film-title">
+        <div className="shell film-row">
+          <Reveal>
+            <FilmEmbed
+              src={FILM.src}
+              poster={FILM.poster}
+              title={FILM.title}
+              caption={FILM.caption}
+              note={FILM.note}
+              duration={FILM.duration}
+              width={FILM.width}
+              height={FILM.height}
+            />
+          </Reveal>
+          <Reveal delay={0.1}>
+            <div className="stack">
+              <span className="eyebrow">Inside the studio</span>
+              <h2 className="h2" id="film-title" style={{ marginTop: 16 }}>
+                The making of
+                <br />
+                <span className="accent">Nmor Na Kesu.</span>
+              </h2>
+              <p className="lede">
+                Recorded under Ukwuani Trumpet Record Label, with the full band in the room. This is
+                the session itself — the parts being laid down, the arrangements being argued over,
+                and the record taking shape.
+              </p>
+              <Link href="/videos" className="btn link-arrow">
+                <span>Watch everything</span>
+                <CulturalIcon name="arrow-up-right" size={15} strokeWidth={1.6} />
+              </Link>
             </div>
           </Reveal>
         </div>

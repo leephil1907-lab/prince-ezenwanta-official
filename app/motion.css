@@ -85,7 +85,7 @@ a:hover .wordmark-crest {
 .scroll-progress {
   position: fixed;
   inset: auto 0 auto 0;
-  top: var(--notice-h, 0px);
+  top: var(--chrome-h, 0px);
   height: 2px;
   transform-origin: 0 50%;
   background: linear-gradient(90deg, var(--gold-deep), var(--gold-bright));
@@ -153,9 +153,19 @@ a:hover .wordmark-crest {
 }
 
 /* ---------- header ------------------------------------------------------- */
+/* The header and the announcement ribbon are one sticky stack. Previously both
+   were position:fixed in the same top band, so the header (z-index 110) painted
+   over the ribbon (z-index 130 at the time of layout, but same containing block)
+   and the two collided. A sticky shell lets the document flow place the ribbon
+   above the header with no magic numbers, and it still pins on scroll. */
+.chrome {
+  position: sticky;
+  top: 0;
+  z-index: 120;
+}
+
 .hdr {
-  position: fixed;
-  inset: var(--notice-h, 0px) 0 auto 0;
+  position: relative;
   z-index: 110;
   height: var(--header-h);
   display: flex;
@@ -1025,8 +1035,37 @@ a:hover .wordmark-crest {
     top: 16%;
     height: 68%;
   }
+
+  /* Five stacked blocks (brand + four link columns) made the footer taller than
+     a phone screen on its own. The brand keeps the full width; the four link
+     groups pair up two-by-two instead, which halves the closing scroll without
+     hiding a single link. */
   .ftr-main {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 20px;
+    row-gap: 26px;
+    padding-block: 30px;
+  }
+  .ftr-brand {
+    grid-column: 1 / -1;
+  }
+  .ftr-cta-inner {
+    padding-block: 32px;
+  }
+  .ftr-cta-note {
+    font-size: 12.5px;
+    line-height: 1.65;
+  }
+  .ftr-col h3 {
+    font-size: 10px;
+    margin-bottom: 10px;
+  }
+  .ftr-col a {
+    font-size: 13px;
+    padding-block: 5px;
+  }
+  .ftr-social-row {
+    padding-block: 16px;
   }
   .ftr-social-row {
     gap: 8px;
@@ -1047,9 +1086,8 @@ a:hover .wordmark-crest {
    never runs.
    ------------------------------------------------------------------------ */
 .notice {
-  position: fixed;
-  inset: 0 0 auto 0;
-  z-index: 130;
+  position: relative;
+  z-index: 1;
   background:
     linear-gradient(90deg, rgba(212, 160, 23, 0.16), transparent 30%, transparent 70%, rgba(212, 160, 23, 0.16)),
     linear-gradient(180deg, #17130f, #100d0b);
