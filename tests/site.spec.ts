@@ -143,3 +143,11 @@ test("hero carousel responds to keyboard and visible controls", async ({ page })
   await page.getByRole("button", { name: "Previous photo" }).click();
   await expect(carousel.locator(".sr-only")).toContainText("Photo 1 of");
 });
+test("homepage is visible immediately without a full-screen intro curtain", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+  await expect(page.locator(".preloader")).toHaveCount(0);
+  await expect(page.getByRole("region", { name: /live photography/i })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: /Prince Udorji Achuka/i })).toBeVisible();
+  await expect(page.getByRole("link", { name: /Explore the album/i })).toBeVisible();
+});
