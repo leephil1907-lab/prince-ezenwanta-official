@@ -1,22 +1,21 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import "../pages.css";
-import { ARTIST_LINKS, CATALOGUE, ALBUM_RELEASE } from "@/lib/catalogue";
+import { ARTIST_LINKS, CATALOGUE } from "@/lib/catalogue";
 import { STREAMING } from "@/lib/site";
 import { BrandIcon } from "@/components/site/BrandIcon";
 import { TrackPlayer } from "@/components/site/TrackPlayer";
 import { SpotifyCard } from "@/components/site/SpotifyCard";
-import { AlbumPlayer } from "@/components/site/AlbumPlayer";
 import { Reveal, StaggerGroup, StaggerItem, TextReveal } from "@/components/motion/Reveal";
 
 export const metadata: Metadata = {
-  title: "Music — the complete catalogue",
+  title: "Music — playable catalogue",
   description:
-    "Every Prince Udorji Achuka release, streamed from his own Audiomack profile. Play any track here, or follow the band on Boomplay, YouTube and TikTok.",
+    "Selected Prince Udorji Achuka recordings available to play here through official Audiomack embeds, with links to the band’s official profiles.",
   alternates: { canonical: "/music" },
   openGraph: {
-    title: "Prince Udorji Achuka — the complete catalogue",
-    description: "The complete catalogue, played from the artist's own Audiomack profile.",
+    title: "Prince Udorji Achuka — playable music catalogue",
+    description: "Selected recordings available to play directly on the official website.",
     url: "/music",
     images: [{ url: "/og/og-default.jpg", width: 1200, height: 630 }],
   },
@@ -113,15 +112,14 @@ export default function MusicPage() {
           <Reveal>
             <div className="section-head">
               <span className="eyebrow">Catalogue</span>
-              <h2 className="h2">All releases</h2>
+              <h2 className="h2">Available to play</h2>
             </div>
             <p className="lede" style={{ marginTop: 14 }}>
               Numbered as they sit on the album. Cover art is the official song-cover series
               published with the release.
             </p>
           </Reveal>
-          <AlbumPlayer />
-          <TrackPlayer tracks={CATALOGUE} albumEmbed={ALBUM_RELEASE.embed} />
+          <TrackPlayer tracks={CATALOGUE} />
         </div>
       </section>
 
