@@ -19,10 +19,8 @@ import { openMiniPlayer } from "./MiniPlayer";
  */
 export function TrackPlayer({
   tracks,
-  albumEmbed,
 }: {
   tracks: CatalogueTrack[];
-  albumEmbed?: string;
 }) {
   const [open, setOpen] = useState<string | null>(null);
   const reduce = useReducedMotion();
@@ -127,15 +125,6 @@ export function TrackPlayer({
                 ) : null}
               </AnimatePresence>
 
-              {albumEmbed && i === tracks.length - 1 ? (
-                <p className="track-note">
-                  Prefer to let it run? Play the whole{" "}
-                  <a href={albumEmbed.replace("/embed/", "/")} target="_blank" rel="noopener noreferrer">
-                    album on Audiomack
-                  </a>
-                  .
-                </p>
-              ) : null}
             </div>
           </motion.article>
         );
