@@ -9,6 +9,7 @@ import { Wordmark } from "./Crest";
 import { BrandIcon } from "./BrandIcon";
 import { Magnetic } from "@/components/motion/Interactive";
 import { PaletteButton } from "./PaletteButton";
+import { ThemeToggle } from "./ThemeToggle";
 
 /**
  * Header behaviour
@@ -133,6 +134,7 @@ export function SiteHeader() {
                 </a>
               ))}
             </div>
+            <ThemeToggle />
             <PaletteButton className="hdr-search" label="" />
 
             <Magnetic strength={6} className="hdr-magnet">
