@@ -118,7 +118,7 @@ test("desktop layout fits a standard 1440px viewport", async ({ page }) => {
 });
 
 test("theme toggle changes the actual site palette and persists", async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
+  await page.setViewportSize({ width: 1440, height: 900 });
   await page.addInitScript(() => window.localStorage.setItem("ezenwata-theme", "dark"));
   await page.goto("/");
   const toggle = page.getByRole("button", { name: "Switch to light theme" });
