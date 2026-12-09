@@ -11,7 +11,8 @@
 import { asTrackList } from "@/lib/catalogue";
 
 export const SITE = {
-  /** Canonical production URL. Override with NEXT_PUBLIC_SITE_URL on Vercel. */
+  /** Canonical production URL. Render injects NEXT_PUBLIC_SITE_URL from
+   *  RENDER_EXTERNAL_URL (see render.yaml); set it manually for local builds. */
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://deezeewenwata.com",
   name: "De Eze Ewenwata Dance Band of Africa",
   shortName: "De Eze Ewenwata",

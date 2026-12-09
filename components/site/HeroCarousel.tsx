@@ -16,7 +16,7 @@ import { HERO_SLIDES } from "@/lib/carousel";
  * - slides after the first load lazily
  */
 
-const INTERVAL = 6400;
+const INTERVAL = 7000;
 
 export function HeroCarousel() {
   const [index, setIndex] = useState(0);
@@ -130,7 +130,7 @@ export function HeroCarousel() {
                 scale: isActive ? 1 : 1.06,
                 zIndex: isActive ? 2 : 1,
               }}
-              transition={{ duration: 1.5, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.9, ease: [0.33, 1, 0.68, 1] }}
               style={{ pointerEvents: isActive ? "auto" : "none" }}
             >
               {/* Ken Burns: slow push while the slide is on screen */}

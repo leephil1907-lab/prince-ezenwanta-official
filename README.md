@@ -155,48 +155,70 @@ flagged on-page for the band to confirm before launch: the enquiry **retention p
 
 ## Environment variables
 
-Copy `.env.example` to `.env.local`. All are optional for local development.
+Copy `.env.example` to `.env` for local work. Every variable is optional: an
+empty `.env` gives a fully working site that logs enquiries instead of emailing
+them.
 
 | Variable | Purpose |
 |---|---|
-| `NEXT_PUBLIC_SITE_URL` | Canonical URL used by metadata, sitemap and robots |
-| `SUPABASE_URL` | Enables storing enquiries |
-| `SUPABASE_SERVICE_ROLE_KEY` | Server-only key for inserting enquiries |
-| `ENQUIRY_WEBHOOK_URL` | Optional Slack/webhook notification per enquiry |
+| `NEXT_PUBLIC_SITE_URL` | Canonical URL used by metadata, sitemap, robots and OG tags. On Render it is wired from `RENDER_EXTERNAL_URL`. |
+| `DATABASE_URL` | Render PostgreSQL connection string. Injected by the blueprint. |
+| `PGSSLMODE` | `disable` for Render's private internal connection; `require` for external databases. |
+| `SMTP_HOST` / `SMTP_PORT` / `SMTP_SECURE` | Gmail SMTP — `smtp.gmail.com`, `587`, `false`. |
+| `SMTP_USER` | The Gmail address that authenticates (`princeudorjiezenwata@gmail.com`). |
+| `SMTP_PASS` | A 16-character Google **App Password** — never the account password. |
+| `MAIL_TO` | Where enquiry notifications go. Comma-separate for more than one inbox. |
+| `MAIL_FROM_NAME` | Display name on the From: line. |
+| `ENQUIRY_WEBHOOK_URL` | Optional Slack/webhook notification per enquiry. |
 
-Without Supabase configured, the enquiry endpoint still validates and returns success but
-only logs the lead — so the form is usable before the database exists.
+Mail setup, the App Password walkthrough and the honest story about the
+verified-sender badge are in [`docs/EMAIL.md`](docs/EMAIL.md).
 
-### Supabase table
+### Database
 
-```sql
-create table enquiries (
-  id uuid primary key default gen_random_uuid(),
-  name text not null,
-  email text not null,
-  phone text,
-  event_date date,
-  event_type text,
-  location text,
-  message text not null,
-  source_ip text,
-  created_at timestamptz default now()
-);
+The schema lives in `migrations/` and is applied by `npm run db:migrate`, which
+Render runs as a pre-deploy step. Two tables:
 
-alter table enquiries enable row level security;
--- no anon policies: writes happen only through the service role on the server
-```
+- `enquiries` — every booking, fans-club and partnership lead. IP addresses are
+  stored only as a salted hash.
+- `enquiry_rate_limits` — a server-side rate-limit ledger, because an
+  in-process Map would reset on every deploy and could not see a second
+  instance.
 
----
-
-## Deploying to Vercel
-
-1. Push the repo to GitHub.
-2. Vercel → **Add New Project** → import the repo. Framework is detected as Next.js.
-3. Add the environment variables above (Production + Preview).
-4. Deploy, then add the custom domain under **Settings → Domains**.
+Without `DATABASE_URL` the enquiry endpoint still validates, rate-limits in
+memory and logs the lead, so the form works before the database exists.
 
 ---
+
+## Deploying to Render
+
+Production runs on **Render** as a single Node web service plus a managed
+PostgreSQL instance, both defined in [`render.yaml`](render.yaml). There is no
+other deployment target.
+
+### First deploy
+
+1. Push to `main`. The blueprint in `render.yaml` creates the web service and
+   the database together.
+2. In the Render dashboard, open the service and set the secrets that are not
+   generated automatically — see **Mail** below. `ADMIN_PASSWORD` is generated
+   by Render; read it from the dashboard before you first sign in to `/admin`.
+3. `DATABASE_URL` is wired from the database automatically, and
+   `NEXT_PUBLIC_SITE_URL` is taken from `RENDER_EXTERNAL_URL`, so the canonical
+   URL and the Open Graph tags resolve correctly without manual setup.
+4. Keep the plan on **Starter**: the free tier spins down and would drop the
+   health check.
+
+### Pre-deploy
+
+`preDeployCommand: npm run db:migrate` applies `migrations/*.sql` before each
+release, so schema changes ship with the code that needs them.
+
+### Mail
+
+Outgoing mail uses Gmail SMTP. Nothing is configured by default — the app boots
+fine without it and simply logs enquiries. To turn notifications on, see
+[`docs/EMAIL.md`](docs/EMAIL.md). All the variables are declared in `.env.example`.
 
 ## Accessibility & performance notes
 

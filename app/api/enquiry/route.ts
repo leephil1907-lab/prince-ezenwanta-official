@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { SITE } from "@/lib/site";
+import { sendEnquiryEmails } from "@/lib/mail";
 
 /**
  * Enquiry endpoint — one route, three kinds of lead:
@@ -135,34 +136,29 @@ export async function POST(req: Request) {
     );
   }
 
-  // ---- persist (Supabase REST, no extra dependency) ----------------------
-  const supabaseUrl = process.env.SUPABASE_URL;
-  const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  let stored = false;
+  // ---- notify by email (Gmail SMTP) --------------------------------------
+  // Optional by design: without SMTP credentials the lead is still validated,
+  // rate-limited and logged, and the visitor still sees success. A missing
+  // mail password must never lose an enquiry or 500 the form.
+  let mail = { notified: false, acknowledged: false };
+  try {
+    mail = await sendEnquiryEmails(record);
+  } catch (err) {
+    console.error("[enquiry] mail dispatch error", err);
+  }
 
-  if (supabaseUrl && supabaseKey) {
-    try {
-      const res = await fetch(`${supabaseUrl}/rest/v1/enquiries`, {
-        method: "POST",
-        headers: {
-          apikey: supabaseKey,
-          Authorization: `Bearer ${supabaseKey}`,
-          "Content-Type": "application/json",
-          Prefer: "return=minimal",
-        },
-        body: JSON.stringify(record),
-      });
-      stored = res.ok;
-      if (!res.ok) console.error("[enquiry] supabase insert failed", res.status, await res.text());
-    } catch (err) {
-      console.error("[enquiry] supabase request error", err);
-    }
-  } else {
-    console.info(`[enquiry:${kind}] no Supabase env configured — logging lead only`, {
+  if (!mail.notified) {
+    // Render captures stdout — this is the fallback record of the lead.
+    console.info(`[enquiry:${kind}]`, {
       name,
       email,
+      phone: record.phone || undefined,
       company: record.company_name || undefined,
       package: record.package || undefined,
+      tier: record.tier || undefined,
+      event: record.event_type || undefined,
+      date: record.event_date || undefined,
+      where: record.location || undefined,
     });
   }
 
@@ -203,7 +199,7 @@ export async function POST(req: Request) {
     }
   }
 
-  return NextResponse.json({ ok: true, stored, kind });
+  return NextResponse.json({ ok: true, kind, notified: mail.notified });
 }
 
 export async function GET() {
