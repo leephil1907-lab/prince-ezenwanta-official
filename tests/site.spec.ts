@@ -116,3 +116,29 @@ test("desktop layout fits a standard 1440px viewport", async ({ page }) => {
   const width = await page.evaluate(() => document.documentElement.scrollWidth);
   expect(width).toBeLessThanOrEqual(1440);
 });
+
+test("theme toggle changes the actual site palette and persists", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  const toggle = page.getByRole("button", { name: "Switch to light theme" });
+  await expect(toggle).toBeVisible();
+  await toggle.click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  await expect(page.locator("html")).toHaveCSS("color-scheme", "light");
+  await expect(page.locator("body")).toHaveCSS("color", "rgb(36, 35, 31)");
+  await expect(page.getByRole("button", { name: "Switch to dark theme" })).toHaveAttribute("aria-pressed", "true");
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+});
+
+test("hero carousel responds to keyboard and visible controls", async ({ page }) => {
+  await page.goto("/");
+  const carousel = page.getByRole("region", { name: /live photography/i });
+  await expect(carousel).toBeVisible();
+  await expect(carousel.locator(".sr-only")).toContainText("Photo 1 of");
+  await carousel.focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(carousel.locator(".sr-only")).toContainText("Photo 2 of");
+  await page.getByRole("button", { name: "Previous photo" }).click();
+  await expect(carousel.locator(".sr-only")).toContainText("Photo 1 of");
+});
