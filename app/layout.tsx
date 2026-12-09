@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import "./motion.css";
 import "./cinema.css";
-import { sans, display } from "@/lib/fonts";
 import { SITE } from "@/lib/site";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
@@ -13,11 +12,14 @@ import { Letterbox } from "@/components/motion/Cinematic";
 import { CommandPalette, CursorRing, type PaletteItem } from "@/components/motion/Interactive";
 import { LEGAL_PAGES } from "@/lib/legal";
 import { TRACKS } from "@/lib/site";
+import { CATALOGUE } from "@/lib/catalogue";
+import { MiniPlayer } from "@/components/site/MiniPlayer";
+import { SiteActions } from "@/components/site/SiteActions";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: `${SITE.name} — Official Website`,
+    default: `${SITE.artist} | Official Website`,
     template: `%s · ${SITE.shortName}`,
   },
   description: SITE.description,
@@ -67,7 +69,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#120d0b",
+  themeColor: "#0e0e10",
   colorScheme: "dark",
   width: "device-width",
   initialScale: 1,
@@ -118,6 +120,24 @@ const orgJsonLd = {
       sameAs: SOCIALS_URLS,
     },
     {
+      "@type": "MusicAlbum",
+      "@id": `${SITE.url}#catalogue`,
+      name: "The 2024 catalogue",
+      byArtist: { "@id": `${SITE.url}#artist` },
+      albumReleaseType: "https://schema.org/EPRelease",
+      numTracks: CATALOGUE.length,
+      datePublished: "2024",
+      track: CATALOGUE.map((t) => ({
+        "@type": "MusicRecording",
+        name: t.title,
+        duration: `PT${Math.floor(t.durationMs / 1000)}S`,
+        url: t.url,
+        position: t.n,
+        inAlbum: t.release,
+        byArtist: { "@id": `${SITE.url}#artist` },
+      })),
+    },
+    {
       "@type": "Person",
       "@id": `${SITE.url}#artist`,
       name: SITE.artist,
@@ -164,13 +184,14 @@ const PALETTE: PaletteItem[] = [
   { label: "WhatsApp the band", href: "https://wa.me/2348164470777", group: "Contact", hint: "+234 816 447 0777" },
   { label: "Email the band", href: "mailto:princeudorjiezenwata@gmail.com", group: "Contact", hint: "Bookings and enquiries" },
   { label: "Audiomack", href: "https://audiomack.com/ezenwatadancebandofafrica", group: "Listen", hint: "Official profile" },
+  { label: "TikTok", href: "https://www.tiktok.com/@de_ezenwatabandofafrica", group: "Listen", hint: "@de_ezenwatabandofafrica" },
   { label: "Boomplay", href: "https://www.boomplay.com/share/shareUser/197465343", group: "Listen", hint: "Official profile" },
   { label: "YouTube", href: "https://youtube.com/@ezenwantabandofafrica", group: "Listen", hint: "Official channel" },
 ];
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en-NG" className={`${display.variable} ${sans.variable}`} suppressHydrationWarning>
+    <html lang="en-NG" suppressHydrationWarning>
       <body>
         <a href="#main" className="skip-link">
           Skip to content
@@ -185,6 +206,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <main id="main">{children}</main>
         </PageTransition>
         <SiteFooter />
+        <SiteActions />
+        <MiniPlayer />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}

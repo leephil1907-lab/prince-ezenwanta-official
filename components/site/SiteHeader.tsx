@@ -119,7 +119,7 @@ export function SiteHeader() {
               ))}
             </div>
             <div className="hdr-socials">
-              {SOCIALS.slice(0, 2).map((s) => (
+              {SOCIALS.filter((s) => s.icon === "youtube" || s.icon === "tiktok").map((s) => (
                 <a
                   key={s.label}
                   href={s.href}

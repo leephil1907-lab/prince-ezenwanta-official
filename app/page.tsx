@@ -4,17 +4,21 @@ import type { Metadata } from "next";
 import "./pages.css";
 import { ALBUM, FANS_CLUB, RELEASES, SERVICES, SITE, STATS, STREAMING, SUPPORT } from "@/lib/site";
 import { getCatalogue } from "@/lib/audiomack";
+import { ALBUM_RELEASE } from "@/lib/catalogue";
+import { TrackPlayer } from "@/components/site/TrackPlayer";
+import { SpotifyCard } from "@/components/site/SpotifyCard";
 import { CulturalIcon, SERVICE_ICONS, type CulturalKey } from "@/components/site/CulturalIcon";
-import { AmbientLight, Beam, CinemaWipe, Drift, KineticLines, NumberRoll, Rule } from "@/components/motion/Cinematic";
+import { Beam, CinemaWipe, Rule } from "@/components/motion/Cinematic";
 import { HoverWords, Magnetic, TiltCard } from "@/components/motion/Interactive";
 import { Countdown } from "@/components/site/Countdown";
 import { Marquee } from "@/components/site/Marquee";
 import { Carousel, type Slide } from "@/components/site/Carousel";
-import { Reveal, StaggerGroup, StaggerItem, TextReveal, Parallax } from "@/components/motion/Reveal";
+import { HeroCarousel } from "@/components/site/HeroCarousel";
+import { Reveal, StaggerGroup, StaggerItem, Parallax } from "@/components/motion/Reveal";
 import { BrandIcon } from "@/components/site/BrandIcon";
 
 export const metadata: Metadata = {
-  title: `${SITE.artist} — ${ALBUM.title}, the new album`,
+  title: { absolute: `${SITE.artist} | Official Website` },
   description: `${ALBUM.title}, the new album from ${SITE.artist} and ${SITE.name}. Out ${ALBUM.releaseDateLabel}. Ukwuani highlife and dance-band heritage from Delta State, Nigeria.`,
   alternates: { canonical: "/" },
 };
@@ -78,92 +82,7 @@ export default async function HomePage() {
   return (
     <>
       {/* ---------------------------------------------------------------- HERO */}
-      <section className="hero" aria-labelledby="hero-title">
-        <div className="hero-rings" aria-hidden="true">
-          <span />
-          <span />
-          <span />
-        </div>
-        <div className="hero-grain" aria-hidden="true" />
-        <AmbientLight className="hero-ambient" />
-        <Drift className="hero-ornament" distance={9} duration={11}>
-          <CulturalIcon name="ancilla" size={116} strokeWidth={0.7} />
-        </Drift>
-
-        <div className="shell hero-grid">
-          <div className="hero-copy">
-            <Reveal y={14}>
-              <div className="hero-top">
-                <span className="badge badge-live">New album · {ALBUM.releaseDateLabel}</span>
-                <span className="eyebrow eyebrow-flat">The official website</span>
-              </div>
-            </Reveal>
-
-            <h1 className="hero-title" id="hero-title">
-              <TextReveal text={"Prince Udorji\nAchuka"} lineClassName="hero-title-line" />
-            </h1>
-
-            <Reveal delay={0.22}>
-              <p className="hero-band">&amp; {SITE.name}</p>
-            </Reveal>
-
-            <Reveal delay={0.3}>
-              <p className="hero-sub">{SITE.tagline}</p>
-            </Reveal>
-
-            <Reveal delay={0.38}>
-              <div className="hero-actions">
-                <Magnetic strength={7}>
-                  <Link href="/nmor-na-kesu" className="btn btn-solid">
-                    <span>Explore the album</span>
-                  </Link>
-                </Magnetic>
-                <Link href="/contact" className="btn">
-                  <span>Book the band</span>
-                </Link>
-              </div>
-            </Reveal>
-
-            <Reveal delay={0.46}>
-              <div className="hero-stats">
-                {STATS.map((s) => (
-                  <div className="hero-stat" key={s.label}>
-                    <b>
-                      <NumberRoll value={s.value} />
-                    </b>
-                    <span>{s.label}</span>
-                    <small>{s.note}</small>
-                  </div>
-                ))}
-              </div>
-            </Reveal>
-          </div>
-
-          <div className="hero-visual">
-            <Reveal delay={0.12} y={20}>
-              <figure className="hero-portrait">
-                <Image
-                  src="/images/prince-udorji-achuka.webp"
-                  alt="Prince Udorji Achuka, founder and bandleader of De Eze Ewenwata Dance Band of Africa"
-                  fill
-                  priority
-                  sizes="(max-width: 1000px) 92vw, 460px"
-                  quality={95}
-                  style={{ objectFit: "cover", objectPosition: "50% 18%" }}
-                />
-              </figure>
-            </Reveal>
-            <span className="hero-caption">
-              Prince Udorji Achuka <i /> Founder &amp; bandleader
-            </span>
-          </div>
-        </div>
-
-        <div className="hero-scroll" aria-hidden="true">
-          <i />
-          Scroll to explore
-        </div>
-      </section>
+      <HeroCarousel />
 
       <Marquee />
 
@@ -228,7 +147,7 @@ export default async function HomePage() {
                   </Link>
                 </Magnetic>
                 <Link href="/music" className="btn">
-                  <span>Hear the earlier EPs</span>
+                  <span>Hear the catalogue</span>
                 </Link>
               </div>
             </Reveal>
@@ -357,6 +276,10 @@ export default async function HomePage() {
         </div>
       </section>
 
+      <div className="shell">
+        <div className="uli-band" aria-hidden="true" />
+      </div>
+
       {/* --------------------------------------------------------- LISTEN NOW - */}
       <section className="section-tight" aria-labelledby="listen-title">
         <div className="shell">
@@ -368,22 +291,22 @@ export default async function HomePage() {
                   Hear him now.
                 </h2>
                 <p className="lede" style={{ marginTop: 12 }}>
-                  {tracks.length} {tracks.length === 1 ? "song streams" : "songs stream"} straight
-                  from the band&rsquo;s official Audiomack profile — press play, no download. New
-                  uploads appear here on their own.
+                  {tracks.length} releases, every one playable right here. Press <b>Play</b> and the
+                  band&rsquo;s own Audiomack player opens in place — full songs, straight from his
+                  profile, so every stream counts where it should.
                 </p>
               </Reveal>
             </div>
             <Reveal delay={0.1}>
               <Link href="/music" className="btn btn-ghost link-arrow">
-                <span>Open the catalogue</span>
+                <span>Open the full catalogue</span>
                 <CulturalIcon name="arrow-up-right" size={15} strokeWidth={1.6} />
               </Link>
             </Reveal>
           </div>
 
           <div className="listen-grid">
-            {tracks.map((t, i) => (
+            {tracks.slice(0, 4).map((t, i) => (
               <Reveal key={t.slug} delay={i * 0.06}>
                 <Link className="listen-card" href="/music">
                   <CinemaWipe className="listen-art">
@@ -408,6 +331,29 @@ export default async function HomePage() {
                 </Link>
               </Reveal>
             ))}
+          </div>
+
+          <div style={{ marginTop: "clamp(30px,4vw,52px)" }}>
+            <TrackPlayer tracks={tracks.slice(0, 3)} albumEmbed={ALBUM_RELEASE.embed} />
+            <Reveal>
+              <div className="listen-more">
+                <Link href="/music" className="btn btn-solid">
+                  <span>All {tracks.length} releases</span>
+                </Link>
+                <a
+                  className="btn"
+                  href="https://audiomack.com/ezenwatadancebandofafrica"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <BrandIcon icon="audiomack" size={14} />
+                  <span>Audiomack profile</span>
+                </a>
+              </div>
+            </Reveal>
+            <Reveal delay={0.06}>
+              <SpotifyCard variant="compact" />
+            </Reveal>
           </div>
         </div>
       </section>

@@ -92,7 +92,7 @@ export function SiteFooter() {
       </div>
 
       <div className="shell ftr-social-row">
-        {SOCIALS.map((s) => (
+        {[...SOCIALS, ...STREAMING.filter((s) => !SOCIALS.some((x) => x.href === s.href))].map((s) => (
           <a
             key={s.label}
             href={s.href}

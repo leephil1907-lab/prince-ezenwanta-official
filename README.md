@@ -235,3 +235,31 @@ The portrait currently in `public/images/prince-udorji-achuka.webp` is 420×430 
 - [ ] Confirmed social handles
 - [ ] Tracklist for Nmor Na Kesu
 - [ ] Audio preview / video embeds once streaming links exist
+
+## Catalogue & streaming policy
+
+**Only accounts the artist controls appear on this site.** Apple Music, Amazon
+Music and Deezer also carry these recordings, but under a distributor's profile
+the artist cannot log into, so they are deliberately absent — linking them would
+advertise an account that is not his.
+
+The catalogue lives in `lib/catalogue.json` (14 releases) and is read through
+`lib/catalogue.ts`. Each track streams in full from the artist's own Audiomack
+upload via Audiomack's official embed, so plays and royalties land on his
+profile. Audio is never re-hosted.
+
+Cover art is generated from the founder's portrait by `scripts/make-covers.py`
+(`python3 scripts/make-covers.py`), matching the official song-cover series.
+
+### Going live on Spotify
+
+An artist claim is in review. When it is approved, set the profile URL and the
+Spotify card on `/music`, `/` and `/music`-linked pages switches from "claim in
+review" to the official artist embed — no code change:
+
+```bash
+NEXT_PUBLIC_SPOTIFY_ARTIST_URL=https://open.spotify.com/artist/<ARTIST_ID>
+```
+
+Leave it unset until the claim is approved; the card then states the truth
+instead of linking a profile he does not control.

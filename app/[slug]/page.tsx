@@ -12,6 +12,8 @@ import { CulturalIcon, SERVICE_ICONS, type CulturalKey } from "@/components/site
 import { Carousel, type Slide } from "@/components/site/Carousel";
 import { ContactForm } from "@/components/site/ContactForm";
 import { TrackPlayer } from "@/components/site/TrackPlayer";
+import { SpotifyCard } from "@/components/site/SpotifyCard";
+import { CATALOGUE_SIZE, ALBUM_RELEASE } from "@/lib/catalogue";
 import { VideoEmbed } from "@/components/site/VideoEmbed";
 
 type Section = { heading: string; body: string };
@@ -74,7 +76,7 @@ const PAGES: Record<string, Page> = {
       },
       {
         heading: "Now playing on this site",
-        body: "Two songs from the Nne Bu Nne EP — Nne Bu Nne and Ife Chukwu Deni — stream below through the band's official player. Nothing is re-hosted: every play is counted on the band's own profile, so listening here supports the music directly.",
+        body: "Every release streams below through the band's own Audiomack player. Nothing is re-hosted: each play is counted on the artist's own profile, so listening here supports the music directly.",
       },
     ],
   },
@@ -133,7 +135,8 @@ const PAGES: Record<string, Page> = {
 };
 
 export function generateStaticParams() {
-  return Object.keys(PAGES).map((slug) => ({ slug }));
+  // /music has its own dedicated page (app/music/page.tsx).
+  return Object.keys(PAGES).filter((slug) => slug !== "music").map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({
@@ -264,17 +267,14 @@ export default async function InfoPage({ params }: { params: Promise<{ slug: str
                   Listen now.
                 </h2>
                 <p className="lede" style={{ marginTop: 12 }}>
-                  Press play on any track — it streams from the band&rsquo;s official Audiomack
-                  profile. This list syncs itself from Audiomack, so every new upload appears here
-                  automatically.
+                  The complete catalogue — {CATALOGUE_SIZE} releases, each one playable in full
+                  from the band&rsquo;s own Audiomack profile.
                 </p>
               </Reveal>
-              <div className="sync-note">
-                <span className="sync-dot" aria-hidden="true" />
-                Synced from the band&rsquo;s Audiomack profile — new uploads appear here within
-                30 minutes, automatically.
+              <TrackPlayer tracks={await getCatalogue()} albumEmbed={ALBUM_RELEASE.embed} />
+              <div style={{ marginTop: 18 }}>
+                <SpotifyCard />
               </div>
-              <TrackPlayer tracks={await getCatalogue()} />
             </div>
           </section>
 

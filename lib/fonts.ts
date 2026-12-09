@@ -1,40 +1,21 @@
-import { Fraunces, Sora } from "next/font/google";
-
 /**
  * Type system
  * -----------
- * Fraunces (display) — a variable old-style serif with real warmth and flared
- * terminals. Used for the name, section headings and pull quotes; its optical
- * sizing keeps the big headlines from looking mechanical, and the italic is the
- * accent voice used across the site.
+ * Playfair Display (display) — high-contrast old-style serif for the name,
+ * section headings and pull quotes. Authoritative at hero scale, warm in italic.
  *
- * Sora (sans) — geometric, slightly wide, excellent at the small sizes this site
- * leans on for eyebrows, labels, the catalogue and legal text. It reads modern
- * beside Fraunces without competing with it.
+ * Inter (sans) — neutral and superbly legible at the small sizes this site
+ * leans on: eyebrows, labels, the catalogue and legal text.
  *
- * Both are self-hosted by next/font: no render-blocking import, no third-party
- * DNS lookup, no layout shift. Only the latin subset is downloaded.
+ * Both are self-hosted from /public/fonts (latin subset, variable weight) and
+ * declared in app/globals.css. There is no third-party font request, no
+ * render-blocking import, no layout shift — and production builds never fail
+ * because fonts.googleapis.com was briefly unreachable.
  */
 
-export const display = Fraunces({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  style: ["normal", "italic"],
-  variable: "--font-display",
-  display: "swap",
-  adjustFontFallback: true,
-  fallback: ["Georgia", "Times New Roman", "serif"],
-});
+export const display = { variable: "--font-display" } as const;
+export const sans = { variable: "--font-sans" } as const;
 
-export const sans = Sora({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-sans",
-  display: "swap",
-  adjustFontFallback: true,
-  fallback: ["system-ui", "Segoe UI", "Helvetica", "Arial", "sans-serif"],
-});
-
-/** Kept as named aliases so existing imports keep working. */
+/** Aliases kept so older imports still resolve. */
 export const playfair = display;
 export const inter = sans;

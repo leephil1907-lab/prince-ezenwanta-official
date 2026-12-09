@@ -4,9 +4,11 @@
  * Every name, link, address, release and offer lives here. Components import
  * from this file; nothing is hard-coded twice.
  *
- * Only verified / supplied links are listed. Apple Music, Amazon Music,
- * SoundCloud and Shazam have been removed at the owner's request.
+ * Only verified / supplied links are listed. Apple Music and Audiomack are the
+ * two catalogue homes; Amazon Music, SoundCloud and Shazam stay off the site.
  */
+
+import { asTrackList } from "@/lib/catalogue";
 
 export const SITE = {
   /** Canonical production URL. Override with NEXT_PUBLIC_SITE_URL on Vercel. */
@@ -14,7 +16,7 @@ export const SITE = {
   name: "De Eze Ewenwata Dance Band of Africa",
   shortName: "De Eze Ewenwata",
   artist: "Prince Udorji Achuka",
-  tagline: "The Voice of Ukwuani Heritage",
+  tagline: "The Legendary Voice Behind De Ezenwata Dance Band of Africa",
   description:
     "The official home of Prince Udorji Achuka and De Eze Ewenwata Dance Band of Africa — Ukwuani highlife, dance-band tradition and living heritage from Abbi, Delta State, Nigeria.",
   region: "Abbi, Delta State, Nigeria",
@@ -124,7 +126,8 @@ export type IconKey =
   | "location"
   | "google"
   | "audiomack"
-  | "boomplay";
+  | "boomplay"
+  | "spotify";
 
 export type SocialLink = {
   label: string;
@@ -139,18 +142,25 @@ export type SocialLink = {
 /*  Streaming — only the platforms confirmed by the owner.                    */
 /* -------------------------------------------------------------------------- */
 
+/**
+ * Streaming and video — only accounts the artist controls.
+ *
+ * Apple Music, Amazon Music and Deezer also carry these recordings, but through a
+ * distributor's profile the artist cannot log into. They are deliberately left
+ * off the site so nothing here points at an account that is not his.
+ */
 export const STREAMING: SocialLink[] = [
-  {
-    label: "Boomplay",
-    href: "https://www.boomplay.com/share/shareUser/197465343",
-    icon: "boomplay",
-    kind: "streaming",
-    note: "Official artist profile",
-  },
   {
     label: "Audiomack",
     href: "https://audiomack.com/ezenwatadancebandofafrica",
     icon: "audiomack",
+    kind: "streaming",
+    note: "Home of the catalogue",
+  },
+  {
+    label: "Boomplay",
+    href: "https://www.boomplay.com/share/shareUser/197465343",
+    icon: "boomplay",
     kind: "streaming",
     note: "Official artist profile",
   },
@@ -160,6 +170,13 @@ export const STREAMING: SocialLink[] = [
     icon: "youtube",
     kind: "streaming",
     note: "Official channel",
+  },
+  {
+    label: "TikTok",
+    href: "https://www.tiktok.com/@de_ezenwatabandofafrica",
+    icon: "tiktok",
+    kind: "streaming",
+    note: "@de_ezenwatabandofafrica",
   },
 ];
 
@@ -341,29 +358,12 @@ export type Track = {
   tags?: string[];
 };
 
-export const TRACKS: Track[] = [
-  {
-    title: "Nne Bu Nne",
-    slug: "nne-bu-nne",
-    release: "Nne Bu Nne",
-    year: "2024",
-    duration: "17:15",
-    cover: "/images/tracks/nne-bu-nne-600.webp",
-    audiomackUrl: "https://audiomack.com/ezenwatadancebandofafrica/song/nne-bu-nne",
-    embedUrl: "https://audiomack.com/embed/song/ezenwatadancebandofafrica/nne-bu-nne",
-    note: "Title track of the EP",
-  },
-  {
-    title: "Ife Chukwu Deni",
-    slug: "ife-chukwu-deni",
-    release: "Nne Bu Nne",
-    year: "2024",
-    duration: "16:26",
-    cover: "/images/tracks/ife-chukwu-deni-600.webp",
-    audiomackUrl: "https://audiomack.com/ezenwatadancebandofafrica/song/ifechukwudeni",
-    embedUrl: "https://audiomack.com/embed/song/ezenwatadancebandofafrica/ifechukwudeni",
-  },
-];
+/**
+ * The catalogue itself lives in `lib/catalogue.json`, generated from the band's
+ * own releases (see `lib/catalogue.ts`). Everything downstream — the home rail,
+ * the players, the music page, structured data — reads from here.
+ */
+export const TRACKS: Track[] = asTrackList();
 
 /** Official videos. */
 export const VIDEOS = [
@@ -411,7 +411,7 @@ export const SUPPORT = {
  */
 export const STATS = [
   { value: "2026", label: "New album", note: "Nmor Na Kesu" },
-  { value: "02", label: "EPs", note: "Released & streaming" },
+  { value: "14", label: "Releases", note: "Streaming now" },
   { value: "01", label: "Dance band", note: "Full live ensemble" },
   { value: "Δ", label: "Ukwuani", note: "Delta State, Nigeria" },
 ];
