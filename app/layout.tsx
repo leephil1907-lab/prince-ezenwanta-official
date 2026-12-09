@@ -6,6 +6,7 @@ import { SITE } from "@/lib/site";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { ScrollProgress } from "@/components/site/ScrollProgress";
+import { AnnouncementBar } from "@/components/site/AnnouncementBar";
 import { PageTransition } from "@/components/motion/PageTransition";
 import { Preloader } from "@/components/site/Preloader";
 import { Letterbox } from "@/components/motion/Cinematic";
@@ -210,6 +211,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <Letterbox />
         <CursorRing />
         <CommandPalette items={PALETTE} />
+        <AnnouncementBar />
         <ScrollProgress />
         <SiteHeader />
         <PageTransition>

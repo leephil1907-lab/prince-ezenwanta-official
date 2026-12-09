@@ -44,6 +44,10 @@
   --radius-sm: 8px;
   --radius-lg: 16px;
   --header-h: 76px;
+  /* The announcement ribbon publishes its own height; every piece of chrome
+     that hangs off the header reads this so nothing is ever hidden under it. */
+  --notice-h: 0px;
+  --chrome-h: calc(var(--header-h) + var(--notice-h));
 
   /* ---- type scale & rhythm ----------------------------------------------- */
   --type-tracking-display: -0.03em;
@@ -70,7 +74,7 @@
 html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--header-h) + 16px);
+  scroll-padding-top: calc(var(--chrome-h) + 16px);
 }
 
 body {

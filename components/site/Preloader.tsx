@@ -26,15 +26,21 @@ export function Preloader() {
 
     let raf = 0;
     let value = 0;
-    const ready = () => document.readyState === "complete";
+    // `complete` is the ideal signal, but a single slow third-party asset (an
+    // embed thumbnail, a stream cover) can hold it off indefinitely. Treat
+    // "interactive" plus a short grace period as ready, so the curtain can
+    // never trap a visitor — or a crawler — on a blank screen.
     const start = performance.now();
+    const ready = () =>
+      document.readyState === "complete" ||
+      (document.readyState === "interactive" && performance.now() - start > 900);
 
     const tick = () => {
       const elapsed = performance.now() - start;
       // ease toward 100; hard-finish once the document is ready or 1.6s passed
       const ceiling = ready() ? 100 : 92;
       value += (ceiling - value) * 0.08;
-      if (elapsed > 1600) value = Math.max(value, 100);
+      if (elapsed > 1900) value = Math.max(value, 100);
       setPct(Math.min(100, Math.round(value)));
       if (value >= 99.5) {
         setPct(100);

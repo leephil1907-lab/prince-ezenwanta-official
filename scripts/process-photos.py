@@ -35,7 +35,11 @@ GALLERY = "/home/user/repo/public/images/gallery"
 
 GRADE_EDGE = 1500
 WIDE, WIDE_SM, TALL = (1920, 1080), (960, 540), (1080, 1350)
-GAL, GAL_SM = (1600, 1600), (640, 640)   # square-ish, cropped per subject
+# Gallery renditions are driven by the LONG EDGE and keep the photograph's own
+# aspect ratio. Forcing a square threw away a third of every portrait; a fixed
+# aspect box in CSS would crop again. Emitting the true aspect lets the grid
+# letterbox nothing and the lightbox show the frame as photographed.
+GAL_FULL, GAL_MID, GAL_THUMB = 1600, 1000, 640
 
 # ---------------------------------------------------------------------------
 # Hero slides. `face` is the subject's face as a fraction of the source; the
@@ -167,6 +171,30 @@ def unsharp(img, amount=0.55, radius=1.6):
     return cv2.addWeighted(img, 1.0 + amount, blur, -amount, 0)
 
 
+def resize_sharp(img, target_edge):
+    """Resize so the long edge is `target_edge`, preserving aspect ratio, then
+    restore the micro-contrast that resampling removes.
+
+    Downscaling is what makes phone photographs look soft at full screen, so the
+    sharpening has to happen *after* the resize. Two passes with different radii:
+    a tight one for edge definition, a wider one for local structure. The amount
+    scales back on small renditions, where grain would otherwise be amplified.
+    """
+    h, w = img.shape[:2]
+    scale = target_edge / max(h, w)
+    if abs(scale - 1.0) < 0.01:
+        out = img
+    else:
+        interp = cv2.INTER_AREA if scale < 1.0 else cv2.INTER_LANCZOS4
+        out = cv2.resize(img, (max(1, round(w * scale)), max(1, round(h * scale))),
+                         interpolation=interp)
+
+    amount = 0.62 if target_edge >= 1000 else 0.45
+    out = unsharp(out, amount=amount, radius=1.1)
+    out = unsharp(out, amount=amount * 0.5, radius=2.4)
+    return out
+
+
 def archival_grade(img):
     hsv = cv2.cvtColor(img, cv2.COLOR_BGR2HSV).astype(np.float32)
     hsv[:, :, 1] *= 0.72
@@ -278,32 +306,39 @@ def main():
         print(f"    ok  wide {os.path.getsize(f'{CAROUSEL}/{slug}-wide.webp')//1024}KB")
 
     gallery = []
-    for i, (fname, title, caption, face) in enumerate(GALLERY_IMAGES, start=1):
+    for i, (fname, title, caption, _face) in enumerate(GALLERY_IMAGES, start=1):
         path = os.path.join(SRC, fname)
         if not os.path.exists(path):
             print(f"[gal {i}] MISSING {fname}", file=sys.stderr)
             continue
         print(f"[gal {i}] {fname}")
         work = grade(path, archival=("1796830595062" in fname))
-        fx, fy = face
-        full = vignette(smart_crop(work, *GAL, fx, fy, head_at=0.34), 0.24)
-        small = cv2.resize(full, GAL_SM, interpolation=cv2.INTER_AREA)
+
+        # Three renditions of the same frame, each keeping the photograph as
+        # shot: 1600px for the lightbox, 1000px for a wide card, 640px for the
+        # grid. The grid picks between mid and thumb with srcset.
+        full = vignette(resize_sharp(work, GAL_FULL), 0.24)
+        mid = resize_sharp(work, GAL_MID)
+        thumb = resize_sharp(work, GAL_THUMB)
 
         slug = f"archive-{i:02d}"
-        cv2.imwrite(f"{GALLERY}/{slug}.webp", full, [cv2.IMWRITE_WEBP_QUALITY, 82])
-        cv2.imwrite(f"{GALLERY}/{slug}-thumb.webp", small, [cv2.IMWRITE_WEBP_QUALITY, 76])
+        cv2.imwrite(f"{GALLERY}/{slug}.webp", full, [cv2.IMWRITE_WEBP_QUALITY, 84])
+        cv2.imwrite(f"{GALLERY}/{slug}-mid.webp", mid, [cv2.IMWRITE_WEBP_QUALITY, 82])
+        cv2.imwrite(f"{GALLERY}/{slug}-thumb.webp", thumb, [cv2.IMWRITE_WEBP_QUALITY, 80])
 
+        fh, fw = full.shape[:2]
         gallery.append({
             "slug": slug,
             "src": f"/images/gallery/{slug}.webp",
+            "mid": f"/images/gallery/{slug}-mid.webp",
             "thumb": f"/images/gallery/{slug}-thumb.webp",
             "title": title,
             "caption": caption,
-            "width": GAL[0],
-            "height": GAL[1],
+            "width": int(fw),
+            "height": int(fh),
             "lqip": lqip(full),
         })
-        print(f"    ok  {os.path.getsize(f'{GALLERY}/{slug}.webp')//1024}KB")
+        print(f"    ok  {fw}x{fh}  full {os.path.getsize(f'{GALLERY}/{slug}.webp')//1024}KB")
 
     with open(os.path.join(CAROUSEL, "manifest.json"), "w") as f:
         json.dump(carousel, f, indent=2)
