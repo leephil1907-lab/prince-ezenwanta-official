@@ -916,3 +916,14 @@ blockquote,
 :root[data-theme="light"] .video-frame {
   background: #ebe7de;
 }
+:root[data-theme="light"] .btn-solid {
+  --btn-fg: #201a0b;
+}
+
+:root[data-theme="light"] .btn:hover {
+  color: #201a0b;
+}
+
+:root[data-theme="light"] .badge-live {
+  color: #201a0b;
+}
