@@ -97,6 +97,36 @@ export function Crest({
  * 404 page. `orientation` flips between the horizontal header lockup and the
  * stacked ceremonial version.
  */
+/**
+ * The official emblem. A raster mark (built from the artist's portrait as flat
+ * vector-style art) — so it is emitted as an <img> at 1x/2x rather than drawn in
+ * SVG. At favicon scale the simplified PUA mark in app/icon.svg is used instead,
+ * because the portrait detail disappears below ~48px.
+ */
+export function Emblem({
+  size = 42,
+  className = "",
+  priority = false,
+}: {
+  size?: number;
+  className?: string;
+  priority?: boolean;
+}) {
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      srcSet="/images/brand/emblem-mark.webp 1x, /images/brand/emblem.png 2x"
+      src="/images/brand/emblem-mark.webp"
+      alt="Prince Udorji Achuka emblem"
+      width={size}
+      height={size}
+      loading={priority ? "eager" : "lazy"}
+      decoding={priority ? "sync" : "async"}
+      className={className}
+    />
+  );
+}
+
 export function Wordmark({
   orientation = "horizontal",
   compact = false,
@@ -106,10 +136,10 @@ export function Wordmark({
 }) {
   return (
     <span className={`wordmark wordmark-${orientation}${compact ? " is-compact" : ""}`}>
-      <Crest size={compact ? 34 : 42} className="wordmark-crest" />
+      <Emblem size={compact ? 38 : 46} className="wordmark-crest" priority />
       <span className="wordmark-text">
-        <b>De Eze Ewenwata</b>
-        <small>Dance Band of Africa</small>
+        <b>Prince Udorji Achuka</b>
+        <small>De Eze Ewenwata Dance Band</small>
       </span>
     </span>
   );

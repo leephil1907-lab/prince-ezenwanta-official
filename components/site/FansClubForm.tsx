@@ -61,7 +61,7 @@ export function FansClubForm() {
         <label htmlFor="f-message">Anything to add?</label>
         <textarea id="f-message" name="message" placeholder="Optional — tell us how you found the band." />
       </div>
-      <div className="field" style={{ position: "absolute", left: "-9999px" }} aria-hidden="true">
+      <div className="hp-field" aria-hidden="true">
         <label htmlFor="f-trap">Company</label>
         <input id="f-trap" name="company" type="text" tabIndex={-1} autoComplete="off" />
       </div>

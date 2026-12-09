@@ -11,6 +11,8 @@ import { AmbientLight, Beam, CinemaWipe, Drift, Rule, ScrollDrift } from "@/comp
 import { CulturalIcon, SERVICE_ICONS, type CulturalKey } from "@/components/site/CulturalIcon";
 import { Carousel, type Slide } from "@/components/site/Carousel";
 import { ContactForm } from "@/components/site/ContactForm";
+import { GalleryGrid } from "@/components/site/GalleryGrid";
+import { GALLERY } from "@/lib/gallery";
 import { TrackPlayer } from "@/components/site/TrackPlayer";
 import { SpotifyCard } from "@/components/site/SpotifyCard";
 import { CATALOGUE_SIZE, ALBUM_RELEASE } from "@/lib/catalogue";
@@ -155,14 +157,14 @@ export async function generateMetadata({
       title: `${page.title} · ${SITE.shortName}`,
       description: page.intro,
       url: `/${slug}`,
-      images: [{ url: "/og/nmor-na-kesu-1200x630.jpg", width: 1200, height: 630, alt: `${SITE.shortName}` }],
+      images: [{ url: "/og/og-default.jpg", width: 1200, height: 630, alt: `${page.title} — ${SITE.artist}` }],
     },
   };
 }
 
 const GALLERY_SLIDES: Slide[] = [
   {
-    src: "/images/albums/nmor-na-kesu-cover.jpg",
+    src: "/images/albums/nmor-na-kesu-cover.webp",
     alt: "Prince Udorji Achuka on the Nmor Na Kesu album cover",
     title: "Nmor Na Kesu",
     caption: "Album artwork · 2026",
@@ -380,18 +382,20 @@ export default async function InfoPage({ params }: { params: Promise<{ slug: str
 
       {slug === "gallery" && (
         <section className="section-tight">
-          <div className="shell split">
+          <div className="shell stack">
             <Reveal>
-              <Carousel slides={GALLERY_SLIDES} aspect="1 / 1" sizes="(max-width: 1000px) 92vw, 46vw" />
+              <div className="stack-tight">
+                <span className="eyebrow">The archive</span>
+                <h2 className="h3">{GALLERY.length} photographs from the band’s own collection</h2>
+                <p className="lede">
+                  Ceremonies, rehearsals and family gatherings — supplied by the band itself.
+                  Select any frame to open it full size.
+                </p>
+              </div>
             </Reveal>
+            <GalleryGrid />
             <Reveal delay={0.1}>
               <div className="stack">
-                <span className="eyebrow">Archive</span>
-                <h2 className="h3">Photographs and artwork</h2>
-                <p className="lede">
-                  A growing set of images, starting with the album artwork. Real performance
-                  photography is added as the band supplies it.
-                </p>
                 <div className="stack-tight">
                   {SOCIALS.filter((s) => s.icon === "youtube" || s.icon === "tiktok").map((s) => (
                     <a key={s.label} className="channel" href={s.href} target="_blank" rel="noopener noreferrer">

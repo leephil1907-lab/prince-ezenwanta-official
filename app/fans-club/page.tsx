@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     title: `${FANS_CLUB.name}`,
     description: `${FANS_CLUB.motto} — ${FANS_CLUB.mottoTranslation}`,
     url: "/fans-club",
-    images: [{ url: "/og/nmor-na-kesu-1200x630.jpg", width: 1200, height: 630, alt: FANS_CLUB.name }],
+    images: [{ url: "/og/og-default.jpg", width: 1200, height: 630, alt: FANS_CLUB.name }],
   },
 };
 

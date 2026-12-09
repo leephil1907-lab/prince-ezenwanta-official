@@ -26,7 +26,7 @@ export const metadata: Metadata = {
 /** Gallery slides — swap src for real photography as it arrives. */
 const SLIDES: Slide[] = [
   {
-    src: "/images/albums/nmor-na-kesu-cover.jpg",
+    src: "/images/albums/nmor-na-kesu-cover.webp",
     alt: "Prince Udorji Achuka on the cover of Nmor Na Kesu",
     title: "Nmor Na Kesu",
     caption: "Album artwork · 2026",

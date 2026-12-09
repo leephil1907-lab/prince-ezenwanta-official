@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     title: "Prince Udorji Achuka — the complete catalogue",
     description: "The complete catalogue, played from the artist's own Audiomack profile.",
     url: "/music",
-    images: [{ url: "/og/nmor-na-kesu-1200x630.jpg", width: 1200, height: 630 }],
+    images: [{ url: "/og/og-default.jpg", width: 1200, height: 630 }],
   },
 };
 

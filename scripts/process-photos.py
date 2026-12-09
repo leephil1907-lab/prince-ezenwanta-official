@@ -1,0 +1,318 @@
+#!/usr/bin/env python3
+"""
+Restore and grade the artist's archive photography, then emit the two sets the
+site needs:
+
+  public/images/carousel/   hero slides (3 renditions each)
+  public/images/gallery/    archive grid (2 renditions each)
+
+Shared pipeline per image:
+  1. non-local-means denoise        — kills phone grain before sharpening
+  2. resample to a grading size     — keeps peak memory sane
+  3. mild gray-world white balance  — removes green / sodium casts
+  4. CLAHE on L                     — local contrast in shadowed faces
+  5. shadow lift + highlight roll   — opens darks, holds white agbada
+  6. skin-protected vibrance        — colour back without orange faces
+  7. gold/teal split tone           — matches the brand palette
+  8. crop with a hand-set focal point, then upscale + unsharp the crop
+  9. vignette                       — focus
+
+Run: python3 scripts/process-photos.py
+"""
+
+import base64
+import gc
+import json
+import os
+import sys
+
+import cv2
+import numpy as np
+
+SRC = "/home/user/uploads"
+CAROUSEL = "/home/user/repo/public/images/carousel"
+GALLERY = "/home/user/repo/public/images/gallery"
+
+GRADE_EDGE = 1500
+WIDE, WIDE_SM, TALL = (1920, 1080), (960, 540), (1080, 1350)
+GAL, GAL_SM = (1600, 1600), (640, 640)   # square-ish, cropped per subject
+
+# ---------------------------------------------------------------------------
+# Hero slides. `face` is the subject's face as a fraction of the source; the
+# crop places it horizontally centred and `head_at` down the frame.
+# ---------------------------------------------------------------------------
+CAROUSEL_SLIDES = [
+    {
+        "file": "IMG-20261209-WA0016.jpg",
+        "title": "Among the titled men",
+        "caption": "Red caps and ivory beads at a Delta State ceremony.",
+        "face": (0.500, 0.190), "head_at": 0.20,
+    },
+    {
+        "file": "IMG-20261209-WA0018.jpg",
+        "title": "With family, in colour",
+        "caption": "Traditional red and gold — the celebration side of the band.",
+        "face": (0.660, 0.180), "head_at": 0.30,
+    },
+    {
+        "file": "IMG-20261209-WA0019.jpg",
+        "title": "The bandleader, off stage",
+        "caption": "Joining the lineup before a set — no spotlight required.",
+        "face": (0.555, 0.285), "head_at": 0.22,
+    },
+    {
+        "file": "IMG-20261209-WA0014.jpg",
+        "title": "Between performances",
+        "caption": "Greetings and handshakes before the drums start.",
+        "face": (0.200, 0.330), "head_at": 0.24,
+    },
+    {
+        "file": "IMG-20261209-WA0012.jpg",
+        "title": "Under the canopy",
+        "caption": "The band seated with the family at an outdoor ceremony.",
+        "face": (0.330, 0.420), "head_at": 0.30,
+    },
+    {
+        "file": "IMG-20261209-WA0015.jpg",
+        "title": "The voice, close up",
+        "caption": "A quick portrait between songs — the face behind the records.",
+        "face": (0.760, 0.520), "head_at": 0.34,
+        "archival": True,
+    },
+]
+
+# ---------------------------------------------------------------------------
+# Everything else goes to the archive gallery. Square crops suit a grid.
+# ---------------------------------------------------------------------------
+GALLERY_IMAGES = [
+    ("IMG-20261209-WA0010.jpg", "A full gathering of family", "Ceremony attendees, Delta State", (0.430, 0.260)),
+    ("IMG-20261209-WA0011.jpg", "With the elders", "Caps, beads and carved wood", (0.520, 0.230)),
+    ("IMG-20261209-WA0013.jpg", "Evening celebration", "At an indoor reception", (0.520, 0.420)),
+    ("IMG-20261209-WA0017.jpg", "Arriving together", "Outside the family compound", (0.560, 0.240)),
+    ("1796830884499.jpg", "Live on the field", "Ukwuani highlife at full pace", (0.390, 0.352)),
+    ("1796830875277.jpg", "The founder steps in", "Leading the ensemble from inside the rhythm", (0.560, 0.600)),
+    ("1796830811471.jpg", "Twenty-two years of the same voice", "Photographed in 2013", (0.775, 0.290)),
+    ("1796830837617.jpg", "Praise in motion", "The dance line around him", (0.190, 0.235)),
+    ("1796830671111.jpg", "The bandleader", "Founder of the band", (0.545, 0.105)),
+    ("1796830595062.jpg", "A family inheritance", "From the family archive", (0.500, 0.280)),
+]
+
+
+# ------------------------------------------------------------------ pipeline
+
+def denoise(img):
+    h = img.shape[0]
+    strength = 5 if h >= 1200 else (6 if h >= 900 else 8)
+    return cv2.fastNlMeansDenoisingColored(img, None, strength, strength + 2, 7, 21)
+
+
+def resample(img, target_edge=GRADE_EDGE):
+    h, w = img.shape[:2]
+    scale = target_edge / max(h, w)
+    if abs(scale - 1.0) < 0.02:
+        return img
+    interp = cv2.INTER_AREA if scale < 1.0 else cv2.INTER_LANCZOS4
+    return cv2.resize(img, (int(w * scale), int(h * scale)), interpolation=interp)
+
+
+def white_balance(img, strength=0.45):
+    f = img.astype(np.float32)
+    mean = [f[:, :, i].mean() for i in range(3)]
+    avg = sum(mean) / 3.0
+    for i, m in enumerate(mean):
+        gain = min(max(1.0 + (avg / max(m, 1.0) - 1.0) * strength, 0.82), 1.22)
+        f[:, :, i] *= gain
+    return np.clip(f, 0, 255).astype(np.uint8)
+
+
+def local_contrast(img, clip=1.8):
+    lab = cv2.cvtColor(img, cv2.COLOR_BGR2LAB)
+    l, a, b = cv2.split(lab)
+    l = cv2.createCLAHE(clipLimit=clip, tileGridSize=(8, 8)).apply(l)
+    return cv2.cvtColor(cv2.merge([l, a, b]), cv2.COLOR_LAB2BGR)
+
+
+def tone_curve(img, shadows=0.16, highlights=0.10):
+    x = np.arange(256, dtype=np.float32) / 255.0
+    y = np.power(x, 1.0 - shadows)
+    y = y - highlights * np.power(np.clip((y - 0.72) / 0.28, 0, 1), 2.0)
+    lut = np.clip(y * 255.0, 0, 255).astype(np.uint8)
+    return cv2.LUT(img, lut)
+
+
+def vibrance(img, amount=0.30):
+    hsv = cv2.cvtColor(img, cv2.COLOR_BGR2HSV).astype(np.float32)
+    h, s = hsv[:, :, 0], hsv[:, :, 1]
+    sn = s / 255.0
+    boost = (1.0 - sn) * amount
+    skin = (((h >= 4) & (h <= 26)) & (sn > 0.18)).astype(np.float32)
+    boost *= (1.0 - 0.55 * skin)
+    hsv[:, :, 1] = np.clip(s * (1.0 + boost), 0, 255)
+    return cv2.cvtColor(np.clip(hsv, 0, 255).astype(np.uint8), cv2.COLOR_HSV2BGR)
+
+
+def split_tone(img):
+    f = img.astype(np.float32) / 255.0
+    lum = (0.299 * f[:, :, 2] + 0.587 * f[:, :, 1] + 0.114 * f[:, :, 0])
+    l3 = np.dstack([lum] * 3)
+    shadow = np.clip(1.0 - l3 * 1.7, 0, 1) ** 1.5
+    high = np.clip((l3 - 0.55) / 0.45, 0, 1) ** 1.4
+    f = f + shadow * np.array([0.055, 0.030, -0.012], np.float32) \
+          + high * np.array([-0.030, 0.014, 0.070], np.float32) * 0.55
+    return np.clip(f * 255.0, 0, 255).astype(np.uint8)
+
+
+def unsharp(img, amount=0.55, radius=1.6):
+    blur = cv2.GaussianBlur(img, (0, 0), radius)
+    return cv2.addWeighted(img, 1.0 + amount, blur, -amount, 0)
+
+
+def archival_grade(img):
+    hsv = cv2.cvtColor(img, cv2.COLOR_BGR2HSV).astype(np.float32)
+    hsv[:, :, 1] *= 0.72
+    img = cv2.cvtColor(np.clip(hsv, 0, 255).astype(np.uint8), cv2.COLOR_HSV2BGR)
+    lab = cv2.cvtColor(img, cv2.COLOR_BGR2LAB)
+    l, a, b = cv2.split(lab)
+    l = cv2.createCLAHE(clipLimit=3.2, tileGridSize=(6, 6)).apply(l)
+    img = cv2.cvtColor(cv2.merge([l, a, b]), cv2.COLOR_LAB2BGR)
+    f = img.astype(np.float32) / 255.0
+    f[:, :, 0] *= 0.90
+    f[:, :, 2] *= 1.06
+    return np.clip(f * 255.0, 0, 255).astype(np.uint8)
+
+
+def vignette(img, strength=0.30):
+    h, w = img.shape[:2]
+    kx, ky = np.meshgrid(np.linspace(-1, 1, w, np.float32), np.linspace(-1, 1, h, np.float32))
+    d = np.sqrt(kx ** 2 + ky ** 2) / np.sqrt(2)
+    mask = np.clip(1.0 - strength * np.power(d, 2.3), 0, 1)[:, :, None]
+    return np.clip(img.astype(np.float32) * mask, 0, 255).astype(np.uint8)
+
+
+def smart_crop(img, tw, th, fx, fy, head_at=0.30, anchor_x=0.5):
+    """Crop `img` to tw:th, placing (fx, fy) at `anchor_x` across and
+    `head_at` down the frame, then resample to the target."""
+    h, w = img.shape[:2]
+    ratio = tw / th
+    if w / h > ratio:
+        ch, cw = h, int(round(h * ratio))
+    else:
+        cw, ch = w, int(round(w / ratio))
+    cw, ch = min(cw, w), min(ch, h)
+
+    x0 = int(round(fx * w - anchor_x * cw))
+    y0 = int(round(fy * h - head_at * ch))
+    x0 = int(np.clip(x0, 0, w - cw))
+    y0 = int(np.clip(y0, 0, h - ch))
+    crop = img[y0:y0 + ch, x0:x0 + cw]
+
+    if crop.shape[1] > tw:
+        out = cv2.resize(crop, (tw, th), interpolation=cv2.INTER_AREA)
+    else:
+        out = cv2.resize(crop, (tw, th), interpolation=cv2.INTER_LANCZOS4)
+        blur = cv2.GaussianBlur(out, (0, 0), 1.2)
+        out = cv2.addWeighted(out, 1.5, blur, -0.5, 0)
+    return out
+
+
+def grade(path, archival=False):
+    img = cv2.imread(path, cv2.IMREAD_COLOR)
+    if img is None:
+        raise SystemExit(f"cannot read {path}")
+    work = resample(denoise(img))
+    for fn in (white_balance, local_contrast, tone_curve, vibrance, split_tone, unsharp):
+        work = fn(work)
+        gc.collect()
+    if archival:
+        work = archival_grade(work)
+    return work
+
+
+def lqip(img, w=24, h=14):
+    ok, buf = cv2.imencode(".jpg", cv2.resize(img, (w, h), interpolation=cv2.INTER_AREA),
+                           [cv2.IMWRITE_JPEG_QUALITY, 42])
+    return "data:image/jpeg;base64," + base64.b64encode(buf).decode()
+
+
+# ---------------------------------------------------------------------- main
+
+def main():
+    os.makedirs(CAROUSEL, exist_ok=True)
+    os.makedirs(GALLERY, exist_ok=True)
+
+    for f in os.listdir(CAROUSEL):
+        os.remove(os.path.join(CAROUSEL, f))
+    for f in os.listdir(GALLERY):
+        os.remove(os.path.join(GALLERY, f))
+
+    carousel = []
+    for i, s in enumerate(CAROUSEL_SLIDES, start=1):
+        path = os.path.join(SRC, s["file"])
+        print(f"[hero {i}] {s['file']}")
+        work = grade(path, s.get("archival", False))
+        fx, fy = s["face"]
+        head = s["head_at"]
+
+        wide = vignette(smart_crop(work, *WIDE, fx, fy, head_at=head, anchor_x=0.62), 0.34)
+        wide_sm = cv2.resize(wide, WIDE_SM, interpolation=cv2.INTER_AREA)
+        tall = vignette(smart_crop(work, *TALL, fx, fy, head_at=head - 0.04), 0.28)
+
+        slug = f"hero-{i:02d}"
+        cv2.imwrite(f"{CAROUSEL}/{slug}-wide.webp", wide, [cv2.IMWRITE_WEBP_QUALITY, 80])
+        cv2.imwrite(f"{CAROUSEL}/{slug}-wide-sm.webp", wide_sm, [cv2.IMWRITE_WEBP_QUALITY, 78])
+        cv2.imwrite(f"{CAROUSEL}/{slug}-tall.webp", tall, [cv2.IMWRITE_WEBP_QUALITY, 78])
+        obj_y = min(max(min(max(head - 0.04, 0), 1) - 0.10, 0), 1)
+
+        carousel.append({
+            "slug": slug,
+            "title": s["title"],
+            "caption": s["caption"],
+            "wide": f"/images/carousel/{slug}-wide.webp",
+            "wideSm": f"/images/carousel/{slug}-wide-sm.webp",
+            "tall": f"/images/carousel/{slug}-tall.webp",
+            "objectPosition": f"50% {round(obj_y * 100)}%",
+            "width": WIDE[0],
+            "height": WIDE[1],
+            "lqip": lqip(wide),
+        })
+        print(f"    ok  wide {os.path.getsize(f'{CAROUSEL}/{slug}-wide.webp')//1024}KB")
+
+    gallery = []
+    for i, (fname, title, caption, face) in enumerate(GALLERY_IMAGES, start=1):
+        path = os.path.join(SRC, fname)
+        if not os.path.exists(path):
+            print(f"[gal {i}] MISSING {fname}", file=sys.stderr)
+            continue
+        print(f"[gal {i}] {fname}")
+        work = grade(path, archival=("1796830595062" in fname))
+        fx, fy = face
+        full = vignette(smart_crop(work, *GAL, fx, fy, head_at=0.34), 0.24)
+        small = cv2.resize(full, GAL_SM, interpolation=cv2.INTER_AREA)
+
+        slug = f"archive-{i:02d}"
+        cv2.imwrite(f"{GALLERY}/{slug}.webp", full, [cv2.IMWRITE_WEBP_QUALITY, 82])
+        cv2.imwrite(f"{GALLERY}/{slug}-thumb.webp", small, [cv2.IMWRITE_WEBP_QUALITY, 76])
+
+        gallery.append({
+            "slug": slug,
+            "src": f"/images/gallery/{slug}.webp",
+            "thumb": f"/images/gallery/{slug}-thumb.webp",
+            "title": title,
+            "caption": caption,
+            "width": GAL[0],
+            "height": GAL[1],
+            "lqip": lqip(full),
+        })
+        print(f"    ok  {os.path.getsize(f'{GALLERY}/{slug}.webp')//1024}KB")
+
+    with open(os.path.join(CAROUSEL, "manifest.json"), "w") as f:
+        json.dump(carousel, f, indent=2)
+    with open(os.path.join(GALLERY, "manifest.json"), "w") as f:
+        json.dump(gallery, f, indent=2)
+
+    print(f"\ncarousel: {len(carousel)} slides")
+    print(f"gallery:  {len(gallery)} images")
+
+
+if __name__ == "__main__":
+    main()

@@ -106,8 +106,9 @@ export function ContactForm() {
         />
       </div>
 
-      {/* honeypot — real users never fill this */}
-      <div className="field" style={{ position: "absolute", left: "-9999px" }} aria-hidden="true">
+      {/* honeypot — visually clipped rather than pushed off-canvas, which
+          would otherwise widen the page on some mobile browsers */}
+      <div className="hp-field" aria-hidden="true">
         <label htmlFor="company">Company</label>
         <input id="company" name="company" type="text" tabIndex={-1} autoComplete="off" />
       </div>

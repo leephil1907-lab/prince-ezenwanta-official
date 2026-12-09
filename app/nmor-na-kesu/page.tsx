@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: `${ALBUM.title} — ${SITE.artist}`,
     description: `The new album. Out ${ALBUM.releaseDateLabel}.`,
-    images: [{ url: "/og/nmor-na-kesu-1200x630.jpg", width: 1200, height: 630, alt: `${ALBUM.title} — album cover` }],
+    images: [{ url: "/og/og-default.jpg", width: 1200, height: 630, alt: `${ALBUM.title} — album cover` }],
   },
 };
 

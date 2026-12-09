@@ -51,27 +51,45 @@ function clean(value: unknown, max = 2000) {
   return value.trim().slice(0, max);
 }
 
+/** Reject obviously oversized bodies before parsing them. */
+const MAX_BODY_BYTES = 16 * 1024;
+
 export async function POST(req: Request) {
   const ip =
     req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ??
     req.headers.get("x-real-ip") ??
     "unknown";
 
-  if (rateLimited(ip)) {
+  const contentType = req.headers.get("content-type") ?? "";
+  if (!contentType.includes("application/json")) {
     return NextResponse.json(
-      { ok: false, error: "Too many requests. Please try again in a minute." },
-      { status: 429 }
+      { ok: false, error: "Expected application/json." },
+      { status: 415 }
     );
+  }
+
+  const declared = Number(req.headers.get("content-length") ?? 0);
+  if (declared > MAX_BODY_BYTES) {
+    return NextResponse.json({ ok: false, error: "Request too large." }, { status: 413 });
   }
 
   let body: Payload;
   try {
-    body = (await req.json()) as Payload;
+    const raw = await req.text();
+    if (raw.length > MAX_BODY_BYTES) {
+      return NextResponse.json({ ok: false, error: "Request too large." }, { status: 413 });
+    }
+    body = JSON.parse(raw) as Payload;
   } catch {
     return NextResponse.json({ ok: false, error: "Invalid request body." }, { status: 400 });
   }
 
-  // honeypot: silently accept and discard
+  if (!body || typeof body !== "object") {
+    return NextResponse.json({ ok: false, error: "Invalid request body." }, { status: 400 });
+  }
+
+  // honeypot: silently accept and discard (checked before the quota so a bot
+  // flooding the form cannot lock out a genuine visitor on the same IP)
   if (clean(body.company) || clean(body.website)) {
     return NextResponse.json({ ok: true });
   }
@@ -109,6 +127,13 @@ export async function POST(req: Request) {
     source_ip: ip,
     created_at: new Date().toISOString(),
   };
+
+  if (rateLimited(ip)) {
+    return NextResponse.json(
+      { ok: false, error: "Too many requests. Please try again in a minute." },
+      { status: 429 }
+    );
+  }
 
   // ---- persist (Supabase REST, no extra dependency) ----------------------
   const supabaseUrl = process.env.SUPABASE_URL;

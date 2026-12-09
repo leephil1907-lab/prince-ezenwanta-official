@@ -2609,3 +2609,200 @@
 @media (prefers-reduced-motion: reduce) {
   .hero-carousel-zoom { transform: none !important; }
 }
+
+/* =============================================================== ARCHIVE
+   Photographs from the band's own collection. Square crops, three across on
+   desktop, two on tablet, one on phones. */
+
+.archive-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(10px, 1.4vw, 18px);
+}
+
+.archive-tile {
+  position: relative;
+  display: block;
+  padding: 0;
+  border: 1px solid rgba(212, 160, 23, 0.16);
+  border-radius: var(--radius);
+  background: var(--panel);
+  overflow: hidden;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.35s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.archive-tile:hover {
+  border-color: rgba(212, 160, 23, 0.5);
+  transform: translateY(-3px);
+}
+
+.archive-tile:focus-visible {
+  outline: 2px solid var(--gold-bright);
+  outline-offset: 3px;
+}
+
+.archive-tile-art {
+  display: block;
+  position: relative;
+  aspect-ratio: 1 / 1;
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+}
+
+.archive-tile-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.archive-tile:hover .archive-tile-art img {
+  transform: scale(1.045);
+}
+
+.archive-tile-copy {
+  display: grid;
+  gap: 3px;
+  padding: 13px 15px 15px;
+  border-top: 1px solid rgba(212, 160, 23, 0.1);
+}
+
+.archive-tile-copy b {
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 500;
+  font-size: 14.5px;
+  color: var(--paper);
+}
+
+.archive-tile-copy small {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+/* ============================================================== LIGHTBOX */
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  background: rgba(8, 8, 10, 0.96);
+  backdrop-filter: blur(10px);
+  padding: clamp(12px, 2vw, 26px);
+}
+
+.lightbox-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.lightbox-count {
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.lightbox-close {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgba(245, 241, 232, 0.22);
+  background: rgba(24, 24, 27, 0.8);
+  color: var(--paper);
+  cursor: pointer;
+  transition: border-color 0.3s ease, color 0.3s ease;
+}
+
+.lightbox-close:hover { border-color: var(--gold-bright); color: var(--gold-bright); }
+.lightbox-close:focus-visible,
+.lightbox-arrow:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 3px; }
+
+.lightbox-stage {
+  margin: 0;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 14px;
+  min-height: 0;
+  place-items: center;
+  /* leave room for the bar above and the caption below on short viewports */
+  padding-block: clamp(6px, 1.4vw, 16px) clamp(52px, 7vw, 80px);
+}
+
+.lightbox-stage img {
+  max-width: min(94vw, 1180px);
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 8px;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.lightbox-stage img.is-loaded { opacity: 1; }
+
+.lightbox-stage figcaption {
+  display: grid;
+  gap: 4px;
+  text-align: center;
+  max-width: 60ch;
+  padding: 0 10px;
+}
+
+.lightbox-stage figcaption b {
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 500;
+  font-size: clamp(15px, 1.5vw, 19px);
+  color: var(--paper);
+}
+
+.lightbox-stage figcaption span { font-size: 13px; color: var(--muted); }
+
+.lightbox-arrow {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgba(245, 241, 232, 0.22);
+  background: rgba(24, 24, 27, 0.82);
+  color: var(--paper);
+  cursor: pointer;
+  transition: border-color 0.3s ease, color 0.3s ease;
+}
+
+.lightbox-arrow:hover { border-color: var(--gold-bright); color: var(--gold-bright); }
+.lightbox-arrow.is-prev { left: clamp(8px, 1.6vw, 24px); }
+.lightbox-arrow.is-next { right: clamp(8px, 1.6vw, 24px); }
+
+@media (max-width: 900px) {
+  .archive-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 560px) {
+  .archive-grid { grid-template-columns: 1fr; }
+  .archive-tile-copy { padding: 11px 13px 13px; }
+  .lightbox-arrow {
+    width: 40px; height: 40px;
+    top: auto; bottom: 14px; transform: none;
+  }
+  .lightbox-arrow.is-prev { left: 16px; }
+  .lightbox-arrow.is-next { right: 16px; }
+  .lightbox-stage { padding-bottom: 54px; }
+}

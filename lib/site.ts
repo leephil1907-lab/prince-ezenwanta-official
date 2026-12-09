@@ -65,7 +65,7 @@ export const ALBUM = {
   year: "2026",
   format: "Digital album · CD",
   imprint: "De Eze Ewenwata Music",
-  cover: "/images/albums/nmor-na-kesu-cover.jpg",
+  cover: "/images/albums/nmor-na-kesu-cover.webp",
   coverWebp: "/images/albums/nmor-na-kesu-cover.webp",
   disc: "/images/albums/nmor-na-kesu-disc.webp",
   /** Add track titles here when confirmed — the layout adapts automatically. */
@@ -90,7 +90,7 @@ export const RELEASES: ReleaseItem[] = [
     type: "Album",
     year: "2026",
     status: "upcoming",
-    cover: "/images/albums/nmor-na-kesu-cover.jpg",
+    cover: "/images/albums/nmor-na-kesu-cover.webp",
     href: "/nmor-na-kesu",
     blurb: "New album — 12 December 2026.",
   },
