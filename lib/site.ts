@@ -31,7 +31,7 @@ export const SITE = {
   email: "princeudorjiezenwata@gmail.com",
   phonePrimary: "08024971357",
   phoneSecondary: "08164470777",
-  whatsapp: "2348164470777",
+  whatsapp: "2348024971357",
   locale: "en_NG",
   mapsUrl: "https://maps.app.goo.gl/XpDd6cPJeHY1jADK7",
 } as const;
@@ -226,7 +226,7 @@ export const CONTACT_CHANNELS: SocialLink[] = [
     href: `https://wa.me/${SITE.whatsapp}`,
     icon: "whatsapp",
     kind: "contact",
-    handle: "+234 816 447 0777",
+    handle: "+234 802 497 1357",
   },
   {
     label: "Email",

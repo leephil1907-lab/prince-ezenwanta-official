@@ -208,7 +208,7 @@ const PALETTE: PaletteItem[] = [
     group: "Legal",
     hint: page.summary.slice(0, 54) + "…",
   })),
-  { label: "WhatsApp the band", href: "https://wa.me/2348164470777", group: "Contact", hint: "+234 816 447 0777" },
+  { label: "WhatsApp the band", href: "https://wa.me/2348024971357", group: "Contact", hint: "+234 802 497 1357" },
   { label: "Email the band", href: "mailto:princeudorjiezenwata@gmail.com", group: "Contact", hint: "Bookings and enquiries" },
   { label: "Audiomack", href: "https://audiomack.com/ezenwatadancebandofafrica", group: "Listen", hint: "Official profile" },
   { label: "TikTok", href: "https://www.tiktok.com/@de_ezenwatabandofafrica", group: "Listen", hint: "@de_ezenwatabandofafrica" },
