@@ -115,7 +115,7 @@ export function Emblem({
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
-      srcSet="/images/brand/emblem-mark.webp 1x, /images/brand/emblem.png 2x"
+      srcSet="/images/brand/emblem-mark.webp 1x, /images/brand/emblem-192.png 2x"
       src="/images/brand/emblem-mark.webp"
       alt="Prince Udorji Achuka emblem"
       width={size}
@@ -147,7 +147,12 @@ export function Wordmark({
 }) {
   return (
     <span className={`wordmark wordmark-${orientation}${compact ? " is-compact" : ""}`}>
-      <Emblem size={compact ? 40 : 56} className="wordmark-crest" priority />
+      {/*
+        The rendered box is set in CSS per breakpoint (52px desktop, 46px
+        laptop, 50px phone), so the attribute is only the intrinsic fallback
+        that stops the row reflowing before the stylesheet applies.
+      */}
+      <Emblem size={compact ? 52 : 56} className="wordmark-crest" priority />
       <span className="wordmark-text">
         <b>Prince Udorji Achuka</b>
         <small className="wordmark-sub">{description}</small>

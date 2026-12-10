@@ -38,7 +38,7 @@ export function FilmEmbed({
 
   return (
     <figure className="film">
-      <div className="film-stage" style={{ aspectRatio: `${width} / ${height}` }}>
+      <div className="film-stage" style={{ aspectRatio: "9 / 16" }}>
         <video
           ref={ref}
           className="film-video"

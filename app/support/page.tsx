@@ -199,7 +199,7 @@ export default async function SupportPage() {
               </Link>
             </div>
 
-            <div className="notice" style={{ marginTop: 24 }}>
+            <div className="callout" style={{ marginTop: 24 }}>
               <h3>Transparency</h3>
               <p>
                 Contributions are received by the band and used for recordings, equipment and

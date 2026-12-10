@@ -1423,16 +1423,18 @@
   margin-top: 4px;
 }
 
-.notice {
+/* In-page callout. Deliberately NOT ".notice": that name belongs to the
+   announcement ribbon in the header, and the collision applied this box's
+   margin and padding to it. */
+.callout {
   border: 1px solid var(--line);
   border-left: 3px solid var(--gold);
   border-radius: 0 8px 8px 0;
   background: linear-gradient(90deg, rgba(212, 160, 23, 0.1), transparent 80%);
   padding: 18px 22px;
-  margin-top: 30px;
 }
 
-.notice h3 {
+.callout h3 {
   font-size: 17px;
   margin-bottom: 8px;
   color: var(--gold-bright);
@@ -3118,15 +3120,6 @@
 /* The scroll progress bar lives inside .hdr, so it can no longer be a fixed
    element measured from the viewport top — it would sit under the pinned
    header. One pixel below the header's bottom edge, spanning the full width. */
-.hdr .scroll-progress {
-  position: absolute;
-  top: 100%;
-  left: 0;
-  right: 0;
-  height: 2px;
-  transform-origin: 0 50%;
-  border-radius: 0;
-}
 
 /* The announcement ribbon and the header read as one block: a hairline where
    they meet, no double border. */

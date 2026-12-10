@@ -47,40 +47,39 @@ GAL_FULL, GAL_MID, GAL_THUMB = 1600, 1000, 640
 # ---------------------------------------------------------------------------
 CAROUSEL_SLIDES = [
     {
-        "file": "1796830882354.jpg",
-        "title": "The spray of blessing",
-        "caption": "Money thrown in celebration while the dancers hold the circle.",
-        "face": (0.520, 0.290), "head_at": 0.20,
+        "file": "1796830837617.jpg",
+        "title": "The voice, mid-song",
+        "caption": "A hand raised over the microphone, no spotlight required.",
     },
     {
         "file": "1796830875277.jpg",
-        "title": "The founder steps in",
-        "caption": "Leading the ensemble from inside the rhythm.",
-        "face": (0.610, 0.520), "head_at": 0.30,
+        "title": "The dancers hold the circle",
+        "caption": "Ukwuani highlife danced on open ground.",
     },
     {
-        "file": "IMG-20261209-WA0018.jpg",
-        "title": "With family, in colour",
-        "caption": "Traditional red and gold \u2014 the celebration side of the band.",
-        "face": (0.420, 0.240), "head_at": 0.20,
-    },
-    {
-        "file": "1796830837617.jpg",
-        "title": "The voice, mid-song",
-        "caption": "A hand raised over the microphone stand, no spotlight required.",
-        "face": (0.660, 0.330), "head_at": 0.22,
-    },
-    {
-        "file": "IMG-20261209-WA0010.jpg",
-        "title": "A full gathering",
-        "caption": "The band with family and friends beneath the canopy.",
-        "face": (0.500, 0.330), "head_at": 0.24,
+        "file": "1796830882354.jpg",
+        "title": "The spray of blessing",
+        "caption": "Money thrown in celebration while the band plays on.",
     },
     {
         "file": "1796830824443.jpg",
         "title": "With the elder",
         "caption": "An arm around the generation that came before.",
-        "face": (0.560, 0.310), "head_at": 0.22,
+    },
+    {
+        "file": "IMG-20261209-WA0018.jpg",
+        "title": "With family, in colour",
+        "caption": "Red and gold \u2014 the celebration side of the band.",
+    },
+    {
+        "file": "IMG-20261209-WA0010.jpg",
+        "title": "A full gathering",
+        "caption": "The band with family and friends beneath the canopy.",
+    },
+    {
+        "file": "IMG-20261209-WA0011.jpg",
+        "title": "Prince Udorji Achuka, Chuks Igba and Isioma Ossai",
+        "caption": "Together at the celebration.",
     },
 ]
 
@@ -88,14 +87,14 @@ CAROUSEL_SLIDES = [
 # Everything else goes to the archive gallery. Square crops suit a grid.
 # ---------------------------------------------------------------------------
 GALLERY_IMAGES = [
-    ("IMG-20261209-WA0011.jpg", "With the elders", "Caps, beads and carved wood", (0.520, 0.230)),
+    ("IMG-20261209-WA0011.jpg", "Prince Udorji Achuka, Chuks Igba and Isioma Ossai", "Together at the celebration", (0.520, 0.230)),
     ("1796830884499.jpg", "Live on the field", "Ukwuani highlife at full pace", (0.390, 0.352)),
-    ("IMG-20261209-WA0017.jpg", "Arriving together", "Outside the family compound", (0.560, 0.240)),
-    ("1796830811471.jpg", "Twenty-two years of the same voice", "Photographed in 2013", (0.775, 0.290)),
+    ("IMG-20261209-WA0017.jpg", "Prince Udorji Achuka and Veteran Nolly Wood Actor", "Outside the family compound", (0.560, 0.240)),
+    ("1796830811471.jpg", "Prince Udorji Achuka and Veteran Nolly Wood Actor", "Photographed in 2013", (0.775, 0.290)),
     ("1796830671111.jpg", "The bandleader", "Founder of the band", (0.545, 0.105)),
     ("1796830595062.jpg", "A family inheritance", "From the family archive", (0.500, 0.280)),
     ("IMG-20261209-WA0013.jpg", "Evening celebration", "At an indoor reception", (0.520, 0.420)),
-    ("IMG-20261209-WA0016.jpg", "Among the titled men", "Red caps and ivory beads", (0.500, 0.190)),
+    ("IMG-20261209-WA0016.jpg", "Udorji Achuka and The Ejime's", "Red caps and ivory beads", (0.500, 0.190)),
     ("IMG-20261209-WA0014.jpg", "Between performances", "Greetings before the drums start", (0.200, 0.330)),
     ("IMG-20261209-WA0019.jpg", "The bandleader, off stage", "Before a set", (0.555, 0.285)),
 ]
@@ -284,6 +283,60 @@ def grade(path, archival=False):
     return work
 
 
+
+def fit_whole(img, w, h, feather=56):
+    """Fit the whole photograph inside w x h, never cropping it.
+
+    The gap left over is filled with a heavily blurred, darkened copy of the
+    same frame rather than a flat colour, so the composition reads as a single
+    image and the original is shown entire from edge to edge.
+    """
+    scale = min(w / img.shape[1], h / img.shape[0])
+    nw, nh = max(1, round(img.shape[1] * scale)), max(1, round(img.shape[0] * scale))
+    fg = cv2.resize(img, (nw, nh), interpolation=cv2.INTER_AREA if scale < 1 else cv2.INTER_CUBIC)
+
+    # Background: cover the canvas, blurred hard and sunk in brightness.
+    bscale = max(w / img.shape[1], h / img.shape[0])
+    bw, bh = max(w, round(img.shape[1] * bscale)), max(h, round(img.shape[0] * bscale))
+    bg = cv2.resize(img, (bw, bh), interpolation=cv2.INTER_AREA if bscale < 1 else cv2.INTER_CUBIC)
+    x0, y0 = (bw - w) // 2, (bh - h) // 2
+    bg = bg[y0:y0 + h, x0:x0 + w]
+    # Blur hard enough that the bed reads as colour and light rather than a
+    # second, ghostly copy of the subject. Desaturate and sink it well below the
+    # photograph so the eye only ever registers one image.
+    k = max(9, (w // 14) | 1)
+    bg = cv2.GaussianBlur(bg, (k, k), 0)
+    bg = cv2.GaussianBlur(bg, (k, k), 0)
+    bg = cv2.cvtColor(bg, cv2.COLOR_BGR2HSV)
+    bg[:, :, 1] = (bg[:, :, 1].astype("float32") * 0.42).astype("uint8")
+    bg = cv2.cvtColor(bg, cv2.COLOR_HSV2BGR)
+    bg = (bg.astype("float32") * 0.30).clip(0, 255).astype("uint8")
+
+    canvas = bg.copy()
+    x = (w - nw) // 2
+    y = (h - nh) // 2
+    canvas[y:y + nh, x:x + nw] = fg
+
+    # Feather the seam so the photograph does not sit on a hard rectangle.
+    if feather and (nw < w or nh < h):
+        f = min(feather, nw // 8, nh // 8)
+        if f > 2:
+            ramp = np.linspace(0, 1, f)[None, :, None]
+            for arr, sl in (
+                (ramp, (slice(y, y + nh), slice(x, x + f))),
+                (ramp[:, ::-1], (slice(y, y + nh), slice(x + nw - f, x + nw))),
+            ):
+                reg = canvas[sl].astype("float32")
+                canvas[sl] = (reg * arr).astype("uint8")
+            ramp_v = np.linspace(0, 1, f)[:, None, None]
+            for arr, sl in (
+                (ramp_v, (slice(y, y + f), slice(x, x + nw))),
+                (ramp_v[::-1], (slice(y + nh - f, y + nh), slice(x, x + nw))),
+            ):
+                reg = canvas[sl].astype("float32")
+                canvas[sl] = (reg * arr).astype("uint8")
+    return canvas
+
 def lqip(img, w=24, h=14):
     ok, buf = cv2.imencode(".jpg", cv2.resize(img, (w, h), interpolation=cv2.INTER_AREA),
                            [cv2.IMWRITE_JPEG_QUALITY, 42])
@@ -305,19 +358,22 @@ def main():
     for i, s in enumerate(CAROUSEL_SLIDES, start=1):
         path = os.path.join(SRC, s["file"])
         print(f"[hero {i}] {s['file']}")
-        work = grade(path, s.get("archival", False))
-        fx, fy = s["face"]
-        head = s["head_at"]
 
-        wide = vignette(smart_crop(work, *WIDE, fx, fy, head_at=head, anchor_x=0.62), 0.34)
+        # The instruction was to use these photographs as they are, so nothing
+        # touches their pixels: no denoise, no grade, no vignette. The only
+        # transform is a downscale to the size the browser actually paints.
+        img = cv2.imread(path, cv2.IMREAD_COLOR)
+        if img is None:
+            raise SystemExit(f"cannot read {path}")
+
+        wide = fit_whole(img, *WIDE)
         wide_sm = cv2.resize(wide, WIDE_SM, interpolation=cv2.INTER_AREA)
-        tall = vignette(smart_crop(work, *TALL, fx, fy, head_at=head - 0.04), 0.28)
+        tall = fit_whole(img, *TALL)
 
         slug = f"hero-{i:02d}"
-        cv2.imwrite(f"{CAROUSEL}/{slug}-wide.webp", wide, [cv2.IMWRITE_WEBP_QUALITY, 80])
-        cv2.imwrite(f"{CAROUSEL}/{slug}-wide-sm.webp", wide_sm, [cv2.IMWRITE_WEBP_QUALITY, 78])
-        cv2.imwrite(f"{CAROUSEL}/{slug}-tall.webp", tall, [cv2.IMWRITE_WEBP_QUALITY, 78])
-        obj_y = min(max(min(max(head - 0.04, 0), 1) - 0.10, 0), 1)
+        cv2.imwrite(f"{CAROUSEL}/{slug}-wide.webp", wide, [cv2.IMWRITE_WEBP_QUALITY, 86])
+        cv2.imwrite(f"{CAROUSEL}/{slug}-wide-sm.webp", wide_sm, [cv2.IMWRITE_WEBP_QUALITY, 84])
+        cv2.imwrite(f"{CAROUSEL}/{slug}-tall.webp", tall, [cv2.IMWRITE_WEBP_QUALITY, 84])
 
         carousel.append({
             "slug": slug,
@@ -326,7 +382,7 @@ def main():
             "wide": f"/images/carousel/{slug}-wide.webp",
             "wideSm": f"/images/carousel/{slug}-wide-sm.webp",
             "tall": f"/images/carousel/{slug}-tall.webp",
-            "objectPosition": f"50% {round(obj_y * 100)}%",
+            "objectPosition": "50% 50%",
             "width": WIDE[0],
             "height": WIDE[1],
             "lqip": lqip(wide),

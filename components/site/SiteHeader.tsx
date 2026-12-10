@@ -1,5 +1,6 @@
 "use client";
 
+import { AnnouncementBar } from "./AnnouncementBar";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
@@ -78,6 +79,7 @@ export function SiteHeader() {
 
   return (
     <div className="chrome">
+      <AnnouncementBar />
       <header className="hdr" data-scrolled={scrolled} data-open={open}>
         <div className="hdr-inner">
           <Link href="/" className="hdr-brand" aria-label="De Eze Ewenwata — home">

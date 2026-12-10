@@ -81,18 +81,6 @@ a:hover .wordmark-crest {
   font-size: 9px;
 }
 
-/* ---------- scroll progress --------------------------------------------- */
-.scroll-progress {
-  position: fixed;
-  inset: auto 0 auto 0;
-  top: var(--chrome-h, 0px);
-  height: 2px;
-  transform-origin: 0 50%;
-  background: linear-gradient(90deg, var(--gold-deep), var(--gold-bright));
-  z-index: 120;
-  pointer-events: none;
-}
-
 /* ---------- preloader ---------------------------------------------------- */
 .preloader {
   position: fixed;
@@ -204,18 +192,29 @@ a:hover .wordmark-crest {
 }
 
 /* the header lockup never wraps — it shortens instead */
+/* The lockup is the identity of the site; at 40px with a 12.5px name and a 7px
+   descriptor it read as a grey smudge that needed zooming to recognise. The
+   mark carries the portrait, so it needs enough pixels to be legible on its
+   own, and the descriptor has a floor of about 9px before it turns to mush. */
+.hdr .wordmark {
+  gap: 13px;
+}
+
+.hdr .wordmark-crest {
+  width: 52px;
+  height: 52px;
+}
+
 .hdr .wordmark b {
-  font-size: 12.5px;
-  letter-spacing: 0.09em;
+  font-size: 15px;
+  letter-spacing: 0.085em;
+  line-height: 1.05;
 }
 
 .hdr .wordmark small {
-  font-size: 7px;
-  letter-spacing: 0.18em;
-}
-
-.hdr .wordmark {
-  gap: 10px;
+  font-size: 8.5px;
+  letter-spacing: 0.15em;
+  line-height: 1.1;
 }
 
 .hdr-nav {
@@ -974,8 +973,22 @@ a:hover .wordmark-crest {
     font-size: 9.5px;
     letter-spacing: 0.08em;
   }
+  /* Previously hidden here, which is the state most laptops render: the name
+     alone, no descriptor. Tighten the tracking and shorten the gap instead of
+     dropping the line. */
   .hdr .wordmark small {
-    display: none;
+    font-size: 7.5px;
+    letter-spacing: 0.1em;
+  }
+  .hdr .wordmark-crest {
+    width: 46px;
+    height: 46px;
+  }
+  .hdr .wordmark b {
+    font-size: 13.5px;
+  }
+  .hdr .wordmark {
+    gap: 11px;
   }
   .ftr-main {
     grid-template-columns: 1fr 1fr;
@@ -988,7 +1001,22 @@ a:hover .wordmark-crest {
 
 @media (max-width: 900px) {
   :root {
-    --header-h: 72px;
+    --header-h: 76px;
+  }
+
+  /* Phones get the mark at its own size and a two-line name, because there is
+     no navigation competing for the row — only the menu button. */
+  .hdr .wordmark-crest {
+    width: 50px;
+    height: 50px;
+  }
+  .hdr .wordmark b {
+    font-size: 14.5px;
+    letter-spacing: 0.06em;
+  }
+  .hdr .wordmark small {
+    font-size: 8px;
+    letter-spacing: 0.08em;
   }
 
   .hdr-nav,
@@ -1095,16 +1123,6 @@ a:hover .wordmark-crest {
   color: #e9dfcc;
   font-size: 11.5px;
   letter-spacing: 0.04em;
-}
-
-.notice::after {
-  /* a hairline of moving gold along the bottom edge */
-  content: "";
-  position: absolute;
-  inset: auto 0 0 0;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--gold-bright), transparent);
-  opacity: 0.55;
 }
 
 .notice-inner {
@@ -1359,4 +1377,244 @@ a:hover .wordmark-crest {
   .notice-track { animation: none; }
   .notice-dot { animation: none; }
   .notice-viewport { mask-image: none; -webkit-mask-image: none; }
+}
+
+/* ---------- very small phones (320–430px) -------------------------------
+   At 320px the row has roughly 220px for the lockup once the gutter and the
+   menu button are accounted for. The descriptor is 39 characters, so it must
+   be allowed to wrap onto a second line instead of pushing the row wider than
+   the viewport — that overflow is what produced the horizontal scroll bar. */
+@media (max-width: 360px) {
+  .hdr-inner {
+    padding-inline: max(4.5%, env(safe-area-inset-left));
+    gap: 10px;
+  }
+
+  .hdr-brand {
+    white-space: normal;
+    min-width: 0;
+  }
+
+  .hdr .wordmark {
+    gap: 9px;
+    align-items: center;
+  }
+
+  .hdr .wordmark-crest {
+    width: 44px;
+    height: 44px;
+  }
+
+  .hdr .wordmark-text {
+    min-width: 0;
+  }
+
+  .hdr .wordmark b {
+    font-size: 11.5px;
+    letter-spacing: 0.04em;
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+
+  /* 6.5px sets nothing legible on a phone. The descriptor is allowed to run
+     onto two lines at 7.5px instead of being shrunk until it disappears — it
+     is the line the artwork puts under the name, so it has to stay readable. */
+  .hdr .wordmark small {
+    font-size: 7.5px;
+    letter-spacing: 0.02em;
+    line-height: 1.25;
+    white-space: normal;
+    overflow-wrap: break-word;
+  }
+}
+
+/* ---------- ribbon containment -------------------------------------------
+   The ribbon used to size itself from its contents and could push the document
+   wider than the viewport, which produced a horizontal scroll bar and a wobble
+   on phones. It is a single fixed-height row: nothing inside may widen it. */
+.notice {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.notice-inner {
+  min-height: 40px;
+  max-height: 40px;
+  height: 40px;
+  flex-wrap: nowrap;
+  overflow: hidden;
+}
+
+.notice-viewport,
+.notice-track {
+  flex-wrap: nowrap;
+  min-width: 0;
+}
+
+/* The animated row scrolls, so its items must keep their natural width. */
+.notice-copy {
+  white-space: nowrap;
+}
+
+.notice-item {
+  flex: none;
+}
+
+/* Reduced-motion users get the messages as a swipeable row rather than a
+   clipped one: squeezing three links into a single fixed height truncated them
+   to "Follow — Li". */
+.notice-static {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.notice-static::-webkit-scrollbar {
+  display: none;
+}
+
+.notice-static li {
+  flex: none;
+  white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  .notice-inner {
+    min-height: 36px;
+    height: 36px;
+    max-height: 36px;
+    gap: 10px;
+  }
+  .notice-tag {
+    display: none;
+  }
+}
+
+/* Nothing may widen the document. */
+html,
+body {
+  overflow-x: clip;
+}
+
+/* The ribbon keeps a guaranteed lane for the Details/Close controls so the
+   scrolling message can never run underneath them. */
+.notice-actions {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 4px;
+}
+
+.notice-more {
+  white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  /* "Details" is redundant on a phone: the message itself is the link and the
+     panel is one tap away from the album section. Keep only the dismiss. */
+  .notice-more {
+    display: none;
+  }
+  .notice-actions {
+    gap: 0;
+  }
+  .notice-dismiss {
+    width: 26px;
+    height: 26px;
+  }
+  .notice-static {
+    font-size: 11px;
+    gap: 8px;
+  }
+  .notice-static a {
+    gap: 5px;
+  }
+}
+
+/* ---------- header fits its row -----------------------------------------
+   The lockup is now 315px wide instead of 248px, which pushed the total
+   min-content width past the viewport and clipped the right-hand button at
+   laptop widths. The lockup keeps its size — the secondary chrome gives way
+   instead, in the order it matters least. */
+
+.hdr-inner {
+  min-width: 0;
+}
+
+.hdr-brand {
+  min-width: 0;
+}
+
+/* The nav must never be squeezed below its own content — that is what made
+   "CONTACT" and "FANS CLUB" print on top of each other. */
+.hdr-nav {
+  flex: 0 0 auto;
+}
+
+/* Social icons are already duplicated in the footer and the mobile sheet. */
+@media (max-width: 1500px) {
+  .hdr-socials {
+    display: none;
+  }
+  .hdr-inner {
+    padding-inline: max(4%, env(safe-area-inset-left));
+  }
+  .hdr .wordmark-crest {
+    width: 48px;
+    height: 48px;
+  }
+  .hdr .wordmark b {
+    font-size: 14px;
+  }
+  .hdr-nav {
+    gap: 10px;
+  }
+  .hdr-link {
+    font-size: 9.5px;
+    letter-spacing: 0.07em;
+  }
+}
+
+@media (max-width: 1360px) {
+  .hdr-nav {
+    gap: 8px;
+  }
+  .hdr-link {
+    font-size: 9px;
+    letter-spacing: 0.06em;
+  }
+  .hdr-inner {
+    gap: 14px;
+  }
+  .hdr-actions {
+    gap: 10px;
+  }
+}
+
+@media (max-width: 1180px) {
+  /* The utility pair (search + theme) moves into the sheet. */
+  .hdr-utility {
+    display: none;
+  }
+  .hdr-cta {
+    padding-inline: 16px;
+    font-size: 9.5px;
+  }
+}
+
+@media (max-width: 1040px) {
+  .hdr-nav {
+    gap: 7px;
+  }
+  .hdr-link {
+    font-size: 8.5px;
+    letter-spacing: 0.05em;
+  }
 }

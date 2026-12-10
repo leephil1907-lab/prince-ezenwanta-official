@@ -260,32 +260,6 @@ function Counter({ target, duration, active }: { target: number; duration: numbe
 }
 
 /* -------------------------------------------------------------------------- */
-/*  Letterbox — thin cinematic bars that retract once the page is ready.      */
-/* -------------------------------------------------------------------------- */
-
-export function Letterbox() {
-  const reduce = useReducedMotion();
-  if (reduce) return null;
-
-  return (
-    <div className="letterbox" aria-hidden="true">
-      <motion.span
-        initial={{ scaleX: 1 }}
-        animate={{ scaleX: 0 }}
-        transition={{ duration: 1.2, ease: [0.19, 1, 0.22, 1], delay: 0.15 }}
-        style={{ transformOrigin: "left" }}
-      />
-      <motion.span
-        initial={{ scaleX: 1 }}
-        animate={{ scaleX: 0 }}
-        transition={{ duration: 1.2, ease: [0.19, 1, 0.22, 1], delay: 0.15 }}
-        style={{ transformOrigin: "right" }}
-      />
-    </div>
-  );
-}
-
-/* -------------------------------------------------------------------------- */
 /*  Rule — a hairline that draws itself across the page.                      */
 /* -------------------------------------------------------------------------- */
 

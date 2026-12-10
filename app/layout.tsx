@@ -5,11 +5,8 @@ import "./cinema.css";
 import { SITE } from "@/lib/site";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
-import { ScrollProgress } from "@/components/site/ScrollProgress";
-import { AnnouncementBar } from "@/components/site/AnnouncementBar";
 import { PageTransition } from "@/components/motion/PageTransition";
 import { Preloader } from "@/components/site/Preloader";
-import { Letterbox } from "@/components/motion/Cinematic";
 import { CommandPalette, CursorRing, type PaletteItem } from "@/components/motion/Interactive";
 import { LEGAL_PAGES } from "@/lib/legal";
 import { TRACKS } from "@/lib/site";
@@ -227,11 +224,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           Skip to content
         </a>
         <Preloader />
-        <Letterbox />
         <CursorRing />
         <CommandPalette items={PALETTE} />
-        <AnnouncementBar />
-        <ScrollProgress />
         <SiteHeader />
         <PageTransition>
           <main id="main">{children}</main>

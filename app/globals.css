@@ -43,11 +43,19 @@
   --radius: 10px;
   --radius-sm: 8px;
   --radius-lg: 16px;
-  --header-h: 76px;
-  /* The announcement ribbon publishes its own height; every piece of chrome
-     that hangs off the header reads this so nothing is ever hidden under it. */
+  --header-h: 84px;
+  /* The ribbon used to be a sibling of the header that measured itself with a
+     ResizeObserver and wrote --notice-h back to :root. It now lives inside the
+     sticky shell, which the browser measures for us — no observer, no fixed
+     offset, and therefore no gap when the observer and first paint disagreed. */
+  /* The announcement ribbon and the header are a single sticky stack, so the
+     browser measures both for us and there is nothing to add up by hand. The
+     variables below are the fallbacks used before first paint and the fixed
+     value for browsers without container support, and they must be literals —
+     defining --chrome-h in terms of itself silently resolved to nothing, which
+     is why some top offsets were collapsing. */
   --notice-h: 0px;
-  --chrome-h: calc(var(--header-h) + var(--notice-h));
+  --chrome-h: 84px;
 
   /* ---- type scale & rhythm ----------------------------------------------- */
   --type-tracking-display: -0.03em;
