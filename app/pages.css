@@ -3552,3 +3552,63 @@
     height: 56px;
   }
 }
+
+/* ---------- announcement slides ------------------------------------------
+   The album and Audiomack cards are drawn artwork, not photographs: they are
+   letterboxed whole rather than cropped, and sit on their own colour so the
+   gaps read as part of the design instead of a missing image. */
+.hero-carousel-img[style*="contain"] {
+  background:
+    radial-gradient(ellipse at 50% 42%, rgba(24, 36, 66, 0.9), rgba(8, 7, 6, 0.98) 72%),
+    var(--ink, #0b0a09);
+}
+
+/* The caption block is the slide's own wording; keep it legible over the
+   announcement artwork too. */
+.hero-slide-caption b {
+  text-transform: none;
+}
+
+/* ---------- announcement slides ------------------------------------------
+   The album and Audiomack cards already carry their own headline and contact
+   details. Printing the site's name and tagline over them made the two collide,
+   so on these slides the overlay retires: the artwork is the message, and only
+   the two buttons remain. The photograph slides are untouched. */
+.hero-carousel[data-slide-kind="poster"] .hero-carousel-grade {
+  background: linear-gradient(180deg, rgba(8, 7, 6, 0.55) 0%, rgba(8, 7, 6, 0.1) 30%, rgba(8, 7, 6, 0.1) 62%, rgba(8, 7, 6, 0.86) 100%);
+}
+
+.hero-carousel[data-slide-kind="poster"] .hero-kicker,
+.hero-carousel[data-slide-kind="poster"] .hero-name,
+.hero-carousel[data-slide-kind="poster"] .hero-role,
+.hero-carousel[data-slide-kind="poster"] .hero-slide-caption {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hero-carousel[data-slide-kind="poster"] .hero-carousel-body {
+  padding-block: calc(var(--chrome-h) + 24px) clamp(40px, 5vw, 64px);
+  min-height: 100%;
+  display: flex;
+  align-items: flex-end;
+}
+
+.hero-carousel[data-slide-kind="poster"] .hero-carousel-actions {
+  margin-top: 0;
+}
+
+/* The announcement artwork is composed to be seen whole, so it is inset below
+   the sticky chrome rather than bled under it. */
+.hero-carousel[data-slide-kind="poster"] .hero-carousel-frame {
+  top: var(--chrome-h);
+  bottom: 0;
+}
+
+.hero-carousel[data-slide-kind="poster"] .hero-carousel-body {
+  padding-block: 0 clamp(28px, 4vw, 48px);
+  align-items: flex-end;
+}
+
+.hero-carousel[data-slide-kind="poster"] .hero-carousel-actions {
+  align-self: flex-end;
+}

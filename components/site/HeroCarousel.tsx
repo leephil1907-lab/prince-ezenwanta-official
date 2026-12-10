@@ -98,6 +98,7 @@ export function HeroCarousel() {
     <div
       ref={wrapRef}
       className={`hero-carousel${ready ? " is-ready" : ""}`}
+      data-slide-kind={active.poster ? "poster" : "photo"}
       role="region"
       aria-roledescription="carousel"
       aria-label="Prince Udorji Achuka — live photography"
@@ -137,14 +138,18 @@ export function HeroCarousel() {
               <motion.div
                 className="hero-carousel-zoom"
                 animate={
-                  isActive && !reduce && inView
-                    ? { scale: [1.02, 1.12], x: ["0%", "-1.2%"] }
-                    : { scale: 1.02, x: "0%" }
+                  slide.poster
+                    ? { scale: 1, x: "0%" }
+                    : isActive && !reduce && inView
+                      ? { scale: [1.02, 1.12], x: ["0%", "-1.2%"] }
+                      : { scale: 1.02, x: "0%" }
                 }
                 transition={
-                  isActive && !reduce && inView
-                    ? { duration: 11, ease: "linear", repeat: 0 }
-                    : { duration: 0.6 }
+                  slide.poster
+                    ? { duration: 0 }
+                    : isActive && !reduce && inView
+                      ? { duration: 11, ease: "linear", repeat: 0 }
+                      : { duration: 0.6 }
                 }
               >
                 <picture>
@@ -159,7 +164,10 @@ export function HeroCarousel() {
                     decoding={i === 0 ? "sync" : "async"}
                     fetchPriority={i === 0 ? "high" : "low"}
                     className="hero-carousel-img"
-                    style={{ objectPosition: slide.objectPosition }}
+                    style={{
+                      objectPosition: slide.objectPosition,
+                      objectFit: slide.poster ? "contain" : "cover",
+                    }}
                   />
                 </picture>
               </motion.div>
@@ -174,35 +182,56 @@ export function HeroCarousel() {
       {/* ------------------------------------------------------------- copy */}
       <motion.div className="hero-carousel-body" style={{ opacity: fade, y: drift }}>
         <div className="shell">
-          <p className="hero-kicker">
-            <span className="hero-kicker-dot" aria-hidden="true" />
-            The official website
-          </p>
+          {/* An announcement card carries its own headline and contact details,
+              so the site name, role line and photo caption retire for it. */}
+          {!active.poster && (
+            <>
+            <p className="hero-kicker">
+              <span className="hero-kicker-dot" aria-hidden="true" />
+              The official website
+            </p>
 
-          <h1 className="hero-name">
-            <span className="hero-name-first">Prince Udorji</span>
-            <span className="hero-name-last">Achuka</span>
-          </h1>
+            <h1 className="hero-name">
+              <span className="hero-name-first">Prince Udorji</span>
+              <span className="hero-name-last">Achuka</span>
+            </h1>
 
-          <p className="hero-role">
-            The Legendary Voice Behind <em>De Ezenwata Dance Band of Africa</em>
-          </p>
+            <p className="hero-role">
+              The Legendary Voice Behind <em>De Ezenwata Dance Band of Africa</em>
+            </p>
 
-          <motion.div
-            key={active.slug}
-            className="hero-slide-caption"
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <b>{active.title}</b>
-            <span>{active.caption}</span>
-          </motion.div>
+            <motion.div
+              key={active.slug}
+              className="hero-slide-caption"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <b>{active.title}</b>
+              <span>{active.caption}</span>
+            </motion.div>
 
+            </>
+          )}
+
+          {/* On an announcement slide the primary action follows the slide
+              rather than always pointing at the album page. */}
           <div className="hero-carousel-actions">
-            <a className="btn btn-solid" href="/nmor-na-kesu">
-              Explore the album
-            </a>
+            {active.href ? (
+              <a
+                className="btn btn-solid"
+                href={active.href}
+                {...(active.href.startsWith("http")
+                  ? { target: "_blank", rel: "noopener noreferrer" }
+                  : {})}
+              >
+                {active.slug === "hero-audiomack" ? "Open the profile" : "Explore the album"}
+              </a>
+            ) : (
+              <a className="btn btn-solid" href="/nmor-na-kesu">
+                Explore the album
+              </a>
+            )}
             <a className="btn" href="/contact">
               Book the band
             </a>
@@ -217,7 +246,7 @@ export function HeroCarousel() {
             type="button"
             className="hero-carousel-arrow is-prev"
             onClick={() => go(-1)}
-            aria-label="Previous photo"
+            aria-label="Previous slide"
           >
             <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
               <path d="M15 5 8 12l7 7" strokeLinecap="round" strokeLinejoin="round" />
@@ -227,14 +256,14 @@ export function HeroCarousel() {
             type="button"
             className="hero-carousel-arrow is-next"
             onClick={() => go(1)}
-            aria-label="Next photo"
+            aria-label="Next slide"
           >
             <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
               <path d="M9 5l7 7-7 7" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </button>
 
-          <div className="hero-carousel-dots" role="tablist" aria-label="Choose a photo">
+          <div className="hero-carousel-dots" role="tablist" aria-label="Choose a slide">
             {HERO_SLIDES.map((s, i) => (
               <button
                 key={s.slug}
@@ -254,7 +283,7 @@ export function HeroCarousel() {
       )}
 
       <p className="sr-only" aria-live="polite">
-        {`Photo ${index + 1} of ${count}: ${active.title}`}
+        {`Slide ${index + 1} of ${count}: ${active.title}`}
       </p>
     </div>
   );
