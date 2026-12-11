@@ -126,6 +126,20 @@ function esc(s: string) {
     .replace(/"/g, "&quot;");
 }
 
+/**
+ * Strip anything that can terminate a header line or break out of a quoted
+ * display name. A visitor controls the name they type, and it is interpolated
+ * into replyTo — so `"` and CR/LF are removed rather than trusted.
+ */
+function headerSafe(value: string, max = 120) {
+  return value
+    .replace(/[\r\n\t]/g, " ")
+    .replace(/["\\<>]/g, "")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, max);
+}
+
 /** The notification that goes to the band's inbox. */
 function notification(e: EnquiryEmail) {
   const rows: [string, string | null | undefined][] = [
@@ -160,7 +174,7 @@ function notification(e: EnquiryEmail) {
   const label = KIND_LABEL[e.kind] ?? "Website enquiry";
 
   return {
-    subject: `${label} — ${e.name}${e.reference ? ` (#${e.reference})` : ""}`,
+    subject: `${label} — ${headerSafe(e.name)}${e.reference ? ` (#${headerSafe(e.reference, 40)})` : ""}`,
     html: `<!doctype html><html><body style="margin:0;padding:0;background:#efece4">
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#efece4;padding:28px 0">
         <tr><td align="center">
@@ -246,7 +260,9 @@ export async function sendEnquiryEmails(e: EnquiryEmail): Promise<{
     await tx.sendMail({
       from: `"${cfg.fromName}" <${cfg.from}>`,
       to: cfg.to,
-      replyTo: `"${e.name}" <${e.email}>`,
+      // Both parts are visitor-supplied, so neither may contain characters
+      // that can close the display name or start a new header.
+      replyTo: `"${headerSafe(e.name)}" <${headerSafe(e.email, 180)}>`,
       subject: mail.subject,
       text: mail.text,
       html: mail.html,

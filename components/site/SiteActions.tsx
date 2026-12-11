@@ -24,9 +24,7 @@ export function SiteActions() {
     <div className="site-actions">
       <a
         className="site-action site-action-wa"
-        href={`https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(
-          `Hello ${SITE.artist}, I found your website and would like to get in touch.`,
-        )}`}
+        href={`https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(SITE.whatsappEnquiry)}`}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat on WhatsApp"

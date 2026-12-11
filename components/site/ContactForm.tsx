@@ -34,8 +34,15 @@ export function ContactForm() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),
       });
-      const json = (await res.json()) as { ok?: boolean; error?: string };
-      if (!res.ok || !json.ok) throw new Error(json.error ?? "Request failed");
+      // A proxy error, a 502 or a rate-limit page is HTML, not JSON. Parsing it
+      // blindly threw "Unexpected token '<'" straight at the visitor, which
+      // reads like a broken website rather than a failed send.
+      const json = (await res.json().catch(() => null)) as
+        | { ok?: boolean; error?: string }
+        | null;
+      if (!res.ok || !json?.ok) {
+        throw new Error(json?.error ?? "The message could not be sent just now.");
+      }
       setStatus({
         state: "ok",
         message: "Your enquiry has been saved. For urgent confirmation, contact the band directly on WhatsApp.",

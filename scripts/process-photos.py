@@ -62,9 +62,10 @@ CAROUSEL_SLIDES = [
         "caption": "Money thrown in celebration while the band plays on.",
     },
     {
+        # The older man here is the artist's biological father, Chief Achuka Isaiah.
         "file": "1796830824443.jpg",
-        "title": "With the elder",
-        "caption": "An arm around the generation that came before.",
+        "title": "Father and son connection",
+        "caption": "With his father, Chief Achuka Isaiah.",
     },
     {
         "file": "IMG-20261209-WA0018.jpg",

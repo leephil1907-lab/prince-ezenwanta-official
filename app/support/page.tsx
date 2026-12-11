@@ -142,6 +142,24 @@ export default async function SupportPage() {
               </div>
             )}
 
+            {/*
+              This page is the one place a visitor is asked to send money, so it
+              carries the warning itself rather than relying on them having read
+              it elsewhere. The number is the only WhatsApp the band uses, and it
+              is stated as such — a common fraud is a copy of a site like this
+              with a different number swapped in.
+            */}
+            <div className="callout" style={{ marginTop: 20 }}>
+              <h3>Before you send anything</h3>
+              <p>
+                Support is only ever arranged through the number on this page,{" "}
+                <strong>+234 802 497 1357</strong>. The band will never message you first asking
+                for a payment, and will never ask for a gift card, crypto or a transfer to a
+                different name. If the account name does not match De Eze Ewenwata Dance Band of
+                Africa or Prince Udorji Achuka, stop and message the band directly to confirm.
+              </p>
+            </div>
+
             <div className="amounts" style={{ marginTop: 16 }}>
               {AMOUNTS.map((a) => (
                 <span className="amount" key={a}>

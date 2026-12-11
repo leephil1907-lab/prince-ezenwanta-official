@@ -32,6 +32,13 @@ export const SITE = {
   phonePrimary: "08024971357",
   phoneSecondary: "08164470777",
   whatsapp: "2348024971357",
+  /**
+   * The message that arrives when a visitor taps WhatsApp. It is a booking
+   * enquiry rather than a bare hello, so the first reply already has something
+   * to work with: event, date and place, with the blanks left for them to fill.
+   */
+  whatsappEnquiry:
+    "Hello Prince Udorji Achuka, I'm reaching out from your website to enquire about booking De Eze Ewenwata Dance Band of Africa. Event: ___  Date: ___  Venue / town: ___  Could you let me know your availability and fee?",
   locale: "en_NG",
   mapsUrl: "https://maps.app.goo.gl/XpDd6cPJeHY1jADK7",
 } as const;
