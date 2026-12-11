@@ -2,11 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import "./pages.css";
-import { ALBUM, FANS_CLUB, FILM, RELEASES, SERVICES, SITE, STATS, STREAMING, SUPPORT } from "@/lib/site";
+import { ALBUM, FANS_CLUB, FILM, HERITAGE, RELEASES, SERVICES, SITE, STATS, STREAMING, SUPPORT } from "@/lib/site";
 import { getCatalogue } from "@/lib/audiomack";
-import { ALBUM_RELEASE } from "@/lib/catalogue";
-import { TrackPlayer } from "@/components/site/TrackPlayer";
-import { SpotifyCard } from "@/components/site/SpotifyCard";
 import { CulturalIcon, SERVICE_ICONS, type CulturalKey } from "@/components/site/CulturalIcon";
 import { Beam, CinemaWipe, Rule } from "@/components/motion/Cinematic";
 import { HoverWords, Magnetic, TiltCard } from "@/components/motion/Interactive";
@@ -38,38 +35,6 @@ export const metadata: Metadata = {
 export const revalidate = 1800;
 
 /** The symbols the band's story is told through. */
-const HERITAGE: { mark: CulturalKey; title: string; body: string }[] = [
-  {
-    mark: "talking-drum",
-    title: "The talking drum",
-    body: "The hourglass drum that speaks in tones — the band's heartbeat and its oldest voice.",
-  },
-  {
-    mark: "gong",
-    title: "Ogene and gong",
-    body: "Forged iron that calls a gathering, marks a title-taking and opens the dance floor.",
-  },
-  {
-    mark: "kola",
-    title: "Kola nut",
-    body: "Presented before any serious word is spoken: welcome, respect, and the bond of a community.",
-  },
-  {
-    mark: "feather",
-    title: "Eagle feather",
-    body: "Worn in the red cap of a titled man — honour earned in the community, not claimed.",
-  },
-  {
-    mark: "calabash",
-    title: "Calabash and palm wine",
-    body: "The vessel of offering and celebration, shared in order of age and title.",
-  },
-  {
-    mark: "ancilla",
-    title: "Ancilla mark",
-    body: "The carved shell on the band's crest, carrying the memory of those who came before.",
-  },
-];
 
 export default async function HomePage() {
   const tracks = await getCatalogue();
@@ -203,7 +168,7 @@ export default async function HomePage() {
             </p>
           </Reveal>
           <div className="mark-grid heritage-grid">
-            {HERITAGE.map((item, i) => (
+            {HERITAGE.slice(0, 3).map((item, i) => (
               <Reveal key={item.title} delay={i * 0.05}>
                 <TiltCard className="mark-card" max={6}>
                   <span className="mark-frame">
@@ -215,6 +180,14 @@ export default async function HomePage() {
               </Reveal>
             ))}
           </div>
+          <Reveal>
+            <div className="fans-join" style={{ marginTop: 22 }}>
+              <Link href="/band" className="btn btn-ghost link-arrow">
+                <span>The band and its traditions</span>
+                <CulturalIcon name="arrow-up-right" size={15} strokeWidth={1.6} />
+              </Link>
+            </div>
+          </Reveal>
         </div>
       </section>
 
@@ -227,8 +200,9 @@ export default async function HomePage() {
               The band, for your occasion.
             </h2>
           </Reveal>
+          {/* Two of six, as a sample. The whole programme sits on /band. */}
           <StaggerGroup className="svc-grid">
-            {SERVICES.map((s, i) => (
+            {SERVICES.slice(0, 2).map((s, i) => (
               <StaggerItem key={s.title}>
                 <TiltCard className="card svc svc-card" max={5}>
                   <span className="svc-num mono">{String(i + 1).padStart(2, "0")}</span>
@@ -241,6 +215,14 @@ export default async function HomePage() {
               </StaggerItem>
             ))}
           </StaggerGroup>
+          <Reveal>
+            <div className="fans-join" style={{ marginTop: 24 }}>
+              <Link href="/band" className="btn btn-ghost link-arrow">
+                <span>Everything the band plays</span>
+                <CulturalIcon name="arrow-up-right" size={15} strokeWidth={1.6} />
+              </Link>
+            </div>
+          </Reveal>
         </div>
       </section>
 
@@ -333,7 +315,7 @@ export default async function HomePage() {
           </div>
 
           <div className="listen-grid">
-            {tracks.slice(0, 4).map((t, i) => (
+            {tracks.slice(0, 3).map((t, i) => (
               <Reveal key={t.slug} delay={i * 0.06}>
                 <Link className="listen-card" href="/music">
                   <CinemaWipe className="listen-art">
@@ -360,28 +342,29 @@ export default async function HomePage() {
             ))}
           </div>
 
-          <div style={{ marginTop: "clamp(30px,4vw,52px)" }}>
-            <TrackPlayer tracks={tracks.slice(0, 3)} albumEmbed={ALBUM_RELEASE.embed} />
-            <Reveal>
-              <div className="listen-more">
-                <Link href="/music" className="btn btn-solid">
-                  <span>All {tracks.length} releases</span>
-                </Link>
-                <a
-                  className="btn"
-                  href="https://audiomack.com/ezenwatadancebandofafrica"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <BrandIcon icon="audiomack" size={14} />
-                  <span>Audiomack profile</span>
-                </a>
-              </div>
-            </Reveal>
-            <Reveal delay={0.06}>
-              <SpotifyCard variant="compact" />
-            </Reveal>
-          </div>
+          {/*
+            The player, the Spotify card and the full catalogue live on /music.
+            Carrying all of that here made this one section as tall as the rest
+            of the homepage put together, for a visitor who has not yet decided
+            whether they like the band. The covers below are the taste; the
+            button is the door.
+          */}
+          <Reveal>
+            <div className="listen-more">
+              <Link href="/music" className="btn btn-solid">
+                <span>Listen to all {tracks.length} releases</span>
+              </Link>
+              <a
+                className="btn"
+                href="https://audiomack.com/ezenwatadancebandofafrica"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <BrandIcon icon="audiomack" size={14} />
+                <span>Audiomack profile</span>
+              </a>
+            </div>
+          </Reveal>
         </div>
       </section>
 
@@ -531,17 +514,11 @@ export default async function HomePage() {
           </Reveal>
           <Reveal delay={0.1}>
             <div className="stack">
-              <span className="eyebrow">What it pays for</span>
-              <div className="stack-tight" style={{ gap: 18 }}>
-                {SUPPORT.reasons.map((r) => (
-                  <div key={r.title} style={{ display: "grid", gap: 4, paddingBottom: 12, borderBottom: "1px solid var(--line-soft)" }}>
-                    <b style={{ fontFamily: "var(--font-display), Georgia, serif", fontWeight: 500, fontSize: 17, color: "var(--gold-bright)" }}>
-                      {r.title}
-                    </b>
-                    <span style={{ fontSize: 12.5, lineHeight: 1.8, color: "var(--muted)" }}>{r.body}</span>
-                  </div>
-                ))}
-              </div>
+              {/* The itemised breakdown sits on /support, next to the ways to give. */}
+              <p className="lede">
+                Studio time, session players, mastering and the band on the road. The full
+                breakdown — and every way to give — is on the support page.
+              </p>
               <div className="fans-join">
                 <Link href="/support" className="btn btn-solid">
                   <span>Support the band</span>

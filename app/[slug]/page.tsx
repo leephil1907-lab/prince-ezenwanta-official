@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import "../pages.css";
-import { ALBUM, CONTACT_CHANNELS, FAQ, FILM, RELEASES, SERVICES, SITE, SOCIALS, STREAMING, VIDEOS } from "@/lib/site";
+import { ALBUM, CONTACT_CHANNELS, FAQ, FILM, HERITAGE, RELEASES, SERVICES, SITE, SOCIALS, STREAMING, VIDEOS } from "@/lib/site";
 import { getCatalogue } from "@/lib/audiomack";
 import { Crest } from "@/components/site/Crest";
 import { BrandIcon } from "@/components/site/BrandIcon";
 import { Reveal, StaggerGroup, StaggerItem, TextReveal } from "@/components/motion/Reveal";
+import { TiltCard } from "@/components/motion/Interactive";
 import { AmbientLight, Beam, CinemaWipe, Drift, Rule, ScrollDrift } from "@/components/motion/Cinematic";
 import { CulturalIcon, SERVICE_ICONS, type CulturalKey } from "@/components/site/CulturalIcon";
 import { Carousel, type Slide } from "@/components/site/Carousel";
@@ -487,6 +488,34 @@ export default async function InfoPage({ params }: { params: Promise<{ slug: str
                 </div>
               </div>
             </Reveal>
+          </div>
+        </section>
+      )}
+
+      {/* The full set of cultural marks. The homepage shows the first three as a
+          taster and links here for the rest, so nothing was lost in trimming it. */}
+      {slug === "band" && (
+        <section className="section-tight" aria-labelledby="marks-title">
+          <div className="shell">
+            <Reveal>
+              <span className="eyebrow">The symbolism</span>
+              <h2 className="h2" id="marks-title" style={{ marginTop: 18, marginBottom: 20 }}>
+                Every sound has a meaning.
+              </h2>
+            </Reveal>
+            <div className="mark-grid">
+              {HERITAGE.map((item, i) => (
+                <Reveal key={item.title} delay={i * 0.05}>
+                  <TiltCard className="mark-card" max={6}>
+                    <span className="mark-frame">
+                      <CulturalIcon name={item.mark} size={26} />
+                    </span>
+                    <h3>{item.title}</h3>
+                    <p>{item.body}</p>
+                  </TiltCard>
+                </Reveal>
+              ))}
+            </div>
           </div>
         </section>
       )}

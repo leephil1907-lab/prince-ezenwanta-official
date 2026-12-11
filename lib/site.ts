@@ -480,3 +480,50 @@ export const FAQ = [
     a: "The new album Nmor Na Kesu arrives on 12 December 2026. Earlier releases Atuwe Eka Uwa and Nne Bu Nne are on Boomplay and Audiomack — and two tracks from Nne Bu Nne play directly on this site from the Music page.",
   },
 ];
+
+
+/* -------------------------------------------------------------------------- */
+/*  Cultural marks                                                            */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * The symbols the band is built on — drum, gong, kola, feather, calabash and the
+ * crest's carved shell. Shared between the homepage, which shows the first three
+ * as a taster, and the band page, which carries the whole set.
+ */
+export type CulturalMark =
+  | "talking-drum" | "gong" | "kola" | "feather" | "calabash"
+  | "ancilla" | "palm" | "spark";
+
+export const HERITAGE: { mark: CulturalMark; title: string; body: string }[] = [
+  {
+    mark: "talking-drum",
+    title: "The talking drum",
+    body: "The hourglass drum that speaks in tones — the band's heartbeat and its oldest voice.",
+  },
+  {
+    mark: "gong",
+    title: "Ogene and gong",
+    body: "Forged iron that calls a gathering, marks a title-taking and opens the dance floor.",
+  },
+  {
+    mark: "kola",
+    title: "Kola nut",
+    body: "Presented before any serious word is spoken: welcome, respect, and the bond of a community.",
+  },
+  {
+    mark: "feather",
+    title: "Eagle feather",
+    body: "Worn in the red cap of a titled man — honour earned in the community, not claimed.",
+  },
+  {
+    mark: "calabash",
+    title: "Calabash and palm wine",
+    body: "The vessel of offering and celebration, shared in order of age and title.",
+  },
+  {
+    mark: "ancilla",
+    title: "Ancilla mark",
+    body: "The carved shell on the band's crest, carrying the memory of those who came before.",
+  },
+];

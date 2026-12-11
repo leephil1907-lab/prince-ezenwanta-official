@@ -1618,3 +1618,146 @@ body {
     letter-spacing: 0.05em;
   }
 }
+
+/* ============================================================ COMPACT FOOTER
+   The closing block was ~1900px on a phone: a full-height call to action, five
+   directory columns, a wall of icon chips, a social row and a legal bar. It now
+   reads as one tight band. The call to action keeps its heading but loses the
+   paragraph and the third button (both of which the page body already says),
+   the directory drops to two columns on a phone, and the icon wall is gone. */
+
+.ftr-cta-inner {
+  padding-block: clamp(26px, 3.2vw, 40px);
+}
+
+.ftr-cta-note {
+  display: none;
+}
+
+.ftr-cta-actions {
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 10px;
+}
+
+.ftr-cta-actions .btn {
+  width: auto;
+}
+
+.ftr-main {
+  padding-block: clamp(26px, 3.2vw, 40px);
+  row-gap: 22px;
+}
+
+.ftr-brand > p {
+  margin: 10px 0 0;
+  max-width: 38ch;
+  font-size: 12.5px;
+  line-height: 1.7;
+}
+
+.ftr-social-row {
+  padding-block: 0 18px;
+  gap: 8px;
+}
+
+.ftr-social span {
+  display: none;
+}
+
+.ftr-social {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  justify-content: center;
+}
+
+.ftr-bottom-wrap {
+  padding-block: 12px;
+}
+
+.ftr-bottom {
+  gap: 10px 18px;
+}
+
+.ftr-copy {
+  font-size: 11.5px;
+  line-height: 1.6;
+}
+
+.ftr-bottom-links {
+  gap: 12px;
+  font-size: 11px;
+}
+
+@media (max-width: 900px) {
+  .ftr-main {
+    grid-template-columns: 1fr 1fr;
+    gap: 20px 18px;
+  }
+  .ftr-brand {
+    grid-column: 1 / -1;
+  }
+  .ftr-brand > p {
+    font-size: 12px;
+  }
+  .ftr-cta-inner {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding-block: 26px 22px;
+  }
+  .ftr-cta-title {
+    font-size: clamp(26px, 7vw, 34px);
+    margin-top: 10px;
+  }
+  .ftr-cta-actions {
+    grid-auto-flow: row;
+  }
+  .ftr-cta-actions .btn {
+    width: 100%;
+  }
+  /* The third button (Audiomack) is the one that can go: the Listen column
+     directly below it carries the same link. */
+  .ftr-cta-actions .btn:nth-child(3) {
+    display: none;
+  }
+  .ftr-col h3 {
+    margin-bottom: 8px;
+  }
+  .ftr-col a {
+    padding-block: 3px;
+    font-size: 12.5px;
+  }
+  .ftr-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+}
+
+/* A 32-character address has to break somewhere; break it at the @ rather than
+   through the middle of a word, which is what produced
+   "princeudorjiezenwata@gm / ail.com". */
+.ftr-col a {
+  overflow-wrap: break-word;
+  hyphens: none;
+}
+
+@media (max-width: 900px) {
+  .ftr-col a {
+    word-break: normal;
+    overflow-wrap: anywhere;
+  }
+  /* The address is the widest string in the footer and wraps over two lines on
+     any phone; give it a slightly smaller size so it clears in one or two. */
+  .ftr-col a[href^="mailto:"] {
+    font-size: 11.5px;
+    letter-spacing: 0.01em;
+  }
+}
+
+/* The social icons now sit inside the brand column, under the description. */
+.ftr-brand .ftr-social-row {
+  padding-block: 14px 0;
+  flex-wrap: wrap;
+}

@@ -1,10 +1,9 @@
 import Link from "next/link";
-import { NAV, SECONDARY_NAV, SITE, SOCIALS, STREAMING, CONTACT_CHANNELS } from "@/lib/site";
+import { NAV, SECONDARY_NAV, SITE, SOCIALS, STREAMING } from "@/lib/site";
 import { LEGAL_PAGES } from "@/lib/legal";
 import { Wordmark } from "./Crest";
 import { BrandIcon } from "./BrandIcon";
 import { CulturalIcon } from "./CulturalIcon";
-import { PaletteButton } from "./PaletteButton";
 
 /**
  * The closing section.
@@ -71,68 +70,8 @@ export function SiteFooter() {
         <div className="ftr-brand">
           <Wordmark orientation="stacked" />
           <p>{SITE.description}</p>
-          <div className="ftr-contact">
-            <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
-            <a href={`tel:${SITE.phonePrimary}`}>{SITE.phonePrimary}</a>
-            <a href={SITE.mapsUrl} target="_blank" rel="noopener noreferrer">
-              {SITE.address.street}, {SITE.address.locality}
-            </a>
-          </div>
-          <PaletteButton />
-          <div className="ftr-marks" aria-hidden="true">
-            {(["talking-drum", "gong", "kola", "feather", "palm"] as const).map((mark) => (
-              <span key={mark} className="ftr-mark-chip">
-                <CulturalIcon name={mark} size={18} />
-              </span>
-            ))}
-          </div>
-        </div>
-
-        <nav className="ftr-col" aria-label="Footer navigation">
-          <h3>Explore</h3>
-          {[...NAV.filter((n) => n.href !== "/"), ...SECONDARY_NAV].map((n) => (
-            <Link key={n.href} href={n.href}>
-              {n.label}
-            </Link>
-          ))}
-        </nav>
-
-        <div className="ftr-col">
-          <h3>Listen</h3>
-          {STREAMING.slice(0, 5).map((s) => (
-            <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer">
-              {s.label}
-            </a>
-          ))}
-        </div>
-
-        <div className="ftr-col">
-          <h3>Connect</h3>
-          {CONTACT_CHANNELS.map((c) => (
-            <a
-              key={c.label}
-              href={c.href}
-              target={c.href.startsWith("http") ? "_blank" : undefined}
-              rel="noopener noreferrer"
-            >
-              {c.handle ?? c.label}
-            </a>
-          ))}
-        </div>
-
-        <div className="ftr-col ftr-legal">
-          <h3>Legal</h3>
-          {LEGAL_PAGES.map((page) => (
-            <Link key={page.href} href={page.href}>
-              {page.title}
-            </Link>
-          ))}
-          <Link href="/contact">Contact the band</Link>
-        </div>
-      </div>
-
       {/* --------------------------------------------------------------- socials */}
-      <div className="shell ftr-social-row">
+      <div className="ftr-social-row">
         {[...SOCIALS, ...STREAMING.filter((s) => !SOCIALS.some((x) => x.href === s.href))].map((s) => (
           <a
             key={s.label}
@@ -146,6 +85,43 @@ export function SiteFooter() {
             <span>{s.label}</span>
           </a>
         ))}
+      </div>
+
+        </div>
+
+        <nav className="ftr-col" aria-label="Footer navigation">
+          <h3>Explore</h3>
+          {[...NAV.filter((n) => n.href !== "/"), ...SECONDARY_NAV].map((n) => (
+            <Link key={n.href} href={n.href}>
+              {n.label}
+            </Link>
+          ))}
+        </nav>
+
+        <div className="ftr-col">
+          <h3>Listen</h3>
+          {STREAMING.slice(0, 4).map((s) => (
+            <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer">
+              {s.label}
+            </a>
+          ))}
+        </div>
+
+        <div className="ftr-col">
+          <h3>Contact</h3>
+          <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+          <a href={`tel:${SITE.phonePrimary}`}>{SITE.phonePrimary}</a>
+          <a
+            href={`https://wa.me/${SITE.whatsapp}`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            WhatsApp
+          </a>
+          <a href={SITE.mapsUrl} target="_blank" rel="noopener noreferrer">
+            {SITE.address.locality}, {SITE.region}
+          </a>
+        </div>
       </div>
 
       {/* -------------------------------------------------------------- bottom bar */}
