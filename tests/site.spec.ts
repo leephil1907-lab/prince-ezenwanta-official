@@ -22,7 +22,21 @@ test("liveness and PostgreSQL readiness endpoints are healthy", async ({ request
   expect(live.status()).toBe(200);
   await expect(live.json()).resolves.toMatchObject({ ok: true, status: "ok" });
 
-  const ready = await request.get("/api/ready");
+  // Readiness is intentionally private because it performs a database query.
+  // Verify the public response is unauthorized, then use the CI credentials
+  // already supplied to the test process to check database connectivity.
+  const publicReady = await request.get("/api/ready");
+  expect(publicReady.status()).toBe(401);
+  await expect(publicReady.json()).resolves.toMatchObject({ status: "unauthorized" });
+
+  const username = process.env.ADMIN_USERNAME;
+  const password = process.env.ADMIN_PASSWORD;
+  expect(username).toBeTruthy();
+  expect(password).toBeTruthy();
+  const credentials = Buffer.from(`${username}:${password}`).toString("base64");
+  const ready = await request.get("/api/ready", {
+    headers: { Authorization: `Basic ${credentials}` },
+  });
   expect(ready.status()).toBe(200);
   await expect(ready.json()).resolves.toMatchObject({ status: "ready", database: "connected" });
 });
