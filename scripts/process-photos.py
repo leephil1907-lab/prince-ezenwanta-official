@@ -349,7 +349,12 @@ def main():
     os.makedirs(CAROUSEL, exist_ok=True)
     os.makedirs(GALLERY, exist_ok=True)
 
+    # Only clear what this script owns. The announcement cards (hero-album-*,
+    # hero-audiomack-*) are drawn separately and are not photographs, so
+    # wiping the whole folder on every run deleted them.
     for f in os.listdir(CAROUSEL):
+        if f.startswith(("hero-album-", "hero-audiomack-")):
+            continue
         os.remove(os.path.join(CAROUSEL, f))
     for f in os.listdir(GALLERY):
         os.remove(os.path.join(GALLERY, f))
@@ -359,21 +364,23 @@ def main():
         path = os.path.join(SRC, s["file"])
         print(f"[hero {i}] {s['file']}")
 
-        # The instruction was to use these photographs as they are, so nothing
-        # touches their pixels: no denoise, no grade, no vignette. The only
-        # transform is a downscale to the size the browser actually paints.
+        # Full bleed: the photograph must fill the slide, edge to edge. Cropping
+        # to the slide's own aspect ratio is what fills it. Letterboxing it onto
+        # a blurred bed left the image sitting in a box inside the slide, which
+        # is not what the slide is for.
         img = cv2.imread(path, cv2.IMREAD_COLOR)
         if img is None:
             raise SystemExit(f"cannot read {path}")
+        img = trim_letterbox(img)
 
-        wide = fit_whole(img, *WIDE)
+        wide = smart_crop(img, *WIDE, 0.5, 0.42, head_at=0.30, anchor_x=0.5)
         wide_sm = cv2.resize(wide, WIDE_SM, interpolation=cv2.INTER_AREA)
-        tall = fit_whole(img, *TALL)
+        tall = smart_crop(img, *TALL, 0.5, 0.42, head_at=0.26)
 
         slug = f"hero-{i:02d}"
-        cv2.imwrite(f"{CAROUSEL}/{slug}-wide.webp", wide, [cv2.IMWRITE_WEBP_QUALITY, 86])
-        cv2.imwrite(f"{CAROUSEL}/{slug}-wide-sm.webp", wide_sm, [cv2.IMWRITE_WEBP_QUALITY, 84])
-        cv2.imwrite(f"{CAROUSEL}/{slug}-tall.webp", tall, [cv2.IMWRITE_WEBP_QUALITY, 84])
+        cv2.imwrite(f"{CAROUSEL}/{slug}-wide.webp", wide, [cv2.IMWRITE_WEBP_QUALITY, 88])
+        cv2.imwrite(f"{CAROUSEL}/{slug}-wide-sm.webp", wide_sm, [cv2.IMWRITE_WEBP_QUALITY, 86])
+        cv2.imwrite(f"{CAROUSEL}/{slug}-tall.webp", tall, [cv2.IMWRITE_WEBP_QUALITY, 86])
 
         carousel.append({
             "slug": slug,
